@@ -31,3 +31,29 @@ test('both editable export layouts support Unicode pseudocode comparisons', () =
   }
   assert.deepEqual(payload, before);
 });
+
+test('compact multiline math choices are measured as a grid and stay next to their labels', () => {
+  const question = { text: 'Choose the pair.',
+    optA: String.raw`$\begin{array}{l}u=1\\v=2\end{array}$`,
+    optB: String.raw`$$\begin{aligned}u&=3\\v&=4\end{aligned}$$`,
+    optC: '$u=5$\n$v=6$', optD: '$u=7$ and $v=8$',
+  };
+  const tex = renderSourceQuestion(question);
+  assert.ok(tex.includes(String.raw`\GateCheckChoiceWidth{\GateOptionA}`));
+  assert.ok(tex.includes(String.raw`\GateFitChoice{$\begin{array}{l}u=1\\v=2\end{array}$}`));
+  assert.ok(tex.includes(String.raw`\GateFitChoice{$\displaystyle \begin{aligned}u&=3\\v&=4\end{aligned}$}`));
+  assert.ok(tex.includes(String.raw`\GateChoiceBreak`));
+  assert.doesNotMatch(tex, /\\makebox|\\begin\{center\}/);
+  assert.equal(tex.match(/u=1/g)?.length, 1);
+});
+
+test('diagram choices and their stem use one scale with their original image references', () => {
+  const tex = renderSourceQuestion({
+    text: 'Compare the figures. [IMG_1]', diagram: 'stem', optLayout: '2col',
+    optA: 'IMG:first', optB: 'IMG:second', optC: 'IMG:third', optD: 'None of the above',
+  });
+  assert.equal(tex.match(/\\GateLimitImageGroup\{/g)?.length, 4);
+  assert.ok(tex.includes(String.raw`\let\GateOptionImage\GateSharedImage`));
+  assert.ok(tex.includes(String.raw`\GateSharedImage{\detokenize{images/stem.png}}`));
+  assert.doesNotMatch(tex, /None of the above\.png|null\.png/);
+});

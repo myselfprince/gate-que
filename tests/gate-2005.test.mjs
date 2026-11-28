@@ -25,7 +25,7 @@ test('2005 preserves the selected historical source, linked labels and isolated 
 test('source defects, five-option order and copy corrections are retained',()=>{
  assert.equal(qs[9].optA,'6');assert.equal(qs[49].optA,'1');assert.equal(qs[49].optC,'$i+1$');assert.equal(qs[49].optE,'$2^i$');assert.equal(qs[49].correctOptions[0],'C');
  assert.match(qs[82].optA,/Blank/);assert.equal(qs[82].correctOptions[0],'B');assert.ok(qs[82].optE);
- assert.match(renderSourceQuestion(qs[49]),/\(E\)/);assert.equal(publicQuestion(qs[49],49).optE,'$2^i$');
+ assert.match(renderSourceQuestion(qs[49]),/\\GateChoice\{E\}\{\\GateOptionE\}/);assert.equal(publicQuestion(qs[49],49).optE,'$2^i$');
  assert.match(qs[47].text,/-3x_3/);assert.match(qs[47].text,/\+4x_2/);
  assert.equal(qs[70].optA,qs[70].optB);assert.equal(qs[75].optD,'(3,4), (4,3) and (6,4)');assert.equal(qs[89].optC,'49 D0');
  assert.match(qs[67].code,/I3: S R2/);assert.doesNotMatch(qs[30].code,/getchar/);

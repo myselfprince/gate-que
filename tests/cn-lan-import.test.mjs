@@ -56,9 +56,9 @@ test('LaTeX keeps source numbering, sets, math, blanks and the answer key', () =
 test('portable image tokens stay in place and invalid references fail', () => {
   const q = { ...LAN_IMPORT.questions[0], text: 'Before [IMG_1] after', diagram: 'figure-1' };
   const tex = buildLatexSource({ ...LAN_IMPORT, questions: [q] });
-  assert.ok(tex.indexOf('Before') < tex.indexOf('includegraphics'));
-  assert.ok(tex.indexOf('includegraphics') < tex.indexOf(' after'));
   assert.match(tex, /images\/figure-1.png/);
+  assert.ok(tex.indexOf('Before') < tex.indexOf('images/figure-1.png'));
+  assert.ok(tex.indexOf('images/figure-1.png') < tex.indexOf(' after'));
   assert.doesNotMatch(tex, /IMG/);
   assert.throws(() => collectLatexImages([{ ...q, diagram: '../private' }]));
   assert.throws(() => buildLatexSource({ ...LAN_IMPORT, questions: [{ ...q, diagram: '' }] }));

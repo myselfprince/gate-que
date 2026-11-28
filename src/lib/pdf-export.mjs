@@ -8,6 +8,7 @@ import { PDFDocument, PDFName } from 'pdf-lib';
 import { load } from 'cheerio';
 import { buildQuestionPages } from './question-pages.mjs';
 import { collectLatexImages } from './latex-source.mjs';
+import { preparePdfArtwork } from './pdf-artwork.mjs';
 import { normalizePdfSettings, PDF_PAGE_SIZES } from './pdf-settings.mjs';
 import { expectedWebsiteLinks, visibleSolutionUrl, visibleGateOverflowUrl } from './pdf-decorations.mjs';
 import { addQuestionBookmarks } from './pdf-bookmarks.mjs';
@@ -59,27 +60,38 @@ export async function exportQuestionPdf(payload, { projectRoot = process.cwd(), 
   for (const segment of [subject, chapter]) {
     if (typeof segment !== 'string' || !segment.trim() || /[\\/\x00-\x1f]/.test(segment) || segment.includes('..')) throw new PdfExportError('Invalid chapter location.');
   }
-  const imageRoot = (assetDirectory || path.resolve(projectRoot, 'public', subject, chapter)).replaceAll('\\', '/');
-  const assetHashes = {};
-  for (const file of collectLatexImages(questions)) {
-    try { await fs.access(path.join(imageRoot, file)); }
-    catch { throw new PdfExportError(`An image is missing: ${file}`, { file }); }
-    if (!/\.(png|jpe?g)$/i.test(file)) throw new PdfExportError(`Convert ${file} to PNG or JPEG before PDF export.`, { file });
-    assetHashes[file] = createHash('sha256').update(await fs.readFile(path.join(imageRoot, file))).digest('hex');
-  }
+  const sourceImages = assetDirectory || path.resolve(projectRoot, 'public', subject, chapter);
+  const imageFiles = collectLatexImages(questions);
+  const settings = normalizePdfSettings(payload.pdfSettings);
   if (checkpointDirectory) await fs.mkdir(checkpointDirectory, { recursive: true });
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gate-pyq-pdf-'));
   const parts = [];
   const warnings = [];
   let reusedBatches = 0;
   try {
+    const preparedImages = path.join(directory, 'images');
+    if (imageFiles.length) await fs.mkdir(preparedImages);
+    const assetHashes = {};
+    for (const file of imageFiles) {
+      signal?.throwIfAborted();
+      let bytes;
+      try { bytes = await fs.readFile(path.join(sourceImages, file)); }
+      catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        throw new PdfExportError(`An image is missing: ${file}`, { file });
+      }
+      if (!/\.(png|jpe?g)$/i.test(file)) throw new PdfExportError(`Convert ${file} to PNG or JPEG before PDF export.`, { file });
+      const artwork = await preparePdfArtwork(file, bytes, settings.theme);
+      assetHashes[file] = createHash('sha256').update(artwork).digest('hex');
+      await fs.writeFile(path.join(preparedImages, file), artwork);
+    }
     for (let index = 0; index < questions.length; index += PDF_BATCH_SIZE) {
       signal?.throwIfAborted();
       const number = parts.length + 1;
       const batch = questions.slice(index, index + PDF_BATCH_SIZE);
       const batchDirectory = path.join(directory, `part-${number}`);
       await fs.mkdir(batchDirectory);
-      const tex = buildQuestionPages({ ...payload, questions: batch }, { startIndex: index, totalQuestions: questions.length, imageRoot });
+      const tex = buildQuestionPages({ ...payload, questions: batch }, { startIndex: index, totalQuestions: questions.length, imageRoot: '../images' });
       const digest = createHash('sha256').update(tex).update(JSON.stringify(assetHashes)).digest('hex');
       const checkpoint = checkpointDirectory && path.join(checkpointDirectory, `part-${number}`);
       if (checkpoint) {
@@ -131,7 +143,6 @@ export async function exportQuestionPdf(payload, { projectRoot = process.cwd(), 
     await onProgress({ completed: questions.length, total: questions.length, phase: 'checking' });
     const pdf = await mergeQuestionPdfs(parts, questions.length, `${subject} - ${chapter}`, questions);
     const document = await PDFDocument.load(pdf);
-    const settings = normalizePdfSettings(payload.pdfSettings);
     const { widthPt, heightPt } = PDF_PAGE_SIZES[settings.pageSize];
     let websiteLinks = 0, solutionLinks = 0;
     for (const [index, page] of document.getPages().entries()) {

@@ -1,4 +1,5 @@
 import { latexSegments } from './latex-segments.mjs';
+import { LATEX_CHOICE_PREAMBLE, renderChoiceLayout } from './latex-choice-layout.mjs';
 
 const escapes = {
   '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '#': '\\#', '$': '\\$',
@@ -17,21 +18,22 @@ const normalizeMathForTex = (text) => text.replace(/(\\*)([%#])/g, (match, slash
 const escapeProse = (text) => text.split(/(\\[%#$&_{}])/g)
   .map(part => /^\\[%#$&_{}]$/.test(part) ? part : escapeLatex(part)).join('');
 
-const renderMath = (part, fitTables) => {
+const renderMath = (part, fitTables, choice) => {
   const normalized = normalizeMathForTex(part);
-  if (!fitTables || !/\\begin\{(?:array|aligned|matrix|[bpvBV]matrix|cases)\}/.test(normalized)) return normalized;
+  if (!choice && (!fitTables || !/\\begin\{(?:array|aligned|matrix|[bpvBV]matrix|cases)\}/.test(normalized))) return normalized;
   const display = normalized.startsWith('$$') || normalized.startsWith('\\[');
   const delimiterLength = normalized.startsWith('$') ? (display ? 2 : 1) : 2;
   const body = normalized.slice(delimiterLength, -delimiterLength);
+  if (choice) return `\\GateFitChoice{${display ? '$\\displaystyle ' + body + '$' : normalized}}`;
   // Wide tables must fit horizontally as well as vertically. Keep their LaTeX
   // editable and scale only a math block that exceeds the available line width.
   const fitted = `\\begingroup\\setbox0=\\hbox{$${display ? '\\displaystyle ' : ''}${body}$}\\ifdim\\wd0>\\linewidth\\resizebox{\\linewidth}{!}{\\copy0}\\else\\copy0\\fi\\endgroup`;
   return `\\par\\smallskip\\noindent\\makebox[\\linewidth][c]{${fitted}}\\par\\smallskip `;
 };
 
-export const latexText = (text = '', { fitTables = false } = {}) => latexSegments(text)
-  .map(({ math, text: part }) => math ? renderMath(part, fitTables) : part.split(/(_{3,})/).map((run) => /^_{3,}$/.test(run)
-    ? '\\rule{2cm}{0.4pt}' : escapeProse(run).replace(/\r?\n/g, '\\par\n')).join(''))
+export const latexText = (text = '', { fitTables = false, choice = false } = {}) => latexSegments(text)
+  .map(({ math, text: part }) => math ? renderMath(part, fitTables, choice) : part.split(/(_{3,})/).map((run) => /^_{3,}$/.test(run)
+    ? '\\rule{2cm}{0.4pt}' : escapeProse(run).replace(/\r?\n/g, choice ? '\\GateChoiceBreak\n' : '\\par\n')).join(''))
   .join('');
 
 export const LISTINGS_UNICODE = String.raw`literate={≥}{{$\geq$}}1 {≤}{{$\leq$}}1 {≠}{{$\neq$}}1 {←}{{$\leftarrow$}}1 {→}{{$\rightarrow$}}1 {²}{{$^2$}}1 {×}{{$\times$}}1 {ε}{{$\varepsilon$}}1`;
@@ -55,12 +57,13 @@ export const LATEX_UNICODE_PREAMBLE = Object.entries({
 
 const safeImage = (name) => /^[A-Za-z0-9 .()_-]+$/.test(name) && name !== '.' && name !== '..';
 const imageNames = (question) => (question.diagram || '').split(',').map((name) => name.trim()).filter(Boolean);
+const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+const imageChoice = option => /^IMG:/i.test(option || '') ? option.slice(4).trim() : null;
 
 export function collectLatexImages(questions) {
   const files = new Set();
   for (const q of questions) {
-    const names = [...imageNames(q), ...[q.optA, q.optB, q.optC, q.optD, q.optE]
-      .filter((option) => option?.startsWith('IMG:')).map((option) => option.slice(4).trim())];
+    const names = [...imageNames(q), ...optionLetters.map(letter => imageChoice(q['opt' + letter])).filter(name => name !== null)];
     for (const name of names) {
       if (!safeImage(name)) throw new Error('An image reference is invalid.');
       files.add(`${name}${q.ext || '.png'}`);
@@ -73,19 +76,31 @@ export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, 
   if (q.isBlank) return '\\textit{Blank placeholder.}';
   const names = imageNames(q);
   const used = new Set();
-  const image = (name) => `\n\\begin{center}\\includegraphics[width=0.8\\linewidth,${maxImageHeight ? `height=${maxImageHeight},` : ''}keepaspectratio]{\\detokenize{${imageRoot}/${name}${q.ext || '.png'}}}\\end{center}\n`;
+  const choices = optionLetters.flatMap(letter => {
+    const text = q['opt' + letter];
+    return text ? [{ letter, text, image: imageChoice(text) }] : [];
+  });
+  const shared = choices.filter(choice => choice.image).length > 1;
+  const stemFigures = new Set();
+  const imageFile = name => `\\detokenize{${imageRoot}/${name}${q.ext || '.png'}}`;
+  const image = name => {
+    stemFigures.add(name);
+    const file = imageFile(name);
+    const figure = shared ? `\\GateSharedImage{${file}}`
+      : `\\includegraphics[width=0.8\\linewidth,${maxImageHeight ? `height=${maxImageHeight},` : ''}keepaspectratio]{${file}}`;
+    return `\n\\begin{center}${figure}\\end{center}\n`;
+  };
   const code = q.code ? (codeRenderer ? codeRenderer(q.code)
     : `\n\\begin{lstlisting}\n${q.code.replace(/\\end\{lstlisting\}/g, '[end listing]')}\n\\end{lstlisting}\n`) : '';
   let codeUsed = false;
   const inline = (index) => {
     if (!names[index]) throw new Error('A mathematical expression has no image reference.');
     used.add(index);
-    const file = imageRoot + '/' + names[index] + (q.ext || '.png');
-    return '\\raisebox{-0.4ex}{\\includegraphics[width=\\linewidth,height=2.35ex,keepaspectratio]{\\detokenize{' + file + '}}}';
+    return `\\raisebox{-0.4ex}{\\includegraphics[width=\\linewidth,height=2.35ex,keepaspectratio]{${imageFile(names[index])}}}`;
   };
-  const fragments = (text) => text.split(/(\[MATH_\d+\])/g).map(part => {
+  const fragments = (text, choice = false) => text.split(/(\[MATH_\d+\])/g).map(part => {
     const match = part.match(/^\[MATH_(\d+)\]$/);
-    return match ? inline(Number(match[1]) - 1) : latexText(part, { fitTables: true });
+    return match ? inline(Number(match[1]) - 1) : latexText(part, { fitTables: true, choice });
   }).join('');
   let body = (q.text || '').split(/(\[IMG_\d+\]|\[DIAGRAM_PLACEHOLDER\]|\[CODE\])/g).map((part) => {
     if (part === '[CODE]') { codeUsed = true; return code; }
@@ -98,40 +113,17 @@ export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, 
     }
     return fragments(part);
   }).join('');
-  const options = [q.optA, q.optB, q.optC, q.optD, ...(q.optE ? [q.optE] : [])];
-  for (const option of options) for (const match of (option || '').matchAll(/\[MATH_(\d+)\]/g)) used.add(Number(match[1]) - 1);
+  const formatted = choices.map(({ letter, text, image }) => {
+    const tex = image ? `\\GateOptionImage{${imageFile(image)}}` : q.isCodeOptions
+      ? text.split(/\r?\n/).map(line => `\\GateFitChoice{\\texttt{${escapeLatex(line).replaceAll(' ', '\\ ')}}}`).join('\\GateChoiceBreak\n')
+      : fragments(text, true);
+    return { letter, image, tex };
+  });
   names.forEach((name, i) => { if (!used.has(i)) body += image(name); });
   if (!codeUsed) body += code;
-
-  if (options.some(Boolean)) {
-    const renderOption = (option = '') => option.startsWith('IMG:') ? image(option.slice(4).trim())
-      : q.isCodeOptions ? (option.includes('\n')
-        ? `\\begin{tabular}[t]{@{}l@{}}${option.split(/\r?\n/).map(line=>`\\texttt{${escapeLatex(line)}}`).join('\\\\')}\\end{tabular}`
-        : `\\texttt{${escapeLatex(option)}}`) : fragments(option);
-    const twoCols = !q.optE && (q.optLayout === '2col' || (q.optLayout !== '1col'
-      && options.every((option) => (option || '').length <= 65 && !(option || '').includes('\n') && !(option || '').includes('$$'))));
-    if (q.optLayout === '4col' && !q.optE) {
-      body += '\n\\par\\smallskip\\noindent\\begin{tabular}{@{}p{0.22\\linewidth}@{\\hspace{0.04\\linewidth}}p{0.22\\linewidth}@{\\hspace{0.04\\linewidth}}p{0.22\\linewidth}@{\\hspace{0.04\\linewidth}}p{0.22\\linewidth}@{}}\n';
-      body += ['A','B','C','D'].map(letter => `\\textbf{(${letter})} ${renderOption(q[`opt${letter}`])}`).join(' & ');
-      body += '\\\\\n\\end{tabular}\\par\n';
-    } else if (q.optLayout === '3col') {
-      // Three diagram choices and a final text choice fit historical papers
-      // without shrinking all four figures below readable print dimensions.
-      body += '\n\\par\\smallskip\\noindent\\begin{tabular}{@{}p{0.31\\linewidth}@{\\hspace{0.035\\linewidth}}p{0.31\\linewidth}@{\\hspace{0.035\\linewidth}}p{0.31\\linewidth}@{}}\n';
-      body += ['A', 'B', 'C'].map(letter => `\\textbf{(${letter})} ${renderOption(q[`opt${letter}`])}`).join(' & ');
-      body += '\\\\\n\\end{tabular}\\par\\smallskip\n';
-      if (q.optD) body += `\\textbf{(D)} ${renderOption(q.optD)}\\par\n`;
-    } else if (twoCols) {
-      body += '\n\\par\\smallskip\\noindent\\begin{tabular}{@{}p{0.46\\linewidth}@{\\hspace{0.08\\linewidth}}p{0.46\\linewidth}@{}}\n';
-      body += `\\textbf{(A)} ${renderOption(q.optA)} & \\textbf{(B)} ${renderOption(q.optB)} \\\\[0.6em]\n`;
-      body += `\\textbf{(C)} ${renderOption(q.optC)} & \\textbf{(D)} ${renderOption(q.optD)} \\\\\n\\end{tabular}\n`;
-    } else {
-      body += '\n\\begin{itemize}\n';
-      options.forEach((option, i) => { if (option) body += `\\item[(${String.fromCharCode(65 + i)})] ${renderOption(option)}\n`; });
-      body += '\\end{itemize}\n';
-    }
-  }
-  return body;
+  if (!formatted.length) return body;
+  const layout = renderChoiceLayout(formatted, q.optLayout, { shared, stemFigures: [...stemFigures], imageFile, maxImageHeight });
+  return layout.setup + body + layout.body;
 }
 
 export function buildLatexSource({ subject, chapter, questions }) {
@@ -141,6 +133,8 @@ export function buildLatexSource({ subject, chapter, questions }) {
 \\usepackage[T1]{fontenc}
 \\usepackage[margin=20mm]{geometry}
 \\usepackage{amsmath,amssymb,graphicx,listings}
+${LATEX_UNICODE_PREAMBLE}
+${LATEX_CHOICE_PREAMBLE}
 \\lstset{basicstyle=\\ttfamily\\small,breaklines=true,columns=fullflexible,keepspaces=true,${LISTINGS_UNICODE}}
 \\setlength{\\parindent}{0pt}
 \\sloppy

@@ -3,6 +3,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import AdmZip from 'adm-zip';
 import { collectLatexImages } from '@/lib/latex-source.mjs';
+import { preparePdfArtwork } from '@/lib/pdf-artwork.mjs';
 import { buildQuestionPages } from '@/lib/question-pages.mjs';
 import { buildAnswerKey } from '@/lib/answer-key.mjs';
 import { jsonError, parseJson, rateLimit, requireMutationAccess, validateExportPayload, ValidationError } from '@/lib/api-utils';
@@ -22,7 +23,7 @@ export async function POST(request) {
     for (const file of files) {
       try {
         const buffer = await fs.readFile(path.join(process.cwd(), 'public', payload.subject, payload.chapter, file));
-        zip.addFile(`images/${file}`, buffer);
+        zip.addFile(`images/${file}`, await preparePdfArtwork(file, buffer, payload.pdfSettings.theme));
       } catch (error) {
         if (error.code === 'ENOENT') return jsonError(`An image is missing: ${file}`);
         throw error;

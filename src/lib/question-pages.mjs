@@ -1,4 +1,5 @@
 import { collectLatexImages, escapeLatex, renderSourceQuestion, LISTINGS_UNICODE, LATEX_UNICODE_PREAMBLE } from './latex-source.mjs';
+import { LATEX_CHOICE_PREAMBLE } from './latex-choice-layout.mjs';
 import { normalizePdfSettings, PDF_PAGE_SIZES, questionPdfSettings } from './pdf-settings.mjs';
 import { documentTitle, pageDecorations, watermarkTex, YOUTUBE_ICON_TEX } from './pdf-decorations.mjs';
 import { answerTogglePreamble, ANSWER_TOGGLE_CATALOG } from './pdf-answers.mjs';
@@ -23,6 +24,7 @@ export function buildQuestionPages({ subject, chapter, questions, pdfSettings },
 \\usepackage{amsmath,amssymb,graphicx,listings,xcolor}
 \\usepackage[hidelinks]{hyperref}
 ${LATEX_UNICODE_PREAMBLE}
+${LATEX_CHOICE_PREAMBLE}
 \\pagecolor{${settings.theme === 'dark' ? 'black' : 'white'}}
 \\color{${foreground}}
 \\pagestyle{empty}

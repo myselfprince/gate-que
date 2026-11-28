@@ -40,8 +40,8 @@ test('figures, listings, blank placeholders and NAT prompts retain their structu
   const figure = { ...LAN_IMPORT.questions[0], text: 'Before [IMG_1] after [CODE]', diagram: 'figure', code: 'if (x < 2) {\n  x++;\n}' };
   const tex = buildQuestionPages({ ...LAN_IMPORT, questions: [figure, { ...figure, isBlank: true }, LAN_IMPORT.questions[17]] }, { imageRoot: 'E:/Question Images' });
   assert.match(tex, /E:\/Question Images\/figure.png/);
-  assert.ok(tex.indexOf('Before') < tex.indexOf('includegraphics'));
-  assert.ok(tex.indexOf('includegraphics') < tex.indexOf(' after'));
+  assert.ok(tex.indexOf('Before') < tex.indexOf('E:/Question Images/figure.png'));
+  assert.ok(tex.indexOf('E:/Question Images/figure.png') < tex.indexOf(' after'));
   assert.match(tex, /\\begin\{lstlisting\}/);
   assert.doesNotMatch(tex, /\\end\{lstlisting\}\s*\\newline/);
   assert.match(tex, /Blank placeholder/);

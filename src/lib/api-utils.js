@@ -62,7 +62,7 @@ export const getSafeImageNames = (diagram) => readString(diagram || '', 'Images'
 export const validateQuestion = (value) => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ValidationError('Each question must be an object.');
   const optLayout = readString(value.optLayout || 'auto', 'Options layout', { maxLength: 10, trim: true });
-  if (!['auto', '1col', '2col', '4col'].includes(optLayout)) throw new ValidationError('Options layout is invalid.');
+  if (!['auto', '1col', '2col', '3col', '4col'].includes(optLayout)) throw new ValidationError('Options layout is invalid.');
 
   return {
     ...normalizeQuestionMetadata({ ...value, examPaper: value.examPaper ?? 'CS' }, (message) => { throw new ValidationError(message); }),

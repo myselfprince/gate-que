@@ -28,7 +28,8 @@ test('2003 active question and catalog payloads never expose stored keys or work
  assert.doesNotMatch(JSON.stringify(publicPaper(paper)),/correctOptions|referenceAnswer|answerSources|copiedFrom/);
 });
 test('three diagram options retain original A-B-C-D order in a readable single-row export',()=>{
- const source=renderSourceQuestion(qs[64]);assert.match(source,/p\{0\.31\\linewidth\}/);
+ const source=renderSourceQuestion(qs[64]);assert.match(source,/\\begin\{minipage\}\[t\]\{0\.31\\linewidth\}/);
+ assert.deepEqual(Array.from(source.matchAll(/\\GateChoice\{([A-D])\}/g), match => match[1]), ['A', 'B', 'C', 'D']);
  assert.ok(source.indexOf('q65-option-a')<source.indexOf('q65-option-b'));
  assert.ok(source.indexOf('q65-option-b')<source.indexOf('q65-option-c'));
  assert.ok(source.indexOf('q65-option-c')<source.indexOf('None of the above'));

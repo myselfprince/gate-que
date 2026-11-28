@@ -63,7 +63,7 @@ test('export preserves editable tables, shared data, figures and the established
   assert.match(tex,/\\color\{white\}/);
   assert.match(tex,/\\begin\{minipage\}\[t\]\{\\textwidth\}/);
   assert.match(tex,/\\begin\{array\}/);
-  assert.match(tex,/p\{0\.46\\linewidth\}@\{\\hspace\{0\.08\\linewidth\}\}/);
+  assert.match(tex,/\\begin\{minipage\}\[t\]\{0\.47\\linewidth\}\\vspace\{0pt\}\\GateChoice\{A\}/);
   assert.doesNotMatch(tex,/\[IMG_\d\]/);
   assert.equal(collectLatexImages(source.questions).length,4);
   assert.match(source.questions[12].text,/180 bytes/);
