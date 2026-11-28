@@ -2,6 +2,7 @@ export const PAPER_ASSET_COLLECTION = 'yearpaperassets';
 export const MAX_PAPER_ASSET_BYTES = 8 * 1024 * 1024;
 const types = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
 const safeSegment = value => typeof value === 'string' && value.length > 0 && value.length < 200 && /^[A-Za-z0-9 .()_-]+$/.test(value) && !['.', '..'].includes(value);
+const safeDirectory = value => typeof value === 'string' && safeSegment(value.replaceAll(',', ' '));
 
 export function questionAssetPaths(question) {
   const names = (question.diagram || '').split(',').map(name => name.trim()).filter(Boolean);
@@ -9,7 +10,8 @@ export function questionAssetPaths(question) {
   if (!names.length && !optionImages.length) return [];
   const subject = question.assetSubject || question.subject, chapter = question.assetChapter || question.chapter;
   const ext = question.ext || '.png';
-  if (![subject, chapter, ...names, ...optionImages].every(safeSegment) || !/^\.(png|jpe?g|webp|gif)$/.test(ext)) throw new Error('Invalid paper diagram path.');
+  if (![subject, chapter].every(safeDirectory) || ![...names, ...optionImages].every(safeSegment)
+    || !/^\.(png|jpe?g|webp|gif)$/.test(ext)) throw new Error('Invalid paper diagram path.');
   return [...new Set([...names, ...optionImages])].map(name => `${subject}/${chapter}/${name}${ext}`);
 }
 
@@ -21,7 +23,7 @@ export function assetContentType(path) {
 export function questionDiagramUrl(question, name) {
   const subject=question.assetSubject||question.subject,chapter=question.assetChapter||question.chapter;
   const ext=question.ext||'.png';
-  if(![subject,chapter,name].every(safeSegment)||!/^\.(png|jpe?g|webp|gif)$/.test(ext))return null;
+  if(![subject,chapter].every(safeDirectory)||!safeSegment(name)||!/^\.(png|jpe?g|webp|gif)$/.test(ext))return null;
   const parts=[subject,chapter,name+ext],assetPath=parts.join('/');
   if(question.assetIds!==undefined){
     const id=question.assetIds?.[assetPath];

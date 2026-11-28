@@ -187,19 +187,19 @@ export function gradeAttempt(questions, state, negativeFraction = 1 / 3, manualS
   const entries = questions.map((q, index) => {
     const type = questionType(q), response = responses.get(q.key);
     const answered = Array.isArray(response) ? response.length > 0 : typeof response === 'string' && response !== '';
-    const range = type === 'NAT' && numericAnswerRange(q);
-    const optionsValid = ['MCQ', 'MSQ'].includes(type) && q.correctOptions?.length
-      && (type !== 'MCQ' || q.correctOptions.length === 1) && q.correctOptions.every(letter => q[`opt${letter}`]);
+    const ranges = type === 'NAT' ? q.acceptedNatRanges ?? [numericAnswerRange(q)].filter(Boolean) : [];
+    const optionSets = ['MCQ', 'MSQ'].includes(type) ? (q.acceptedOptionSets ?? [q.correctOptions]).filter(options =>
+      options?.length && (type !== 'MCQ' || options.length === 1) && options.every(letter => q['opt' + letter])) : [];
     const awardAll = awardsMarksToAll(q);
-    const gradable = awardAll || (!needsQuestionReview(q) && Boolean(range || optionsValid));
+    const gradable = awardAll || (!needsQuestionReview(q) && Boolean(ranges.length || optionSets.length));
     let status = gradable || (type === 'SUBJECTIVE' && !answered) ? 'unanswered' : 'ungraded', earned = 0;
     if (gradable) {
       gradableMarks += Number(q.marks);
       if (awardAll) {
         status = 'awarded'; earned = Number(q.marks);
       } else if (answered) {
-        const correct = type === 'NAT' ? Number(response) >= range.min && Number(response) <= range.max
-          : JSON.stringify([...response].sort()) === JSON.stringify([...q.correctOptions].sort());
+        const correct = type === 'NAT' ? ranges.some(range => Number(response) >= range.min && Number(response) <= range.max)
+          : optionSets.some(options => JSON.stringify([...response].sort()) === JSON.stringify([...options].sort()));
         status = correct ? 'correct' : 'wrong';
         earned = correct ? Number(q.marks) : type === 'MCQ' ? (-Number(q.marks) * (q.negativeFraction ?? negativeFraction) || 0) : 0;
       }

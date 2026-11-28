@@ -34,7 +34,24 @@ export const latexText = (text = '', { fitTables = false } = {}) => latexSegment
     ? '\\rule{2cm}{0.4pt}' : escapeProse(run).replace(/\r?\n/g, '\\par\n')).join(''))
   .join('');
 
-export const LISTINGS_UNICODE = String.raw`literate={≥}{{$\geq$}}1 {≤}{{$\leq$}}1 {≠}{{$\neq$}}1 {←}{{$\leftarrow$}}1 {→}{{$\rightarrow$}}1 {²}{{$^2$}}1 {×}{{$\times$}}1`;
+export const LISTINGS_UNICODE = String.raw`literate={≥}{{$\geq$}}1 {≤}{{$\leq$}}1 {≠}{{$\neq$}}1 {←}{{$\leftarrow$}}1 {→}{{$\rightarrow$}}1 {²}{{$^2$}}1 {×}{{$\times$}}1 {ε}{{$\varepsilon$}}1`;
+
+// Printed papers mix TeX formulas with literal mathematical characters.
+const unicodeMath = {
+  '−': '-', '×': '\\times', '→': '\\to', '←': '\\leftarrow', '∅': '\\varnothing',
+  'ε': '\\varepsilon', 'ϵ': '\\epsilon', '⊆': '\\subseteq', '⊂': '\\subset',
+  'Θ': '\\Theta', 'Δ': '\\Delta', 'Ω': '\\Omega', 'Σ': '\\Sigma', '≤': '\\leq',
+  '≥': '\\geq', '′': '\\prime', '≠': '\\ne', '²': '{}^2', 'ᵀ': '{}^\\mathsf{T}',
+  '⟹': '\\Longrightarrow', '⇔': '\\Leftrightarrow', '∧': '\\land', '∨': '\\lor',
+  '¬': '\\lnot', '◻': '\\square', '∩': '\\cap', '∞': '\\infty', '≡': '\\equiv',
+  '∈': '\\in', '∉': '\\notin', '⊥': '\\bot', '≈': '\\approx', '∥': '\\parallel',
+  '⌊': '\\lfloor', '⌋': '\\rfloor', '·': '\\cdot', '°': '{}^\\circ',
+};
+const unicodeText = { '₹': 'Rs.', '…': '\\ldots{}', '①': '\\textcircled{1}', '②': '\\textcircled{2}', '③': '\\textcircled{3}', '④': '\\textcircled{4}' };
+export const LATEX_UNICODE_PREAMBLE = Object.entries({
+  ...Object.fromEntries(Object.entries(unicodeMath).map(([char, tex]) => [char, '\\ensuremath{' + tex + '}'])),
+  ...unicodeText,
+}).map(([char, tex]) => '\\DeclareUnicodeCharacter{' + char.codePointAt(0).toString(16).toUpperCase() + '}{' + tex + '}').join('\n');
 
 const safeImage = (name) => /^[A-Za-z0-9 .()_-]+$/.test(name) && name !== '.' && name !== '..';
 const imageNames = (question) => (question.diagram || '').split(',').map((name) => name.trim()).filter(Boolean);
@@ -60,6 +77,16 @@ export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, 
   const code = q.code ? (codeRenderer ? codeRenderer(q.code)
     : `\n\\begin{lstlisting}\n${q.code.replace(/\\end\{lstlisting\}/g, '[end listing]')}\n\\end{lstlisting}\n`) : '';
   let codeUsed = false;
+  const inline = (index) => {
+    if (!names[index]) throw new Error('A mathematical expression has no image reference.');
+    used.add(index);
+    const file = imageRoot + '/' + names[index] + (q.ext || '.png');
+    return '\\raisebox{-0.4ex}{\\includegraphics[width=\\linewidth,height=2.35ex,keepaspectratio]{\\detokenize{' + file + '}}}';
+  };
+  const fragments = (text) => text.split(/(\[MATH_\d+\])/g).map(part => {
+    const match = part.match(/^\[MATH_(\d+)\]$/);
+    return match ? inline(Number(match[1]) - 1) : latexText(part, { fitTables: true });
+  }).join('');
   let body = (q.text || '').split(/(\[IMG_\d+\]|\[DIAGRAM_PLACEHOLDER\]|\[CODE\])/g).map((part) => {
     if (part === '[CODE]') { codeUsed = true; return code; }
     const match = part.match(/^\[IMG_(\d+)\]$/);
@@ -69,17 +96,18 @@ export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, 
       used.add(index);
       return image(names[index]);
     }
-    return latexText(part, { fitTables: true });
+    return fragments(part);
   }).join('');
+  const options = [q.optA, q.optB, q.optC, q.optD, ...(q.optE ? [q.optE] : [])];
+  for (const option of options) for (const match of (option || '').matchAll(/\[MATH_(\d+)\]/g)) used.add(Number(match[1]) - 1);
   names.forEach((name, i) => { if (!used.has(i)) body += image(name); });
   if (!codeUsed) body += code;
 
-  const options = [q.optA, q.optB, q.optC, q.optD, ...(q.optE ? [q.optE] : [])];
   if (options.some(Boolean)) {
     const renderOption = (option = '') => option.startsWith('IMG:') ? image(option.slice(4).trim())
       : q.isCodeOptions ? (option.includes('\n')
         ? `\\begin{tabular}[t]{@{}l@{}}${option.split(/\r?\n/).map(line=>`\\texttt{${escapeLatex(line)}}`).join('\\\\')}\\end{tabular}`
-        : `\\texttt{${escapeLatex(option)}}`) : latexText(option, { fitTables: true });
+        : `\\texttt{${escapeLatex(option)}}`) : fragments(option);
     const twoCols = !q.optE && (q.optLayout === '2col' || (q.optLayout !== '1col'
       && options.every((option) => (option || '').length <= 65 && !(option || '').includes('\n') && !(option || '').includes('$$'))));
     if (q.optLayout === '4col' && !q.optE) {

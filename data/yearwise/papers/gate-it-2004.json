@@ -1,0 +1,3088 @@
+{
+  "slug": "gate-it-2004",
+  "title": "GATE IT 2004",
+  "year": "2004",
+  "setNum": "",
+  "examPaper": "IT",
+  "questionCount": 90,
+  "totalMarks": 150,
+  "durationMinutes": 180,
+  "sourceSha256": "b54c54f17e183e8c0362d9c263b2d8fabb3207c3b6c4d1aafce6c825dbab7008",
+  "questions": [
+    {
+      "text": "In a population of $N$ families, 50% of the families have three children, 30% of the families have two children and the remaining families have one child. What is the probability that a randomly picked child belongs to a family with two children?",
+      "code": "",
+      "optA": "$\\frac{3}{23}$",
+      "optB": "$\\frac{6}{23}$",
+      "optC": "$\\frac{3}{10}$",
+      "optD": "$\\frac{3}{5}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "1",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Total children = (0.5*3+0.3*2+0.2)*N=2.3N; children in two-child families =0.6N. Required probability =0.6/2.3=6/23.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3642/gate-it-2004-question-1",
+      "verificationStatus": "independent-authored-review",
+      "number": 1,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "7.13.28",
+          "page": 220,
+          "answerKeyPage": 227,
+          "answer": "B",
+          "question": "1",
+          "url": "https://gateoverflow.in/3642/gate-it-2004-question-1"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a class of 200 students, 125 students have taken Programming Language course, 85 students have taken Data Structures course, 65 students have taken Computer Organization course; 50 students have taken both Programming Language and Data Structures, 35 students have taken both Programming Language and Computer Organization, 30 students have taken both Data Structures and Computer Organization; 15 students have taken all the three courses. How many students have not taken any of the three courses?",
+      "code": "",
+      "optA": "15",
+      "optB": "20",
+      "optC": "25",
+      "optD": "35",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "2",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Inclusion-exclusion gives 125+85+65-50-35-30+15=175 taking at least one course. Thus 200-175=25 take none. The book interchanges two intersection labels; their sum is unchanged.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3643/gate-it-2004-question-2",
+      "verificationStatus": "independent-authored-review",
+      "number": 2,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.13.24",
+          "page": 125,
+          "answerKeyPage": 127,
+          "answer": "C",
+          "question": "2",
+          "url": "https://gateoverflow.in/3643/gate-it-2004-question-2"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $a(x, y)$, $b(x, y)$, and $c(x, y)$ be three statements with variables $x$ and $y$ chosen from some universe. Consider the following statement:\n\n\n$$(\\exists x)(\\forall y)[(a(x, y) \\wedge b(x, y)) \\wedge \\neg c(x, y)]$$\n\n\nWhich one of the following is its equivalent?",
+      "code": "",
+      "optA": "$(\\forall x)(\\exists y)[(a(x, y) \\vee b(x, y)) \\rightarrow c(x, y)]$",
+      "optB": "$(\\exists x)(\\forall y)[(a(x, y) \\vee b(x, y)) \\wedge \\neg c(x, y)]$",
+      "optC": "$\\neg(\\forall x)(\\exists y)[(a(x, y) \\wedge b(x, y)) \\rightarrow c(x, y)]$",
+      "optD": "$\\neg(\\forall x)(\\exists y)[(a(x, y) \\vee b(x, y)) \\rightarrow c(x, y)]$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "3",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Negating C moves the quantifiers to exists x, for all y and negates the implication. Since not((a AND b) implies c) equals a AND b AND not c, C equals the stem.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3644/gate-it-2004-question-3",
+      "verificationStatus": "independent-authored-review",
+      "number": 3,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "3.1.30",
+          "page": 71,
+          "answerKeyPage": 81,
+          "answer": "C",
+          "question": "3",
+          "url": "https://gateoverflow.in/3644/gate-it-2004-question-3"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $R_1$ be a relation from $A = \\{1, 3, 5, 7\\}$ to $B = \\{2, 4, 6, 8\\}$ and $R_2$ be another relation from $B$ to $C = \\{1, 2, 3, 4\\}$ as defined below: \n(i) An element $x$ in $A$ is related to an element $y$ in $B$ (under $R_1$) if $x + y$ is divisible by 3. \n(ii) An element $x$ in $B$ is related to an element $y$ in $C$ (under $R_2$) if $x + y$ is even but not divisible by 3. \n\nWhich is the composite relation $R_1R_2$ from $A$ to $C$?",
+      "code": "",
+      "optA": "$R_1R_2 = \\{(1, 2), (1, 4), (3, 3), (5, 4), (7, 3)\\}$",
+      "optB": "$R_1R_2 = \\{(1, 2), (1, 3), (3, 2), (5, 2), (7, 3)\\}$",
+      "optC": "$R_1R_2 = \\{(1, 2), (3, 2), (3, 4), (5, 4), (7, 2)\\}$",
+      "optD": "$R_1R_2 = \\{(3, 2), (3, 4), (5, 1), (5, 3), (7, 1)\\}$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "4",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "R1 sends 1 and 7 to 2,8; 3 to 6; and 5 to 4. R2 sends 2 and 8 to 2; 6 to 2,4; and 4 to 4. Composition is {(1,2),(3,2),(3,4),(5,4),(7,2)}.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3645/gate-it-2004-question-4",
+      "verificationStatus": "independent-authored-review",
+      "number": 4,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.12.38",
+          "page": 120,
+          "answerKeyPage": 126,
+          "answer": "C",
+          "question": "4",
+          "url": "https://gateoverflow.in/3645/gate-it-2004-question-4"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the maximum number of edges in an acyclic undirected graph with $n$ vertices?",
+      "code": "",
+      "optA": "$n - 1$",
+      "optB": "$n$",
+      "optC": "$n + 1$",
+      "optD": "$2n-2$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "5",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A forest on n vertices with c components has n-c edges. Its maximum is a connected tree with n-1 edges. The selected scan's last distractor is 2n-2.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3646/gate-it-2004-question-5",
+      "verificationStatus": "independent-authored-review",
+      "number": 5,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.5.35",
+          "page": 50,
+          "answerKeyPage": 55,
+          "answer": "A",
+          "question": "5",
+          "url": "https://gateoverflow.in/3646/gate-it-2004-question-5"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What values of $x,y$ and $z$ satisfy the following system of linear equations?\n$$\\begin{bmatrix}1&2&3\\\\1&3&4\\\\2&2&3\\end{bmatrix}\\begin{bmatrix}x\\\\y\\\\z\\end{bmatrix}=\\begin{bmatrix}6\\\\8\\\\12\\end{bmatrix}$$",
+      "code": "",
+      "optA": "$x=6,\\;y=3,\\;z=2$",
+      "optB": "$x=12,\\;y=3,\\;z=-4$",
+      "optC": "$x=6,\\;y=6,\\;z=-4$",
+      "optD": "$x=12,\\;y=-3,\\;z=0$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "6",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Subtract row 1 from row 2 to obtain y+z=2; subtract twice row 1 from row 3 to obtain -2y-3z=0. Hence z=-4, y=6 and x=6.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3647/gate-it-2004-question-6",
+      "verificationStatus": "independent-authored-review",
+      "number": 6,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "6.13.17",
+          "page": 185,
+          "answerKeyPage": 188,
+          "answer": "C",
+          "question": "6",
+          "url": "https://gateoverflow.in/3647/gate-it-2004-question-6"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following regular expressions is NOT equivalent to the regular expression $(a + b + c)^*$?",
+      "code": "",
+      "optA": "$(a^* + b^* + c^*)^*$",
+      "optB": "$(a^*b^*c^*)^*$",
+      "optC": "$((ab)^* + c^*)^*$",
+      "optD": "$(a^*b^* + c^*)^*$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "7",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A, B and D can generate any word by splitting it into one-letter factors. C forces each a into an ab block and cannot generate the word a.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3648/gate-it-2004-question-7",
+      "verificationStatus": "independent-authored-review",
+      "number": 7,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.18.25",
+          "page": 392,
+          "answerKeyPage": 403,
+          "answer": "C",
+          "question": "7",
+          "url": "https://gateoverflow.in/3648/gate-it-2004-question-7"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the minimum number of NAND gates required to implement a 2-input EXCLUSIVE-OR function without using any other logic gate?",
+      "code": "",
+      "optA": "3",
+      "optB": "4",
+      "optC": "5",
+      "optD": "6",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "8",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Let t=NAND(a,b), u=NAND(a,t), v=NAND(b,t); NAND(u,v) is a XOR b. This uses four two-input NAND gates, the minimum when no complemented inputs or other gates are supplied.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3649/gate-it-2004-question-8",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 8,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.24.6",
+          "page": 341,
+          "answerKeyPage": 362,
+          "answer": "B",
+          "question": "8",
+          "url": "https://gateoverflow.in/3649/gate-it-2004-question-8"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following statements is FALSE?",
+      "code": "",
+      "optA": "There exist context-free languages such that all the context-free grammars generating them are ambiguous",
+      "optB": "An unambiguous context-free grammar always has a unique parse tree for each string of the language generated by it",
+      "optC": "Both deterministic and non-deterministic pushdown automata always accept the same set of languages",
+      "optD": "A finite set of string from some alphabet is always a regular language",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "9",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Deterministic context-free languages are a proper subset of context-free languages. DPDA and NPDA therefore do not accept the same class. The other three assertions are standard valid properties.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3650/gate-it-2004-question-9",
+      "verificationStatus": "independent-authored-review",
+      "number": 9,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.12.6",
+          "page": 377,
+          "answerKeyPage": 403,
+          "answer": "C",
+          "question": "9",
+          "url": "https://gateoverflow.in/3650/gate-it-2004-question-9"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the minimum size of ROM required to store the complete truth table of an $8\\text{-bit}\\times8\\text{-bit}$ multiplier?",
+      "code": "",
+      "optA": "$32\\ \\mathrm{K}\\times16$ bits",
+      "optB": "$64\\ \\mathrm{K}\\times16$ bits",
+      "optC": "$16\\ \\mathrm{K}\\times32$ bits",
+      "optD": "$64\\ \\mathrm{K}\\times32$ bits",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "10",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Two 8-bit operands give 16 address bits and hence 2^16=64K input combinations. Each product needs 16 bits, so ROM size is 64K by 16 bits.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3651/gate-it-2004-question-10",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 10,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.31.4",
+          "page": 359,
+          "answerKeyPage": 363,
+          "answer": "B",
+          "question": "10",
+          "url": "https://gateoverflow.in/3651/gate-it-2004-question-10"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the bit rate of a video terminal unit with $50$ characters/line, $8$ bits/character and horizontal sweep time of $100 \\mu \\mathrm{s}$ (including $20 \\mu \\mathrm{s}$ of retrace time)?",
+      "code": "",
+      "optA": "$8 \\text{Mbps}$",
+      "optB": "$6.4 \\text{Mbps}$",
+      "optC": "$0.5\\text{ Mbps}$",
+      "optD": "$0.64 \\text{Mbps}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "11",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Source defect: this scan prints 50 characters/line, whereas the book and discussion print 80. The literal scan gives average rate 50*8/(100 microseconds)=4 Mbps (or active-sweep rate 5 Mbps), neither offered. The 80-character reference variant gives conventional B, 6.4 Mbps. Self-assess this preserved variant.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3652/gate-it-2004-question-11-isro2011-33",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 11,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.11.6",
+          "page": 395,
+          "answerKeyPage": 468,
+          "answer": "B",
+          "question": "11, ISRO2011-33",
+          "url": "https://gateoverflow.in/3652/gate-it-2004-question-11-isro2011-33"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Consider a system with 2 level cache. Access times of Level 1 cache, Level 2 cache and main memory are 1 ns, 10 ns, and 500 ns, respectively. The hit rates of Level 1 and Level 2 caches are 0.5 and 0.9, respectively. What is the average access time of the system ignoring the search time within the cache?",
+      "code": "",
+      "optA": "13.0 ns",
+      "optB": "12.5 ns",
+      "optC": "12.6 ns",
+      "optD": "12.4 ns",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "12",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Source defect: this scan prints L1 hit rate 0.5, whereas the book/discussion use 0.8. Both print main-memory time 500 ns. Ignoring miss search times, the literal values give .5*1+.5*.9*10+.5*.1*500=30 ns, absent. The reference variant gives .8*1+.2*.9*10+.2*.1*500=12.6 ns, C. Self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3653/gate-it-2004-question-12-isro2016-77",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 12,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.5.62",
+          "page": 48,
+          "answerKeyPage": 93,
+          "answer": "C",
+          "question": "12, ISRO2016-77",
+          "url": "https://gateoverflow.in/3653/gate-it-2004-question-12-isro2016-77"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Let P be a singly linked list. Let Q be the pointer to an intermediate node x in the list. What is the worst-case time complexity of the best-known algorithm to delete the node x from the list ?",
+      "code": "",
+      "optA": "$O(n)$",
+      "optB": "$O(\\log^2 n)$",
+      "optC": "$O(\\log n)$",
+      "optD": "$O(1)$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "13",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Copy the successor's payload into x and bypass/free the successor. Because x is intermediate, it has a successor; logical deletion takes O(1). This conventional answer permits payload copying and does not require freeing the identical node allocation.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3654/gate-it-2004-question-13",
+      "verificationStatus": "independent-authored-review",
+      "number": 13,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.10.23",
+          "page": 238,
+          "answerKeyPage": 254,
+          "answer": "A",
+          "question": "13",
+          "url": "https://gateoverflow.in/3654/gate-it-2004-question-13"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following is NOT shared by the threads of the same process?",
+      "code": "",
+      "optA": "Stack",
+      "optB": "Address Space",
+      "optC": "File Descriptor Table",
+      "optD": "Message Queue",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "14",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A thread has its own execution stack and registers. Threads of one process share its address space and process resources, including its file descriptor table.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3655/gate-it-2004-question-14",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 14,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.31.10",
+          "page": 458,
+          "answerKeyPage": 469,
+          "answer": "A",
+          "question": "14",
+          "url": "https://gateoverflow.in/3655/gate-it-2004-question-14"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $x$ be an integer which can take a value of 0 or 1. The statement [CODE] is equivalent to which one of the following ?",
+      "code": "if (x == 0) x = 1;\nelse x = 0;",
+      "optA": "x = 1 + x;",
+      "optB": "x = 1-x;",
+      "optC": "x = x-1;",
+      "optD": "x = 1% x;",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "15",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For x in {0,1}, 1-x maps 0 to 1 and 1 to 0. The other expressions fail this truth table; 1%x is undefined at zero.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3656/gate-it-2004-question-15",
+      "verificationStatus": "independent-authored-review",
+      "number": 15,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "5.5.6",
+          "page": 283,
+          "answerKeyPage": 319,
+          "answer": "B",
+          "question": "15",
+          "url": "https://gateoverflow.in/3656/gate-it-2004-question-15"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following commands or sequences of commands will rename a file x to file y in a Unix system?\n1. mv y, x\n2. mv x, y\n3. cp y, x\n   rm x\n4. cp x, y\n   rm x",
+      "code": "",
+      "optA": "(II) or (III)",
+      "optB": "(II) or (IV)",
+      "optC": "(I) or (III)",
+      "optD": "(II) only",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "16",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "In the intended Unix argument notation, mv x y renames x to y; cp x y followed by rm x has the same final filename effect if both succeed. The scan prints commas as argument separators. Read literally by a shell those commas are filename characters, so the answer assumes the intended separator notation.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3657/gate-it-2004-question-16",
+      "verificationStatus": "independent-authored-review",
+      "number": 16,
+      "answer": "(B)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a software project, COCOMO (Constructive Cost Model) is used to estimate",
+      "code": "",
+      "optA": "effort and duration based on the size of the software",
+      "optB": "size and duration based on the effort of the software",
+      "optC": "effort and cost based on the duration of the software",
+      "optD": "size, effort and duration based on the cost of the software",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "17",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Basic COCOMO uses estimated size (traditionally KLOC) to calculate person-month effort by a power law, then development duration from effort. Thus size is the input and effort/duration are the estimates.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3658/gate-it-2004-question-17",
+      "verificationStatus": "independent-authored-review",
+      "number": 17,
+      "answer": "(A)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The diagram that helps in understanding and representing user requirements for a software project using UML (Unified Modeling Language) is",
+      "code": "",
+      "optA": "Entity Relationship Diagram",
+      "optB": "Development Diagram",
+      "optC": "Data Flow Diagram",
+      "optD": "Use Case Diagram",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "18",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Use cases identify actors and the externally visible system services they require. A UML use case diagram therefore captures functional user requirements.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3659/gate-it-2004-question-18",
+      "verificationStatus": "independent-authored-review",
+      "number": 18,
+      "answer": "(D)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A software organization has been assessed at SEI CMM Level 4. Which of the following does the organization need to practice besides Process Change Management and Technology Change Management in order to achieve level 5?",
+      "code": "",
+      "optA": "Defect Detection",
+      "optB": "Defect Prevention",
+      "optC": "Defect Isolation",
+      "optD": "Defect Propagation",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "19",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Historical SW-CMM level 5 adds Defect Prevention together with Technology Change Management and Process Change Management. Hence the missing practice is defect prevention.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3660/gate-it-2004-question-19",
+      "verificationStatus": "independent-authored-review",
+      "number": 19,
+      "answer": "(B)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A software configuration management tool helps in",
+      "code": "",
+      "optA": "Keeping track of the schedule based on the milestones reached",
+      "optB": "Maintaining different versions of the configurable items",
+      "optC": "Managing manpower distribution by changing the project structure",
+      "optD": "All of the above",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "20",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Configuration management identifies configurable artifacts and controls versions, baselines and changes. Scheduling and staffing are broader project-management functions, so B is the specific function.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3661/gate-it-2004-question-20",
+      "verificationStatus": "independent-authored-review",
+      "number": 20,
+      "answer": "(B)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which level of locking provides the highest degree of concurrency in a relational database?",
+      "code": "",
+      "optA": "Page",
+      "optB": "Table",
+      "optC": "Row",
+      "optD": "Page, table and row level locking allow the same degree of concurrency",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "21",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Row locks restrict the smallest listed unit, letting transactions access different rows concurrently even on the same page. Page and table locks block more unrelated work.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3662/gate-it-2004-question-21",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 21,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.25.22",
+          "page": 268,
+          "answerKeyPage": 274,
+          "answer": "C",
+          "question": "21",
+          "url": "https://gateoverflow.in/3662/gate-it-2004-question-21"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following statements is FALSE?",
+      "code": "",
+      "optA": "Packet switching leads to better utilization of bandwidth resources than circuit switching",
+      "optB": "Packet switching results in less variation in delay than circuit switching",
+      "optC": "Packet switching requires more per-packet processing than circuit switching",
+      "optD": "Packet switching can lead to reordering unlike in circuit switching",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "22",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Packet switching introduces queueing and variable delay. Reserved circuits usually provide more predictable timing, making the claim of lower variation for packet switching false.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3663/gate-it-2004-question-22",
+      "verificationStatus": "independent-authored-review",
+      "number": 22,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.24.4",
+          "page": 142,
+          "answerKeyPage": 165,
+          "answer": "B",
+          "question": "22",
+          "url": "https://gateoverflow.in/3663/gate-it-2004-question-22"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following statements is FALSE?",
+      "code": "",
+      "optA": "TCP guarantees a minimum communication rate",
+      "optB": "TCP ensures in-order delivery",
+      "optC": "TCP reacts to congestion by reducing sender window size",
+      "optD": "TCP employs retransmission to compensate for packet loss",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "23",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "TCP provides reliable ordered byte delivery and congestion response, but reserves no bandwidth and guarantees no minimum communication rate.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3664/gate-it-2004-question-23",
+      "verificationStatus": "independent-authored-review",
+      "number": 23,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.35.16",
+          "page": 162,
+          "answerKeyPage": 166,
+          "answer": "A",
+          "question": "23",
+          "url": "https://gateoverflow.in/3664/gate-it-2004-question-23"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following statements is false?",
+      "code": "",
+      "optA": "HTTP runs over TCP",
+      "optB": "HTTP describes the structure of web page",
+      "optC": "HTTP allows information to be stored in a URL",
+      "optD": "HTTP can be used to test the validity of a hypertext link",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "24",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "In this historical HTTP/TCP setting, HTTP transfers representations; HTML describes page structure. URLs can contain query data and HTTP responses can check links. B is false.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3665/gate-it-2004-question-24",
+      "verificationStatus": "independent-authored-review",
+      "number": 24,
+      "answer": "(B)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A sender is employing public key cryptography to send a secret message to a receiver. Which one of the following statements is true?",
+      "code": "",
+      "optA": "Sender encrypts using receiver's public key",
+      "optB": "Sender encrypts using his own public key",
+      "optC": "Receiver decrypts using sender's public key",
+      "optD": "Receiver decrypts using his own public key",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "25",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For confidentiality, encrypt with the receiver's public key and decrypt with the receiver's matching private key. The alternatives name the wrong owner or a public decryption key.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3666/gate-it-2004-question-25",
+      "verificationStatus": "independent-authored-review",
+      "number": 25,
+      "answer": "(A)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A subnet has been assigned a subnet mask of 255.255.255.192. What is the maximum number of hosts that can belong to this subnet?",
+      "code": "",
+      "optA": "$14$",
+      "optB": "$30$",
+      "optC": "$62$",
+      "optD": "$126$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "26",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The /26 mask leaves six host bits: 2^6=64 addresses. Excluding subnet and broadcast addresses leaves 62 conventional usable hosts.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3667/gate-it-2004-question-26",
+      "verificationStatus": "independent-authored-review",
+      "number": 26,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.34.16",
+          "page": 157,
+          "answerKeyPage": 166,
+          "answer": "C",
+          "question": "26",
+          "url": "https://gateoverflow.in/3667/gate-it-2004-question-26"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A host is connected to a Department network which is part of a University network. The University network, in turn, is part of the Internet. The largest network in which the Ethernet address of the host is unique is",
+      "code": "",
+      "optA": "the subnet to which the host belongs",
+      "optB": "the Department network",
+      "optC": "the University network",
+      "optD": "the Internet",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "27",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The historical question assumes globally administered Ethernet MAC addresses, intended to be globally unique. Therefore the largest listed domain is the Internet. Duplicated, spoofed and locally administered addresses are outside this assumption.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3668/gate-it-2004-question-27",
+      "verificationStatus": "independent-authored-review",
+      "number": 27,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.19.5",
+          "page": 136,
+          "answerKeyPage": 165,
+          "answer": "D",
+          "question": "27",
+          "url": "https://gateoverflow.in/3668/gate-it-2004-question-27"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In TCP, a unique sequence number is assigned to each",
+      "code": "",
+      "optA": "byte",
+      "optB": "word",
+      "optC": "segment",
+      "optD": "message",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "28",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "TCP numbers positions in its byte stream. A segment carries the sequence number of its first data byte, rather than one independent sequence number per segment.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3669/gate-it-2004-question-28",
+      "verificationStatus": "independent-authored-review",
+      "number": 28,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.35.17",
+          "page": 162,
+          "answerKeyPage": 166,
+          "answer": "A",
+          "question": "28",
+          "url": "https://gateoverflow.in/3669/gate-it-2004-question-28"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following objects can be used in expressions and scriptlets in JSP (Java Server Pages) without explicitly declaring them?",
+      "code": "",
+      "optA": "session and request only",
+      "optB": "request and response only",
+      "optC": "response and session only",
+      "optD": "session, request and response",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "29",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "JSP supplies request, response and session as implicit objects. Session assumes the default session-enabled page setting. All three are usable without explicit declaration.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3672/gate-it-2004-question-29",
+      "verificationStatus": "independent-authored-review",
+      "number": 29,
+      "answer": "(D)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following statements.\n1. telnet, ftp and http are application layer protocols.\n2. EJB (Enterprise Java Beans) components can be deployed in a J2EE (Java 2 Enterprise Edition) application server.\n3. If two languages conform to the Common Language Specifications (CLS) of the Microsoft .NET framework, then a class defined in any one of them may be inherited in the other.\nWhich statements are true?",
+      "code": "",
+      "optA": "1 and 2 only",
+      "optB": "2 and 3 only",
+      "optC": "1 and 3 only",
+      "optD": "1, 2 and 3",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "30",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Telnet, FTP and HTTP are application protocols. J2EE application servers host Enterprise JavaBeans. CLS-compliant .NET languages support cross-language inheritance within common type-system rules. All three statements are intended true.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3673/gate-it-2004-question-30",
+      "verificationStatus": "independent-authored-review",
+      "number": 30,
+      "answer": "(D)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $p$, $q$, $r$ and $s$ be four primitive statements. Consider the following arguments:\n1. $[(\\neg p \\vee q) \\wedge (r \\rightarrow s) \\wedge (p \\vee r)] \\rightarrow (\\neg s \\rightarrow q)$\n2. $[(\\neg p \\wedge q) \\wedge [q \\rightarrow (p \\rightarrow r)]] \\rightarrow \\neg r$\n3. $[[(q \\wedge r) \\rightarrow p] \\wedge (\\neg q \\wedge p)] \\rightarrow r$\n4. $[p \\wedge (p \\rightarrow r) \\wedge (q \\vee \\neg r)] \\rightarrow q$\nWhich of the above arguments are valid?",
+      "code": "",
+      "optA": "1 and 2",
+      "optB": "1 and 3",
+      "optC": "1 and 4",
+      "optD": "1, 2, 3 and 4",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "31",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Argument 1: not s forces not r, then p OR r forces p, and not p OR q forces q. Argument 4: p and p implies r give r, so q OR not r forces q. Argument 2 fails for p=false,q=true,r=true; argument 3 fails for p=true,q=false,r=false. Thus 1 and 4.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3674/gate-it-2004-question-31",
+      "verificationStatus": "independent-authored-review",
+      "number": 31,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "3.3.40",
+          "page": 81,
+          "answerKeyPage": 81,
+          "answer": "C",
+          "question": "31",
+          "url": "https://gateoverflow.in/3674/gate-it-2004-question-31"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $A$ be an $n\\times n$ matrix of the following form.\n$$A=\\begin{bmatrix}\n3&1&0&0&\\cdots&0&0&0\\\\\n1&3&1&0&\\cdots&0&0&0\\\\\n0&1&3&1&0&\\cdots&0&0\\\\\n0&0&1&3&1&\\cdots&0&0\\\\\n\\vdots&&&&&&&\\vdots\\\\\n0&0&0&0&\\cdots&1&3&1\\\\\n0&0&0&0&\\cdots&0&1&3\n\\end{bmatrix}_{n\\times n}$$\nWhat is the value of the determinant of $A$?",
+      "code": "",
+      "optA": "$\\left(\\dfrac{5+\\sqrt3}{2}\\right)^{n-1}\\left(\\dfrac{5\\sqrt3+7}{2\\sqrt3}\\right)+\\left(\\dfrac{5-\\sqrt3}{2}\\right)^{n-1}\\left(\\dfrac{5\\sqrt3-7}{2\\sqrt3}\\right)$",
+      "optB": "$\\left(\\dfrac{7+\\sqrt5}{2}\\right)^{n-1}\\left(\\dfrac{7\\sqrt5+3}{2\\sqrt5}\\right)+\\left(\\dfrac{7-\\sqrt5}{2}\\right)^{n-1}\\left(\\dfrac{7\\sqrt5-3}{2\\sqrt5}\\right)$",
+      "optC": "$\\left(\\dfrac{3+\\sqrt7}{2}\\right)^{n-1}\\left(\\dfrac{3\\sqrt7+5}{2\\sqrt7}\\right)+\\left(\\dfrac{3-\\sqrt7}{2}\\right)^{n-1}\\left(\\dfrac{3\\sqrt7-5}{2\\sqrt7}\\right)$",
+      "optD": "$\\left(\\dfrac{3+\\sqrt5}{2}\\right)^{n-1}\\left(\\dfrac{3\\sqrt5+7}{2\\sqrt5}\\right)+\\left(\\dfrac{3-\\sqrt5}{2}\\right)^{n-1}\\left(\\dfrac{3\\sqrt5-7}{2\\sqrt5}\\right)$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "32",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Expansion gives D(n)=3D(n-1)-D(n-2), D(0)=1,D(1)=3. Characteristic roots are (3+sqrt(5))/2 and (3-sqrt(5))/2. Initial conditions give the coefficients (3sqrt(5)+7)/(2sqrt(5)) and (3sqrt(5)-7)/(2sqrt(5)) in D.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3675/gate-it-2004-question-32",
+      "verificationStatus": "independent-authored-review",
+      "number": 32,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "6.2.11",
+          "page": 164,
+          "answerKeyPage": 187,
+          "answer": "D",
+          "question": "32",
+          "url": "https://gateoverflow.in/3675/gate-it-2004-question-32"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $X$ and $Y$ be two exponentially distributed and independent random variables with mean $\\alpha$ and $\\beta$, respectively. If $Z=\\min(X,Y)$, then the mean of $Z$ is given by",
+      "code": "",
+      "optA": "$\\frac{1}{\\alpha+\\beta}$",
+      "optB": "$\\min(\\alpha,\\beta)$",
+      "optC": "$\\frac{\\alpha\\beta}{\\alpha+\\beta}$",
+      "optD": "$\\alpha+\\beta$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "33",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Independence gives P(min(X,Y)>z)=exp(-z/alpha-z/beta). Its rate is 1/alpha+1/beta, so the mean is alpha*beta/(alpha+beta).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3676/gate-it-2004-question-33",
+      "verificationStatus": "independent-authored-review",
+      "number": 33,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "7.9.6",
+          "page": 212,
+          "answerKeyPage": 227,
+          "answer": "C",
+          "question": "33",
+          "url": "https://gateoverflow.in/3676/gate-it-2004-question-33"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $H_1,H_2,H_3,\\ldots$ be harmonic numbers. Then for $n\\in\\mathbb Z^+$, $\\sum_{j=1}^n H_j$ can be expressed as",
+      "code": "",
+      "optA": "$nH_{n+1}-(n+1)$",
+      "optB": "$(n+1)H_n-n$",
+      "optC": "$(n+1)H_n-n$",
+      "optD": "$(n+1)H_{n+1}-(n+1)$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "34",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Interchange summations: sum H(j)=sum from k=1 to n of (n-k+1)/k=(n+1)H(n)-n. This scan duplicates that expression in B and C. D is also equivalent because H(n+1)=H(n)+1/(n+1). Multiple correct choices require self-assessment.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3677/gate-it-2004-question-34",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 34,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "1.7.6",
+          "page": 29,
+          "answerKeyPage": 30,
+          "answer": "B",
+          "question": "34",
+          "url": "https://gateoverflow.in/3677/gate-it-2004-question-34"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "In how many ways can we distribute 5 distinct balls, $B_1, B_2, ..., B_5$ in 5 distinct cells, $C_1, C_2, ..., C_5$ such that Ball $B_i$ is not in cell $C_i, \\forall i = 1, 2, ..., 5$ and each cell contains exactly one ball?",
+      "code": "",
+      "optA": "44",
+      "optB": "96",
+      "optC": "120",
+      "optD": "3125",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "35",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "These are derangements: !5=5!*(1-1+1/2!-1/3!+1/4!-1/5!)=44.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3678/gate-it-2004-question-35",
+      "verificationStatus": "independent-authored-review",
+      "number": 35,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "1.1.6",
+          "page": 21,
+          "answerKeyPage": 30,
+          "answer": "A",
+          "question": "35",
+          "url": "https://gateoverflow.in/3678/gate-it-2004-question-35"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "If matrix $X=\\begin{bmatrix}a&1\\\\-a^2+a-1&1-a\\end{bmatrix}$ and $X^2-X+I=O$ ($I$ is the identity matrix and $O$ is the zero matrix), then the inverse of $X$ is",
+      "code": "",
+      "optA": "$\\begin{bmatrix}1-a&-1\\\\a^2&a\\end{bmatrix}$",
+      "optB": "$\\begin{bmatrix}1-a&-1\\\\a^2-a+1&a\\end{bmatrix}$",
+      "optC": "$\\begin{bmatrix}-a&1\\\\-a^2+a-1&1-a\\end{bmatrix}$",
+      "optD": "$\\begin{bmatrix}a^2-a+1&a\\\\1&1-a\\end{bmatrix}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "36",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "X^2-X+I=0 implies X(I-X)=I, hence X inverse=I-X=[[1-a,-1],[a^2-a+1,a]], option B.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3679/gate-it-2004-question-36",
+      "verificationStatus": "independent-authored-review",
+      "number": 36,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "6.6.23",
+          "page": 178,
+          "answerKeyPage": 187,
+          "answer": "B",
+          "question": "36",
+          "url": "https://gateoverflow.in/3679/gate-it-2004-question-36"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the number of vertices in an undirected connected graph with 27 edges, 6 vertices of degree 2, 3 vertices of degree 4 and remaining of degree 3?",
+      "code": "",
+      "optA": "10",
+      "optB": "11",
+      "optC": "18",
+      "optD": "19",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "37",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The degree sum is 54. The specified vertices contribute 6*2+3*4=24. The remaining (54-24)/3=10 vertices give 6+3+10=19 total.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3680/gate-it-2004-question-37",
+      "verificationStatus": "independent-authored-review",
+      "number": 37,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.5.34",
+          "page": 50,
+          "answerKeyPage": 55,
+          "answer": "D",
+          "question": "37",
+          "url": "https://gateoverflow.in/3680/gate-it-2004-question-37"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "If $f(1)=2$, $f(2)=4$ and $f(4)=16$, what is the value of $f(3)$ using Lagrange's interpolation formula?",
+      "code": "",
+      "optA": "8",
+      "optB": "$8\\frac13$",
+      "optC": "$8\\frac23$",
+      "optD": "9",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "38",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "At x=3, the three Lagrange terms are -2/3, 4 and 16/3. Their sum is 26/3=8 2/3.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3681/gate-it-2004-question-38",
+      "verificationStatus": "independent-authored-review",
+      "number": 38,
+      "answer": "(C)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following iterative root finding methods and convergence properties:\nIterative root finding methods:\nQ. False Position\nR. Newton Raphson\nS. Secant\nT. Successive Approximation\nConvergence properties:\nI. Order of convergence = 1.62\nII. Order of convergence = 2\nIII. Order of convergence = 1 with guarantee of convergence\nIV. Order of convergence = 1 with no guarantee of convergence\nThe correct matching of the methods and properties is",
+      "code": "",
+      "optA": "Q-II, R-IV, S-III, T-I",
+      "optB": "Q-III, R-II, S-I, T-IV",
+      "optC": "Q-II, R-I, S-IV, T-III",
+      "optD": "Q-I, R-IV, S-II, T-III",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "39",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Under the usual simple-root and bracketing hypotheses, false position is linear with a retained root bracket, Newton is quadratic, secant has order about 1.62, and unrestricted fixed-point iteration has no convergence guarantee. Match Q-III,R-II,S-I,T-IV.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3682/gate-it-2004-question-39",
+      "verificationStatus": "independent-authored-review",
+      "number": 39,
+      "answer": "(B)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $M=(K,\\Sigma,\\Gamma,\\Delta,s,F)$ be a pushdown automaton, where $K=\\{s,f\\}$, $F=\\{f\\}$, $\\Sigma=\\{a,b\\}$, $\\Gamma=\\{a\\}$ and\n$$\\Delta=\\left\\{\\begin{array}{l}((s,a,\\epsilon),(s,a)),\\ ((s,b,\\epsilon),(s,a)),\\\\((s,a,\\epsilon),(f,\\epsilon)),\\\\((f,a,a),(f,\\epsilon)),\\ ((f,b,a),(f,\\epsilon))\\end{array}\\right\\}$$\nWhich one of the following strings is not a member of $L(M)$?",
+      "code": "",
+      "optA": "aaa",
+      "optB": "aabab",
+      "optC": "baaba",
+      "optD": "bab",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "40",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The scan prints the s-to-f transition with an epsilon stack argument. Empty-stack acceptance of that literal variant accepts the listed odd words with middle a and rejects bab. Acceptance by final state admits bab too; discussion variants instead pop a on that transition. Preserve the scan and self-assess because the acceptance convention and transition differ.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3683/gate-it-2004-question-40",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 40,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.15.12",
+          "page": 382,
+          "answerKeyPage": 403,
+          "answer": "B",
+          "question": "40",
+          "url": "https://gateoverflow.in/3683/gate-it-2004-question-40"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Let $M = (K, \\Sigma, \\delta, s, F)$ be a finite state automaton, where $K = \\{A, B\\}$, $\\Sigma = \\{a, b\\}$, $s = A$, $F = \\{B\\}$, $\\delta(A, a) = A$, $\\delta(A, b) = B$, $\\delta(B, a) = B$ and $\\delta(B, a) = A$. A grammar to generate the language accepted by M can be specified as $G = (V, \\Sigma, R, S)$, Where $V = K \\cup \\Sigma$, and $S = A$. Which one of the following set of rules will make $L(G) = L(M)$?",
+      "code": "",
+      "optA": "$\\{A \\rightarrow aB, A \\rightarrow bA, B \\rightarrow bA, B \\rightarrow aA, B \\rightarrow \\epsilon\\}$",
+      "optB": "$\\{A\\to aA,A\\to bB,B\\to bB,B\\to aA,B\\to\\epsilon\\}$",
+      "optC": "$\\{A\\to bB,A\\to aB,B\\to aA,B\\to bA,A\\to\\epsilon\\}$",
+      "optD": "$\\{A\\to aA,A\\to bA,B\\to bB,B\\to aA,A\\to\\epsilon\\}$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "41",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Automaton conversion requires A->aA|bB and B->aB|bA|epsilon. The intended B is this rule set. The scan repeats delta(B,a) with conflicting destinations and prints B->bB instead of B->aB in B. Preserve both defects and self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3684/gate-it-2004-question-41",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 41,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.7.33",
+          "page": 359,
+          "answerKeyPage": 402,
+          "answer": "B",
+          "question": "41",
+          "url": "https://gateoverflow.in/3684/gate-it-2004-question-41"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Using a 4-bit 2's complement arithmetic, which of the following additions will result in an overflow?\n1. $1100 + 1100$    2. $0011 + 0111$\n3. $1111 + 0111$",
+      "code": "",
+      "optA": "1 only",
+      "optB": "2 only",
+      "optC": "3 only",
+      "optD": "1 and 3 only",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "42",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Signed four-bit range is -8 to 7. -4-4=-8 and -1+7=6 fit; 3+7=10 does not. Only addition 2 overflows.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3685/gate-it-2004-question-42",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 42,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.28.52",
+          "page": 357,
+          "answerKeyPage": 363,
+          "answer": "B",
+          "question": "42",
+          "url": "https://gateoverflow.in/3685/gate-it-2004-question-42"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The number $(123456)_8$ is equivalent to",
+      "code": "",
+      "optA": "$(A72E)_{16}\\text{ and }(22130232)_4$",
+      "optB": "$(A72E)_{16}\\text{ and }(22131122)_4$",
+      "optC": "$(A73E)_{16}\\text{ and }(22130232)_4$",
+      "optD": "$(A62E)_{16}\\text{ and }(22120232)_4$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "43",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Octal 123456 gives binary 001010011100101110. Grouping into nibbles gives A72E; pairs give base-4 22130232.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3686/gate-it-2004-question-43",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 43,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.28.53",
+          "page": 357,
+          "answerKeyPage": 363,
+          "answer": "A",
+          "question": "43",
+          "url": "https://gateoverflow.in/3686/gate-it-2004-question-43"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The function $AB'C+A'BC+ABC'+A'B'C+AB'C'$ is equivalent to",
+      "code": "",
+      "optA": "$AC'+AB+A'C$",
+      "optB": "$AB'AC'+A'C$",
+      "optC": "$A'B+AC'+AB'$",
+      "optD": "$A'B+AC+AB'$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "44",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Minterms are 1,3,4,5,6. A'C covers 1,3; AB' covers 4,5; AC' covers 4,6. Thus AB'+AC'+A'C, intended B. The selected scan's first plus in B is missing/unclear (printed AB' AC'+A'C), so the literal option is defective; self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3687/gate-it-2004-question-44",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 44,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.4.33",
+          "page": 296,
+          "answerKeyPage": 361,
+          "answer": "B",
+          "question": "44",
+          "url": "https://gateoverflow.in/3687/gate-it-2004-question-44"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "A serial transmission $T_1$ uses 8 information bits, 2 start bits, 1 stop bit and 1 parity bit for each character. A synchronous transmission $T_2$ uses 3 eight-bit sync characters followed by 30 eight-bit information characters. If the bit rate is 1200 bits/second in both cases, what are the transfer rates of $T_1$ and $T_2$?",
+      "code": "",
+      "optA": "100 characters/sec, 153 characters/sec",
+      "optB": "80 characters/sec, 136 characters/sec",
+      "optC": "100 characters/sec, 136 characters/sec",
+      "optD": "80 characters/sec, 153 characters/sec",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "45",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "T1 sends 12 bits per character, so 1200/12=100 characters/s. T2 sends 30 useful characters per 33*8 bits: 1200*30/264=136.36, approximately 136 characters/s.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3688/gate-it-2004-question-45",
+      "verificationStatus": "independent-authored-review",
+      "number": 45,
+      "answer": "(C)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "If we use internal data forwarding to speed up the performance of a CPU (R1, R2 and R3 are registers and M[100] is a memory reference), then the sequence of operations\n$$\\begin{array}{l}R1\\to M[100]\\\\M[100]\\to R2\\\\M[100]\\to R3\\end{array}$$\ncan be replaced by",
+      "code": "",
+      "optA": "$\\begin{array}{l}R1\\to R3\\\\R2\\to M[100]\\end{array}$",
+      "optB": "$\\begin{array}{l}M[100]\\to R2\\\\R1\\to R2\\\\R2\\to R3\\end{array}$",
+      "optC": "$\\begin{array}{l}R1\\to M[100]\\\\R2\\to R3\\end{array}$",
+      "optD": "$\\begin{array}{l}R1\\to R2\\\\R1\\to R3\\\\R2\\to M[100]\\end{array}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "46",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "After R1->R2 and R1->R3, writing R2->M[100] preserves the original R1 in all three destinations. This is the selected scan's D; the book instead writes R1->M[100], also equivalent. Source B's final transfer is R2->R3.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3689/gate-it-2004-question-46",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 46,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.21.19",
+          "page": 74,
+          "answerKeyPage": 94,
+          "answer": "D",
+          "question": "46",
+          "url": "https://gateoverflow.in/3689/gate-it-2004-question-46"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a pipeline processor with 4 stages S1 to S4. We want to execute the following loop:\n[CODE]\nwhere the time taken (in ns) by instructions I1 to I4 for stages S1 to S4 are given below:\n$$\\begin{array}{c|cccc}&\\mathrm{S1}&\\mathrm{S2}&\\mathrm{S3}&\\mathrm{S4}\\\\\\hline\n\\mathrm{I1:}&1&2&1&2\\\\\\mathrm{I2:}&2&1&2&1\\\\\\mathrm{I3:}&1&1&2&1\\\\\\mathrm{I4:}&2&1&2&1\\end{array}$$\nThe output of I1 for i = 2 will be available after",
+      "code": "for (i = 1; i <= 1000; i++) {I1, I2, I3, I4}",
+      "optA": "11 ns",
+      "optB": "12 ns",
+      "optC": "13 ns",
+      "optD": "28 ns",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "47",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For the intended variable-duration asynchronous pipeline, finish(i,j)=max(finish(i-1,j),finish(i,j-1))+duration(i,j). S4 completions for I1,I2,I3,I4,I1 are 6,7,9,11,13 ns. Thus C. A fixed two-nanosecond clock gives a different value; the practice uses the intended variable-stage convention.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3690/gate-it-2004-question-47",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 47,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.24.34",
+          "page": 89,
+          "answerKeyPage": 94,
+          "answer": "C",
+          "question": "47",
+          "url": "https://gateoverflow.in/3690/gate-it-2004-question-47"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a fully associative cache with 8 cache blocks (numbered 0-7) and the following sequence of memory block requests: 4, 3, 25, 8, 19, 6, 25, 8, 16, 35, 45, 22, 8, 3, 16, 25, 7.\nIf LRU replacement policy is used, which cache block will have memory block 7?",
+      "code": "",
+      "optA": "4",
+      "optB": "5",
+      "optC": "6",
+      "optD": "7",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "48",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Assume empty lines are initially filled in numeric order. Immediately before 7, lines contain [35,3,25,8,16,6,45,22]; line 5, holding 6, is least recently used. Therefore 7 replaces line 5.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3691/gate-it-2004-question-48",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 48,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.5.63",
+          "page": 48,
+          "answerKeyPage": 93,
+          "answer": "B",
+          "question": "48",
+          "url": "https://gateoverflow.in/3691/gate-it-2004-question-48"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A CPU has only three instructions I1, I2 and I3, which use the following signals in time steps T1-T5:\n$$\\begin{array}{c|lllll}&\\mathrm{T1}&\\mathrm{T2}&\\mathrm{T3}&\\mathrm{T4}&\\mathrm{T5}\\\\\\hline\n\\mathrm{I1}&\\mathrm{Ain,Bout,Cin}&\\mathrm{PCout,Bin}&\\mathrm{Zout,Ain}&\\mathrm{Bin,Cout}&\\mathrm{End}\\\\\n\\mathrm{I2}&\\mathrm{Cin,Bout,Din}&\\mathrm{Aout,Bin}&\\mathrm{Zout,Ain}&\\mathrm{Bin,Cout}&\\mathrm{End}\\\\\n\\mathrm{I3}&\\mathrm{Din,Aout}&\\mathrm{Ain,Bout}&\\mathrm{Zout,Ain}&\\mathrm{Dout,Ain}&\\mathrm{End}\\end{array}$$\nWhich of the following logic functions will generate the hardwired control for the signal Ain?",
+      "code": "",
+      "optA": "$T1.I1 + T2.I3 + T4.I3 + T3$",
+      "optB": "$ (T1 + T2 + T3).I3 + T1.I1 $",
+      "optC": "$(T1 + T2).I1 + (T2 + T4).I3 + T3$",
+      "optD": "$(T1 + T2).I2 + (T1 + T3).I1 + T3$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "49",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Ain is active at I1/T1, I3/T2, I3/T4 and every instruction's T3. OR these conditions: T1.I1+T2.I3+T4.I3+T3, option A.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3692/gate-it-2004-question-49",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 49,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.23.8",
+          "page": 78,
+          "answerKeyPage": 94,
+          "answer": "A",
+          "question": "49",
+          "url": "https://gateoverflow.in/3692/gate-it-2004-question-49"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In an enhancement of a design of a CPU, the speed of a floating point unit has been increased by 20% and the speed of a fixed point unit has been increased by 10%. What is the overall achieved if the ratio of the number of fixed point operations is 2:3 and the floating point operation used to take twice the time taken by the fixed point operation in the original design?",
+      "code": "",
+      "optA": "1.155",
+      "optB": "1.185",
+      "optC": "1.255",
+      "optD": "1.285",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "50",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The scan omits the compared quantity in its ratio of fixed-point operations. The book/discussion specify floating:fixed=2:3, giving old time 7 and new time 4/1.2+3/1.1, hence speedup 1.155. The scan's wording is incomplete; preserve it and self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/790/gate-it-2004-question-50",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 50,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.26.5",
+          "page": 92,
+          "answerKeyPage": 94,
+          "answer": "A",
+          "question": "50",
+          "url": "https://gateoverflow.in/790/gate-it-2004-question-50"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "The storage area of a disk has innermost diameter of 10 cm and outermost diameter of 20 cm. The maximum storage density of the disk is 1400 bits/cm. The disk rotates at a speed of 4200 RPM. The main memory of a computer has 64-bit word length and $1\\ \\mu\\text{s}$ cycle time. If cycle stealing is used for data transfer from the disk, the percentage of memory cycles stolen for transferring one word is",
+      "code": "",
+      "optA": "0.5%",
+      "optB": "1%",
+      "optC": "5%",
+      "optD": "10%",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "51",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The inner track holds pi*10*1400 bits; at 70 revolutions/s this is about 3.079 million bits/s or 48106 64-bit words/s. One microsecond of memory per word steals 4.81 percent, approximately 5 percent.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3694/gate-it-2004-question-51",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 51,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.8.8",
+          "page": 52,
+          "answerKeyPage": 93,
+          "answer": "C",
+          "question": "51",
+          "url": "https://gateoverflow.in/3694/gate-it-2004-question-51"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A program attempts to generate as many permutations as possible of the string, 'abcd' by pushing the characters a, b, c, d in the same order onto a stack, but it may pop off the characters at any time. Which one of the following strings CANNOT be generated using this program?",
+      "code": "",
+      "optA": "abcd",
+      "optB": "dcba",
+      "optC": "cbad",
+      "optD": "cabd",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "52",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "To output c first, push a,b,c and pop c. Now b is on top, preventing a before b. Thus cabd is impossible; the other orders can be produced.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3695/gate-it-2004-question-52",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 52,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.13.17",
+          "page": 248,
+          "answerKeyPage": 254,
+          "answer": "D",
+          "question": "52",
+          "url": "https://gateoverflow.in/3695/gate-it-2004-question-52"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "An array of integers of size $n$ can be converted into a heap by adjusting the heaps rooted at each internal node of the complete binary tree starting at the node $\\lfloor(n-1)/2\\rfloor$, and doing this adjustment up to the root node (root node is at index 0) in the order $\\lfloor(n-1)/2\\rfloor,\\lfloor(n-3)/2\\rfloor,\\ldots,0$. The time required to construct a heap in this manner is",
+      "code": "",
+      "optA": "$O(\\log n)$",
+      "optB": "$O(n)$",
+      "optC": "$O(n\\log\\log n)$",
+      "optD": "$O(n\\log n)$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "53",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The bottom-up sift-down work sums to at most n*sum(h/2^(h+1)), a convergent series times n. The tight construction time is Theta(n), conventionally B.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3696/gate-it-2004-question-53",
+      "verificationStatus": "independent-authored-review",
+      "number": 53,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.4.28",
+          "page": 208,
+          "answerKeyPage": 253,
+          "answer": "B",
+          "question": "53",
+          "url": "https://gateoverflow.in/3696/gate-it-2004-question-53"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following binary trees has its inorder and preorder traversals as BCAD and ABCD, respectively?",
+      "code": "",
+      "optA": "IMG:figure-001",
+      "optB": "IMG:figure-002",
+      "optC": "IMG:figure-003",
+      "optD": "IMG:figure-004",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "54",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Preorder ABCD makes A the root. Inorder BCAD puts B,C on its left and D on its right. The left subtree has root B with right child C. Diagram D has exactly this structure.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3697/gate-it-2004-question-54",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 54,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.6.46",
+          "page": 225,
+          "answerKeyPage": 254,
+          "answer": "D",
+          "question": "54",
+          "url": "https://gateoverflow.in/3697/gate-it-2004-question-54"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $f(n)$, $g(n)$ and $h(n)$ be functions defined for positive integers such that $f(n)=O(g(n))$, $g(n)\\ne O(f(n))$, $g(n)=O(h(n))$, and $h(n)=O(g(n))$. Which one of the following statements is FALSE?",
+      "code": "",
+      "optA": "$f(n)+h(n)=O(g(n)+h(n))$",
+      "optB": "$f(n)=O(h(n))$",
+      "optC": "$h(n)\\ne O(f(n))$",
+      "optD": "$f(n)h(n)\\ne O(g(n)h(n))$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "55",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Since f=O(g), multiplication by eventually nonnegative h gives fh=O(gh), contradicting D. As g and h have the same asymptotic order, B and C follow; A follows by adding the bounds.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3698/gate-it-2004-question-55",
+      "verificationStatus": "independent-authored-review",
+      "number": 55,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.3.21",
+          "page": 32,
+          "answerKeyPage": 114,
+          "answer": "D",
+          "question": "55",
+          "url": "https://gateoverflow.in/3698/gate-it-2004-question-55"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the undirected graph below:\n[IMG_1]\nUsing Prim's algorithm to construct a minimum spanning tree starting with the node A, which one of the following sequences of edges represents a possible order in which the edges would be added to construct the minimum spanning tree?",
+      "code": "",
+      "optA": "(E,G), (C,F), (F,G), (A,D), (A,B), (A,C)",
+      "optB": "(A,D), (A,B), (A,C), (C,F), (G,E), (F,G)",
+      "optC": "(A,B), (A,D), (D,F), (F,G), (G,E), (F,C)",
+      "optD": "(A,D), (A,B), (D,F), (F,C), (F,G), (G,E)",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-005",
+      "originalLabel": "56",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "From A, choose AD=7 then AB=10. With the AC=22 tie resolved toward DF=22, next choose FC=4, FG=5 and GE=2 across the current cut. This is the sequence in D.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3699/gate-it-2004-question-56",
+      "verificationStatus": "independent-authored-review",
+      "number": 56,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.33.1",
+          "page": 81,
+          "answerKeyPage": 115,
+          "answer": "D",
+          "question": "56",
+          "url": "https://gateoverflow.in/3699/gate-it-2004-question-56"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a list of recursive algorithms and a list of recurrence relations as shown below. Each recurrence relation corresponds to exactly one algorithm and is used to derive the time complexity of the algorithm.\nList-I (Recursive Algorithm)\nP. Binary search\nQ. Merge sort\nR. Quick sort\nS. Tower of Hanoi\nList-II (Recurrence Relation)\nI. $T(n)=T(n-k)+T(k)+cn$\nII. $T(n)=2T(n-1k)+1$\nIII. $T(n)=2T(n/2)+cn$\nIV. $T(n)=T(n/2)+1$\nWhich of the following is the correct match between the algorithms and their recurrence relations?\nCodes (P, Q, R, S):",
+      "code": "",
+      "optA": "II, III, IV, I",
+      "optB": "IV, III, I, II",
+      "optC": "III, II, IV, I",
+      "optD": "IV, II, I, III",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "57",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Binary search uses IV, merge sort III, quicksort I, and Hanoi II. Hence P-IV,Q-III,R-I,S-II. The scan prints n-1k in II; the extraneous k is a source defect, with intended recurrence 2T(n-1)+1.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3700/gate-it-2004-question-57",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 57,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.35.34",
+          "page": 92,
+          "answerKeyPage": 115,
+          "answer": "B",
+          "question": "57",
+          "url": "https://gateoverflow.in/3700/gate-it-2004-question-57"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Consider the following C program which is supposed to compute the transpose of a given $4 \\times 4$ matrix $M$. Note that, there is an X in the program which indicates some missing statements. Choose the correct option to replace X in the program. [CODE]",
+      "code": "#include <stdio.h>\n#define ROW 4\n#define COL 4\nint M[ROW][COL] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};\nmain() {\n    int i, j, t;\n    for (i = 0; i < 4; ++i) {\n        X\n    }\n    for (i = 0; i < 4; ++i)\n    for (j = 0; j < 4; ++j)\n    printf (\"%d\", M[i][j]);\n}",
+      "optA": "for(j = 0; j < 4; ++j)\n{\n    t = M[i][j];\n    M[i][j] = M[j][i];\n    M[j][i] = t;\n}",
+      "optB": "for(j = 0; j < 4; ++j)\n{\n    M[i][j] = t;\n    t = M[j][i];\n    M[j][i] = M[i][j];\n}",
+      "optC": "for(j = i; j < 4; ++j)\n{\n    t = M[i][j];\n    M[i][j] = M[j][i];\n    M[j][i] = t;\n}",
+      "optD": "for(j = i; j < 4; ++j)\n{\n    M[i][j] = t;\n    t = M[j][i];\n    M[j][i] = M[i][j];\n}",
+      "isCodeOptions": true,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "58",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Swap each pair M[i][j],M[j][i] once by restricting j>=i. C uses that triangular loop and the correct temporary-variable order. A swaps every off-diagonal pair twice; B and D assign an uninitialized temporary.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3701/gate-it-2004-question-58",
+      "verificationStatus": "independent-authored-review",
+      "number": 58,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "5.2.10",
+          "page": 278,
+          "answerKeyPage": 319,
+          "answer": "C",
+          "question": "58",
+          "url": "https://gateoverflow.in/3701/gate-it-2004-question-58"
+        }
+      ],
+      "answerStatus": "keyed",
+      "optLayout": "4col"
+    },
+    {
+      "text": "What is the output of the following program? [CODE]",
+      "code": "#include <stdio.h>\nint funcf(int x);\nint funcg(int y);\nmain() {\n    int x = 5, y = 10, count;\n    for (count = 1; count <= 2; ++count) {\n        y += funcf(x) + funcg(x);\n        printf(\"%d \", y);\n    }\n}\nfuncf(int x) {\n    int y;\n    y = funcg(x);\n    return y;\n}\nfuncg(int x) {\n    static int y = 10;\n    y += 1;\n    return (y + x);\n}",
+      "optA": "43 80",
+      "optB": "42 74",
+      "optC": "33 37",
+      "optD": "32 32",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "59",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "funcg's static y increases on each call. The first two returns are 16,17, making main's y=43. The next returns 18,19 make it 80. Evaluation order within each sum does not alter these totals.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3702/gate-it-2004-question-59",
+      "verificationStatus": "independent-authored-review",
+      "number": 59,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "5.11.25",
+          "page": 306,
+          "answerKeyPage": 320,
+          "answer": "A",
+          "question": "59",
+          "url": "https://gateoverflow.in/3702/gate-it-2004-question-59"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Choose the correct option to fill the ?1 and ?2 so that the program prints an input string in reverse order. Assume that the input string is terminated by a new line character.\n[CODE]",
+      "code": "#include <stdio.h>\nvoid wrt_it (void);\nint main (void)\n{\n    printf (\"Enter Text\");\n    printf (\"\\n\");\n    wrt_it();\n    printf (\"\\n\");\n    return 0;\n}\nvoid wrt_it (void)\n{\n    int c;\n    if (?1)\n        wrt_it();\n    ?2\n}",
+      "optA": "?1 is getchar() != '\\n'\n?2 is getchar(c);",
+      "optB": "?1 is (c = getchar()) != '\\n'\n?2 is getchar(c);",
+      "optC": "?1 is c != '\\n'\n?2 is putch(c);",
+      "optD": "?1 is (c = getchar()) != '\\n'\n?2 is putchar(c);",
+      "isCodeOptions": true,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "60",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Intended D reads c=getchar(), recurses until newline, and prints c while returning. The source places ?2 outside the if, so the base call also emits its newline before the reversed letters. The clean reverse-only algorithm would put both recursion and putchar inside the if body. Preserve the source code and self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3703/gate-it-2004-question-60",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 60,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "5.11.26",
+          "page": 306,
+          "answerKeyPage": 320,
+          "answer": "D",
+          "question": "60",
+          "url": "https://gateoverflow.in/3703/gate-it-2004-question-60"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Consider the following C program: [CODE] What is the output generated by the program ?\n",
+      "code": "#include <stdio.h>\ntypedef struct { char *a; char *b; } t;\nvoid f1(t s); void f2(t *p);\nmain() {\n    static t s = {\"A\", \"B\"};\n    printf(\"%s %s\\n\", s.a, s.b); f1(s);\n    printf(\"%s %s\\n\", s.a, s.b); f2(&s);\n}\nvoid f1(t s) {\n    s.a = \"L\"; s.b = \"V\";\n    printf(\"%s %s\\n\", s.a, s.b);\n    return; }\nvoid f2(t *p) {\n    p->a = \"V\"; p->b = \"W\";\n    printf(\"%s %s\\n\", p->a, p->b);\n    return; }",
+      "optA": "A B\nU V\nV W\nV W",
+      "optB": "A B\nU V\nA B\nV W",
+      "optC": "A B\nU V\nU V\nV W",
+      "optD": "A B\nU V\nV W\nU V",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "61",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The literal scan prints A B / L V / A B / V W: f1 changes only a copy and prints L,V, while f2 changes the original by pointer. All offered choices instead use U,V on line 2. Conventional B belongs to the book variant with U in f1. No source option matches, so self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3704/gate-it-2004-question-61",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 61,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "5.16.4",
+          "page": 316,
+          "answerKeyPage": 320,
+          "answer": "B",
+          "question": "61",
+          "url": "https://gateoverflow.in/3704/gate-it-2004-question-61"
+        }
+      ],
+      "answerStatus": "disputed",
+      "optLayout": "4col",
+      "isCodeOptions": true
+    },
+    {
+      "text": "A disk has 200 tracks (numbered 0 through 199). At a given time, it was servicing the request of reading data from track 120, and at the previous request, service was for track 90. The pending requests (in order of their arrival) are for track numbers.\n30 70 115 130 110 80 20 25\nHow many times will the head change its direction for the disk scheduling policies SSTF (Shortest Seek Time First) and FCFS (First Come First Serve)?",
+      "code": "",
+      "optA": "2 and 3",
+      "optB": "3 and 3",
+      "optC": "3 and 4",
+      "optD": "4 and 4",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "62",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Starting upward at 120, SSTF visits 115,110,130,80,70,30,25,20 and reverses three times. FCFS visits 30,70,115,130,110,80,20,25 and reverses four times. The initial move after 120 is included.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3705/gate-it-2004-question-62",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 62,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.8.14",
+          "page": 390,
+          "answerKeyPage": 468,
+          "answer": "C",
+          "question": "62",
+          "url": "https://gateoverflow.in/3705/gate-it-2004-question-62"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a certain operating system, deadlock prevention is attempted using the following scheme. Each process is assigned a unique timestamp, and is restarted with the same timestamp if killed. Let $P_h$ be the process holding a resource R, $P_r$ be a process requesting for the same resource R, and $T(P_h)$ and $T(P_r)$ to be their timestamps respectively. The decision to wait or preempt one of the processes is based on the following algorithm.\n[CODE]\nWhich one of the following is TRUE?",
+      "code": "if T(Pr) < T(Ph) then\n    kill Pr\nelse\n    wait",
+      "optA": "The scheme is deadlock-free, but not starvation-free",
+      "optB": "The scheme is not deadlock-free, but starvation-free",
+      "optC": "The scheme is neither deadlock-free nor starvation-free",
+      "optD": "The scheme is both deadlock-free and starvation-free",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "63",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Wait edges always run from larger to smaller timestamps, precluding a cycle. Older requesters can repeatedly be killed by a stream of newer holders while retaining their original timestamps, so starvation remains possible. Deadlock-free but not starvation-free.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3706/gate-it-2004-question-63",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 63,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.5.4",
+          "page": 380,
+          "answerKeyPage": 468,
+          "answer": "A",
+          "question": "63",
+          "url": "https://gateoverflow.in/3706/gate-it-2004-question-63"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A process executes the following segment of code:\n[CODE]\nThe number of new processes created is",
+      "code": "for(i = 1; i <= n; i++)\n    fork();",
+      "optA": "$n$",
+      "optB": "$n(n+1)/2$",
+      "optC": "$2^n-1$",
+      "optD": "$3^n-1$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "64",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Each iteration doubles all existing processes. After n iterations there are 2^n processes, including the original; newly created count is 2^n-1.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3707/gate-it-2004-question-64",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 64,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.10.8",
+          "page": 394,
+          "answerKeyPage": 468,
+          "answer": "C",
+          "question": "64",
+          "url": "https://gateoverflow.in/3707/gate-it-2004-question-64"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The semaphore variables full, empty and mutex are initialized to 0, n and 1 respectively. Process $P_1$ repeatedly adds one item at a time to a buffer of size n, and process $P_2$ repeatedly removes one item at a time from the same buffer using the programs given below. In the programs, K, L, M and N are unspecified statements.\n[CODE]\nThe statements K, L, M and N are respectively",
+      "code": "P1: while (1)\n{\n    K;\n    P(mutex);\n    Add an item to the buffer;\n    V(mutex);\n    L;\n}\nP2: while (1)\n{\n    M;\n    P(mutex);\n    Remove an item from the buffer;\n    V(mutex);\n    N;\n}",
+      "optA": "P(full), V(empty), P(full), V(empty)",
+      "optB": "P(full), V(empty), P(empty), V(full)",
+      "optC": "P(empty), V(full), P(empty), V(full)",
+      "optD": "P(empty), V(full), P(full), V(empty)",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "65",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Producer waits for empty and signals full; consumer waits for full and signals empty. Mutex protects both buffer operations. Thus P(empty),V(full),P(full),V(empty).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3708/gate-it-2004-question-65",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 65,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.24.46",
+          "page": 439,
+          "answerKeyPage": 469,
+          "answer": "D",
+          "question": "65",
+          "url": "https://gateoverflow.in/3708/gate-it-2004-question-65"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a virtual memory system, size of virtual address is 32-bit, size of physical address is 30-bit, page size is 4 Kbyte and size of each page table entry is 32-bit. The main memory is byte addressable. Which one of the following is the maximum number of bits that can be used for storing protection and other information in each page table entry?",
+      "code": "",
+      "optA": "2",
+      "optB": "10",
+      "optC": "12",
+      "optD": "14",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "66",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A 4 KiB page has 12 offset bits. A 30-bit physical address therefore needs 18 frame-number bits, leaving at most 32-18=14 entry bits for other information.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3709/gate-it-2004-question-66",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 66,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.33.41",
+          "page": 467,
+          "answerKeyPage": 469,
+          "answer": "D",
+          "question": "66",
+          "url": "https://gateoverflow.in/3709/gate-it-2004-question-66"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a particular Unix OS, each data block is of size 1024 bytes, each node has 10 direct data block addresses and three additional addresses: one for single indirect block, one for double indirect block and one for triple indirect block. Also, each block can contain addresses for 128 blocks. Which one of the following is approximately the maximum size of a file in the file system?",
+      "code": "",
+      "optA": "512 MB",
+      "optB": "2 GB",
+      "optC": "8 GB",
+      "optD": "16 GB",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "67",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Addressable data blocks =10+128+128^2+128^3. At 1024 bytes each, capacity is 2164402176 bytes, approximately 2 GiB, option B.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3710/gate-it-2004-question-67",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 67,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.9.7",
+          "page": 391,
+          "answerKeyPage": 468,
+          "answer": "B",
+          "question": "67",
+          "url": "https://gateoverflow.in/3710/gate-it-2004-question-67"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A software project involves execution of 5 tasks T1, T2, T3, T4 and T5 of duration 10, 15, 18, 30 and 40 days respectively. T2 and T4 can start only after T1 completes. T3 can start after T2 completes. T5 can start only after both T3 and T4 complete. What is the slack time of the task T3 in days?",
+      "code": "",
+      "optA": "0",
+      "optB": "3",
+      "optC": "18",
+      "optD": "30",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "68",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "T1 ends at 10, T2 at 25, T3 at 43 and T4 at 40. T5 must start at 43. T1-T2-T3-T5 is the critical path, so T3 has zero slack.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3711/gate-it-2004-question-68",
+      "verificationStatus": "independent-authored-review",
+      "number": 68,
+      "answer": "(A)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following program module:\n[CODE]\nWhat is the Cyclomatic complexity of the above module?",
+      "code": "int module1 (int x, int y) {\n    while (x != y) {\n        if (x > y)\n            x = x - y;\n        else y = y - x;\n    }\n    return x;\n}",
+      "optA": "1",
+      "optB": "2",
+      "optC": "3",
+      "optD": "4",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "69",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "There are two binary decisions: while and if. Cyclomatic complexity of this connected structured module is decisions+1=3.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3712/gate-it-2004-question-69",
+      "verificationStatus": "independent-authored-review",
+      "number": 69,
+      "answer": "(C)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Assume that the delivered lines of code $L$ of a software is related to the effort $E$ in person months and duration $t$ in calendar months by the relation\n$$L=P(E/B)^{1/3}t^{4/3}$$\nwhere P and B are two constants for the software process and skills factor. For a software project, the effort was estimated to be 20 person months and the duration was estimated to be 8 months. However, the customer asked the project team to complete the software project in 4 months. What would be the required effort in person months?",
+      "code": "",
+      "optA": "10",
+      "optB": "40",
+      "optC": "160",
+      "optD": "320",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "70",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Cubing the size relation makes E*t^4 constant for fixed L,P,B. Halving t multiplies effort by 16, so 20*16=320 person months.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3713/gate-it-2004-question-70",
+      "verificationStatus": "independent-authored-review",
+      "number": 70,
+      "answer": "(D)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A software was tested using the error seeding strategy in which 20 errors were seeded in the code. When the code was tested using the complete test suite, 16 of the seeded errors were detected. The same test suite also detected 200 non-seeded errors. What is the estimated number of undetected errors in the code after this testing?",
+      "code": "",
+      "optA": "4",
+      "optB": "500",
+      "optC": "200",
+      "optD": "250",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "71",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Detection fraction is 16/20=.8. Estimated natural errors before testing =200/.8=250, leaving 250-200=50. The selected scan misprints option B as 500 rather than discussion B=50. No literal option matches; self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3714/gate-it-2004-question-71",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 71,
+      "answer": "(B)",
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "What is the availability of a software with the following reliability figure?\nMean Time Between Failure (MTBF) = 25 days\nMean Time To Repair (MTTR) = 6 hours",
+      "code": "",
+      "optA": "1%",
+      "optB": "24%",
+      "optC": "99%",
+      "optD": "99.009%",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "72",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "If 25 days denotes uptime, availability=600/(600+6)*100=99.0099 percent, approximately D. If MTBF denotes the complete failure-repair cycle, uptime is 594 hours and availability=594/600=99 percent, C. Both conventions appear in the discussion, so self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3715/gate-it-2004-question-72",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 72,
+      "answer": "(D)",
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Consider the following entity relationship diagram (ERD), where two entities E1 and E2 have a relation R of cardinality $1:m$.\n[IMG_1]\nThe attributes of E1 are A11, A12 and A13 where A11 is the key attribute. The attributes of E2 are A21, A22 and A23 where A21 is the key attribute and A13 is a multi-valued attribute. Relation R does not have any attribute. A relational database containing minimum number of tables with each table satisfying the requirements of the third normal form (3NF) is designed from the above ERD. The number of tables in the database is",
+      "code": "",
+      "optA": "2",
+      "optB": "3",
+      "optC": "4",
+      "optD": "5",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-006",
+      "originalLabel": "73",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "One table stores E1, another stores E2 with E1's key as a foreign key, and a third stores E1's multivalued A13. The book instead places the multivalue on E2.A23; the table count is unchanged. The attribute-free 1:m relation needs no fourth table. Minimum is three.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3717/gate-it-2004-question-73",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 73,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.9.11",
+          "page": 211,
+          "answerKeyPage": 273,
+          "answer": "B",
+          "question": "73",
+          "url": "https://gateoverflow.in/3717/gate-it-2004-question-73"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A relational database contains two tables student and department in which student table has columns roll_no, name and dept_id and department table has columns dept_id and dept_name. The following insert statements were executed successfully to populate the empty tables:\n[CODE]\nHow many rows and columns will be retrieved by the following SQL statement? Select * from student, department",
+      "code": "Insert into department values (1, 'Mathematics')\nInsert into department values (2, 'Physics')\nInsert into student values (1, 'Nvin')\nInsert into student values (2, 'Mukesh')\nInsert into student values (3, 'Gita', 1)\n\nSelect * from student, department",
+      "optA": "0 row and 4 columns",
+      "optB": "3 rows and 4 columns",
+      "optC": "3 rows and 5 columns",
+      "optD": "6 rows and 5 columns",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "74",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Assuming the stated successful inserts, there are three student rows and two department rows. Cartesian product yields 6 rows and 3+2=5 columns. However this scan omits dept_id values in the first two student inserts; literal SQL would fail. Preserve this defect and self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/3718/gate-it-2004-question-74",
+      "verificationStatus": "source-defect-or-disputed-manual-review",
+      "number": 74,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.52",
+          "page": 257,
+          "answerKeyPage": 274,
+          "answer": "D",
+          "question": "74",
+          "url": "https://gateoverflow.in/3718/gate-it-2004-question-74"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "A relation Empdtl is defined with attributes empcode (unique), name, street, city, state and pincode. For any pincode, there is only one city and state. Also, for any given street, city and state, there is just one pincode. In normalization terms, Empdtl is a relation in",
+      "code": "",
+      "optA": "1NF only",
+      "optB": "2NF and hence also in 1NF",
+      "optC": "3NF and hence also in 2NF and 1NF",
+      "optD": "BCNF and hence also in 3NF, 2NF an 1NF",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "75",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The single-attribute key empcode prevents partial-key dependencies, giving 2NF. Pincode determines nonprime city and state without being a superkey, violating 3NF and BCNF.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3719/gate-it-2004-question-75",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 75,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.6.50",
+          "page": 207,
+          "answerKeyPage": 273,
+          "answer": "B",
+          "question": "75",
+          "url": "https://gateoverflow.in/3719/gate-it-2004-question-75"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A table T1 in a relational database has the following rows and columns:\n$$\\begin{array}{|c|c|}\\hline \\text{roll\\_no}&\\text{marks}\\\\\\hline \\text{1}&\\text{10}\\\\\\hline \\text{2}&\\text{20}\\\\\\hline \\text{3}&\\text{30}\\\\\\hline \\text{4}&\\text{Null}\\\\\\hline\\end{array}$$\nThe following sequence of SQL statements was successfully executed on table T1.\n[CODE]\nWhat is the output of the select statement?",
+      "code": "Update T1 set marks = marks +5\nSelect avg(marks) from T1",
+      "optA": "18.75",
+      "optB": "20",
+      "optC": "25",
+      "optD": "Null",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "76",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The update gives 15,25,35,NULL. AVG excludes NULL, so it is (15+25+35)/3=25.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3720/gate-it-2004-question-76",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 76,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.53",
+          "page": 257,
+          "answerKeyPage": 274,
+          "answer": "C",
+          "question": "76",
+          "url": "https://gateoverflow.in/3720/gate-it-2004-question-76"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following schedule S of transactions T1 and T2:\n$$\\begin{array}{|l|l|}\\hline \\text{T1}&\\text{T2}\\\\\\text{Read(A)}&\\\\A=A-10&\\\\&\\text{Read(A)}\\\\&\\mathrm{Temp}=0.2*A\\\\&\\text{Write(A)}\\\\&\\text{Read(B)}\\\\\\text{Write(A)}&\\\\\\text{Read(B)}&\\\\B=B+10&\\\\\\text{Write(B)}&\\\\&B=B+\\mathrm{Temp}\\\\&\\text{Write(B)}\\\\\\hline \\end{array}$$\nWhich of the following is TRUE about the schedule S?",
+      "code": "",
+      "optA": "S is serializable only as T1, T2",
+      "optB": "S is serializable only as T2, T1",
+      "optC": "S is serializable both as T1, T2 and T2, T1",
+      "optD": "S is not serializable either as T1 or as T2",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "77",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Conflicts on A imply both T1 before T2 and T2 before T1, forming a cycle. The schedule is not conflict-serializable. The full source schedule is retained.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3721/gate-it-2004-question-77",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 77,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.25.23",
+          "page": 268,
+          "answerKeyPage": 274,
+          "answer": "X",
+          "question": "77",
+          "url": "https://gateoverflow.in/3721/gate-it-2004-question-77"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider two tables in a relational database with columns and rows as follows:\n$$\\begin{array}{cc}\\text{Table: Student}&\\text{Table: Department}\\\\\\begin{array}{|c|c|c|}\\hline \\underline{\\text{Roll\\_no}}&\\text{Name}&\\text{Dept\\_id}\\\\\\hline \\text{1}&\\text{ABC}&\\text{1}\\\\\\hline \\text{2}&\\text{DEF}&\\text{1}\\\\\\hline \\text{3}&\\text{GHI}&\\text{2}\\\\\\hline \\text{4}&\\text{JKL}&\\text{3}\\\\\\hline\\end{array}&\\begin{array}{|c|c|}\\hline \\underline{\\text{Dept\\_id}}&\\text{Dept\\_name}\\\\\\hline \\text{1}&\\text{A}\\\\\\hline \\text{2}&\\text{B}\\\\\\hline \\text{3}&\\text{C}\\\\\\hline\\end{array}\\end{array}$$\nRoll_no is the primary key of the Student table, Dept_id is the primary key of the Department table and Student.Dept_id is a foreign key from Department.Dept_id.\nWhat will happen if we try to execute the following two SQL statements?\n[CODE]",
+      "code": "(i) update Student set Dept_id = Null where Roll_no = 1\n(ii) update Department set Dept_id = Null where Dept_id = 1",
+      "optA": "Both (i) and (ii) will fail",
+      "optB": "(i) will fail but (ii) will succeed",
+      "optC": "(i) will succeed but (ii) will fail",
+      "optD": "Both (i) and (ii) will succeed",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "78",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "An unconstrained foreign key can be NULL, so statement (i) succeeds. A primary key cannot be NULL, so statement (ii) fails.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3722/gate-it-2004-question-78",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 78,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.54",
+          "page": 257,
+          "answerKeyPage": 274,
+          "answer": "C",
+          "question": "78",
+          "url": "https://gateoverflow.in/3722/gate-it-2004-question-78"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a table T in a relational database with a key field K. A B-tree of order p is used as an access structure on K, where p denotes the maximum number of tree pointers in a B-tree index node. Assume that K is 10 bytes long; disk block size is 512 bytes; each data pointer $P_D$ is 8 bytes long and each block pointer $P_B$ is 5 bytes long. In order for each B-tree node to fit in a single disk block, the maximum value of p is",
+      "code": "",
+      "optA": "20",
+      "optB": "22",
+      "optC": "23",
+      "optD": "32",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "79",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A node stores p block pointers and p-1 key/data-pointer pairs: 5p+18(p-1)<=512. Hence 23p<=530 and maximum integer p=23.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3723/gate-it-2004-question-79",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 79,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.2.28",
+          "page": 188,
+          "answerKeyPage": 272,
+          "answer": "C",
+          "question": "79",
+          "url": "https://gateoverflow.in/3723/gate-it-2004-question-79"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a data link protocol, the frame delimiter flag is given by 0111. Assuming that bit stuffing is employed, the transmitter sends the data sequence 01110110 as",
+      "code": "",
+      "optA": "$01101011$",
+      "optB": "$011010110$",
+      "optC": "$011101100$",
+      "optD": "$0110101100$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "80",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For flag 0111, insert 0 after every two consecutive data 1 bits. Processing 01110110 gives 0110101100. This complete stuffed string is option D in the selected scan.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3724/gate-it-2004-question-80",
+      "verificationStatus": "independent-authored-review",
+      "number": 80,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.3.2",
+          "page": 114,
+          "answerKeyPage": 165,
+          "answer": "D",
+          "question": "80",
+          "url": "https://gateoverflow.in/3724/gate-it-2004-question-80"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a sliding window ARQ scheme, the transmitter's window size is $N$ and the receiver's window size is $M$. The minimum number of distinct sequence numbers required to ensure correct operation of the ARQ scheme is",
+      "code": "",
+      "optA": "$\\min(M, N)$",
+      "optB": "$\\max(M, N)$",
+      "optC": "$M + N$",
+      "optD": "$MN$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "81",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Sender's N outstanding sequence numbers must not overlap the receiver's M potentially confused positions after wraparound. Minimum space is N+M, reducing to N+1 for go-back-N and 2N for equal selective-repeat windows.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3725/gate-it-2004-question-81",
+      "verificationStatus": "independent-authored-review",
+      "number": 81,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.30.12",
+          "page": 150,
+          "answerKeyPage": 165,
+          "answer": "C",
+          "question": "81",
+          "url": "https://gateoverflow.in/3725/gate-it-2004-question-81"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a 10 Mbps token ring LAN with a ring latency of $400\\,\\mu s$. A host that needs to transmit seizes the token. Then it sends a frame of 1000 bytes, removes the frame after it has circulated all around the ring, and finally releases the token. This process is repeated for every frame. Assuming that only a single host wishes to transmit, the effective data rate is",
+      "code": "",
+      "optA": "1 Mbps",
+      "optB": "2 Mbps",
+      "optC": "5 Mbps",
+      "optD": "6 Mbps",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "82",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Serialization is 800 microseconds and ring latency 400 microseconds. Under delayed token reinsertion, count frame return plus token circulation: cycle=800+2*400=1600 microseconds, giving 8000/.0016=5 Mbps, C. This convention is explicitly used by the matching discussion.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3726/gate-it-2004-question-82",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 82,
+      "answer": "(C)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A 20 Kbps satellite link has a propagation delay of 400 ms. The transmitter employs the \"go back n ARQ\" scheme with $n$ set to 10. Assuming that each frame is 100 byte long, what is the maximum data rate possible?",
+      "code": "",
+      "optA": "5 Kbps",
+      "optB": "10 Kbps",
+      "optC": "15 Kbps",
+      "optD": "20 Kbps",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "83",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Frame serialization is 800/20000=.04 s and round-trip propagation .8 s. Ten outstanding frames give 8000/.84=9.524 kbps; the intended B=10 kbps neglects serialization compared with propagation. The listed value is an approximation.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3727/gate-it-2004-question-83",
+      "verificationStatus": "independent-authored-review",
+      "number": 83,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.30.13",
+          "page": 150,
+          "answerKeyPage": 165,
+          "answer": "B",
+          "question": "83",
+          "url": "https://gateoverflow.in/3727/gate-it-2004-question-83"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a parity check code with three data bits and four parity check bits. Three of the Code Words are 0101011, 1001101 and 1110001. Which of the following are also code words? \n1. 0010111\n2. 0110110\n3. 1011010\n4. 0111010",
+      "code": "",
+      "optA": "1 and 3",
+      "optB": "1, 2 and 3",
+      "optC": "2 and 4",
+      "optD": "1, 2, 3 and 4",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "84",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For the assumed binary linear parity-check code, XOR closure of the three independent words yields additional nonzero words 1100110,1011010,0111100,0010111. Offered I and III belong; II and IV do not. Thus A.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3728/gate-it-2004-question-84",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 84,
+      "answer": "(A)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a simplified time slotted MAC protocol, where each host always has data to send and transmits with probability $p=0.2$ in every slot. There is no backoff and one frame can be transmitted in one slot. If more than one host transmits in the same slot, the transmission is unsuccessful due to collision. What is the maximum number of hosts which this protocol can support, if each host has to be provided a minimum throughput of $0.16$ frames per time slot?",
+      "code": "",
+      "optA": "1",
+      "optB": "2",
+      "optC": "3",
+      "optD": "4",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "85",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Each host's success rate is .2*(.8)^(n-1). Requiring at least .16 gives n<=2; two hosts meet it exactly.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3729/gate-it-2004-question-85",
+      "verificationStatus": "independent-authored-review",
+      "number": 85,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.20.3",
+          "page": 137,
+          "answerKeyPage": 165,
+          "answer": "B",
+          "question": "85",
+          "url": "https://gateoverflow.in/3729/gate-it-2004-question-85"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In the TCP/IP protocol suite, which one of the following is NOT part of the IP header?",
+      "code": "",
+      "optA": "Fragment Offset",
+      "optB": "Source IP address",
+      "optC": "Destination IP address",
+      "optD": "Destination port number",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "86",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Fragment offset and IP source/destination addresses belong to IP. A destination port belongs to TCP or UDP at the transport layer.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3730/gate-it-2004-question-86",
+      "verificationStatus": "independent-authored-review",
+      "number": 86,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.17.12",
+          "page": 134,
+          "answerKeyPage": 165,
+          "answer": "D",
+          "question": "86",
+          "url": "https://gateoverflow.in/3730/gate-it-2004-question-86"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A TCP message consisting of $2100$ bytes is passed to IP for delivery across two networks. The first network can carry a maximum payload of $1200$ bytes per frame and the second network can carry a maximum payload of $400$ bytes per frame, excluding network overhead. Assume that IP overhead per packet is $20$ bytes. What is the total IP overhead in the second network for this transmission?",
+      "code": "",
+      "optA": "$40$ bytes",
+      "optB": "$80$ bytes",
+      "optC": "$120$ bytes",
+      "optD": "$160$ bytes",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "87",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "IPv4 nonfinal fragment data is a multiple of eight bytes. First-network data fragments are 1176 and 924 bytes; the second network permits 376 data bytes per nonfinal fragment. Each first fragment splits into three, making six 20-byte headers, total 120 bytes.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3731/gate-it-2004-question-87",
+      "verificationStatus": "independent-authored-review",
+      "number": 87,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.21.3",
+          "page": 137,
+          "answerKeyPage": 165,
+          "answer": "C",
+          "question": "87",
+          "url": "https://gateoverflow.in/3731/gate-it-2004-question-87"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Suppose that the maximum transmit window size for a TCP connection is $12000$ bytes. Each packet consists of $2000$ bytes. At some point in time, the connection is in the slow-start phase with a current transmit window of $4000$ bytes. Subsequently, the transmitter receives two acknowledgments. Assume that no packets are lost and there are no time-outs. What is the maximum possible value of the current transmit window?",
+      "code": "",
+      "optA": "$4000$ bytes",
+      "optB": "$8000$ bytes",
+      "optC": "$10000$ bytes",
+      "optD": "$12000$ bytes",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "88",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "In slow start, each new-data acknowledgment can add one MSS=2000 bytes. From 4000 bytes, two acknowledgments allow 8000, below the maximum 12000.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3732/gate-it-2004-question-88",
+      "verificationStatus": "independent-authored-review",
+      "number": 88,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.30.14",
+          "page": 150,
+          "answerKeyPage": 165,
+          "answer": "B",
+          "question": "88",
+          "url": "https://gateoverflow.in/3732/gate-it-2004-question-88"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider an XML file called intro.xml and a document type definition (DTD) file intro.dtd as follows:\n[CODE]\nA validating parser will classify intro.xml as",
+      "code": "intro.xml\n<?xml version = \"1.0\"?>\n<!DOCTYPE myMessage SYSTEM \"intro.dtd\">\n\n<myMessage>\n    <message>Welcome to XML</message>\n</myMessage>\n\nintro.dtd\n<!ELEMENT myMessage (message)>\n<!ELEMENT message (#PCDATA)>",
+      "optA": "Well-formed and validated",
+      "optB": "Well-formed but not validated",
+      "optC": "Validated but not well-formed",
+      "optD": "Neither validated nor well-formed",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "89",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The document has the declared myMessage root and exactly one message child containing character data, as required by the DTD. With that DTD available, it is both well-formed and valid.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3733/gate-it-2004-question-89",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 89,
+      "answer": "(A)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Given below are several usages of the anchor tag in HTML.\n[CODE]\nWhich of the above are valid?",
+      "code": "I.   <A HREF=\"http://www.gate.ac.in/HTML/BASIC/testpage.html\">Test Me</A>\nII.  <A HREF=\"/BASIC/testpage.html\">Test Me</A>\nIII. <A HREF=\"testpage.html\">Test Me</A>\nIV.  <A HREF=\"testpage.html#test\">Test Me</A>",
+      "optA": "I and II only",
+      "optB": "I and III only",
+      "optC": "I, II and III only",
+      "optD": "I, II, III and IV",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "90",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "These href values are an absolute URL, a root-relative path, a document-relative path, and a relative path with a fragment. All four are valid link targets.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/3734/gate-it-2004-question-90",
+      "verificationStatus": "independent-review-with-source-cross-check",
+      "number": 90,
+      "answer": "(D)",
+      "answerStatus": "keyed"
+    }
+  ],
+  "sourceFile": "2004 it.pdf",
+  "sourcePageCount": 14
+}

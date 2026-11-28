@@ -431,3 +431,1649 @@
   test, or would you rather do it yourself and tell me when it's done?
 
 ✻ Cooked for 3m 21s · done 12:05 PM
+
+-----
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   E:\All Projects and Data\gate-pyq-YT-app
+
+
+❯ /clear                                                                        
+
+❯ /model                                                                        
+  ⎿  Set model to Opus 5.5 and saved as your default for new sessions
+
+❯ can you read the mongoDB_netowrk_limit.txt file in this app, and check ,what  
+  is exactly happening and give a full complete report in detail, so that i     
+  know my next steps. 30 GB already used, but i have no idea, who used it.      
+  please help. my mostly projects are in this drive. E:                         
+  kindly anlayze and check and tell me next steps, also, when this 30GB will    
+  get reset, please help, currently website is working fine, then why 30GB      
+  excedding not affecting, provide me full information, as many users are using 
+  the website, almost 100 +                                                     
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+● I've read the notes file. Now pulling the live 7-day network numbers from
+  Atlas to see what's actually going on.
+
+  Made 1 scratchpad edit +89, read 1 file, ran 4 shell commands (ctrl+o to expand)
+
+● The 28 GB from node 02 is mostly real app reads, since that node was primary
+  for most of the week. Next I'll find which database and collection gets read
+  most and scan E: for projects pointing at this cluster. · summary
+
+  Made 1 scratchpad edit +53, ran 3 shell commands (ctrl+o to expand)
+
+● The database shows gate-tracker-public makes about 99.9% of reads on the
+  cluster, with 535,000 of its reads from gate_users, versus 437 for this PYQ
+  app. I'm now looking for which project on E: uses that database. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The public site's database gate-tracker-public is shared by five projects on
+  E:, mainly E:\g4gate_tracker_latest. I'm now checking which of them is
+  deployed and what in its code queries gate_users so heavily. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● The public website lives at E:\g4gate_tracker_latest (repo gate-2027-tracker,
+  deployed on Vercel) and shares its database with four other G4Gate projects.
+  I'm now checking its code for what reads gate_users so often. · summary
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● Leaderboard's in-memory cache doesn't help much on Vercel, since each
+  serverless instance has its own memory and requests still reach Mongo. I'm
+  checking Atlas alerts for throttling and confirming the Free-tier transfer
+  rules next. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● web-fetch(Fetch Atlas free tier limits)
+  ⎿  Done (4 tool uses · 73.1k tokens · 25s)
+  (ctrl+o to expand)
+
+● Atlas reported a NO_PRIMARY alert on Nov 23 from 22:00 to 22:08 IST, so writes
+  would have failed during that window. Next I'm checking the 3.5 GB spike at 4
+  AM that day for backup jobs. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Each "copy prod to local" dump from the tracker project's staging script lines
+  up with a 200–400 MB traffic spike, about 2–3 GB across the 10 this week. I'm
+  now checking the 3–8 AM spike on Nov 23. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Stop Task
+  ⎿  cd /e/g4gate_tracker_latest && grep -rliE "railway" --include='*.md'
+     --include='*.txt' --include='*.json' --include='*.toml'
+     --include='*.mjs' --include='*.js'… · stopped
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● I have the full picture now. Saving the key findings to memory, then writing
+  up the report.
+
+  Ran 1 shell command, wrote 2 memories (ctrl+o to expand)
+
+● The short answer
+
+  - Who used it: your public GATE tracker website, E:\g4gate_tracker_latest
+    (GitHub repo gate-2027-tracker, hosted on Vercel). It reads the
+    gate-tracker-public database, which gets about 99.9% of all reads on the
+    cluster. This PYQ app is not the cause.
+  - When it resets: it never resets on a set date. Atlas counts a rolling 7-day 
+    window, so each hour of traffic drops off exactly 7 days later. At your
+    current usage the total stays above 10 GB all the time.
+  - Why the site still works: Atlas hasn't started slowing you down yet. It can
+    start at any time, and nothing warns you first.
+
+  1. What the notes file shows
+
+  The file is a copy of an earlier Claude Code session. It measured about 28 GB
+  out in 7 days and stopped at "stop the dev server and wait 10 minutes to
+  test." Two of its conclusions were wrong:
+  - It said a secondary node sent 20 GB, so the number was probably inflated by
+    copying between nodes. That's wrong: Atlas switched which node was primary
+    twice this week, and node 02 was the primary while it sent that 20 GB. The
+    secondaries only send about 1.6 MB/hour, so almost all 28 GB is real data 
+    sent to your apps.
+  - It suspected this PYQ app. This app's databases had 437 reads in the same
+    period, against 712,000 for the tracker.
+
+  2. The numbers (pulled live from Atlas today)
+
+  Cluster: cluster0.09glds6 in "Project 0", Free tier, Mumbai.
+  Free limit: 10 GB in and 10 GB out per rolling 7 days, plus 100 ops/sec and
+  500 connections.
+
+  ┌─────────────────────────────────┬──────────────┬─────────────────────────┐
+  │             Metric              │  Your usage  │          Limit          │
+  ├─────────────────────────────────┼──────────────┼─────────────────────────┤
+  │ Data out, last 7 days           │ 28.5 GB      │ 10 GB (about 2.8× over) │
+  ├─────────────────────────────────┼──────────────┼─────────────────────────┤
+  │ Data in, last 7 days            │ 1.1 GB       │ 10 GB ✅                │
+  ├─────────────────────────────────┼──────────────┼─────────────────────────┤
+  │ Connections (peak)              │ 21           │ 500 ✅                  │
+  ├─────────────────────────────────┼──────────────┼─────────────────────────┤
+  │ Operations per second (average) │ 2–4.5        │ 100 ✅                  │
+  ├─────────────────────────────────┼──────────────┼─────────────────────────┤
+  │ Storage                         │ about 155 MB │ 512 MB ✅               │
+  └─────────────────────────────────┴──────────────┴─────────────────────────┘
+
+  Data out per day (IST):
+
+  ┌───────┬───────┬───────┬───────┬───────┬───────┬───────┬─────────────────┐
+  │ Nov   │ Nov   │ Nov   │ Nov   │ Nov   │ Nov   │ Nov   │ Nov 25 (until   │
+  │  18   │  19   │  20   │  21   │  22   │  23   │  24   │      noon)      │
+  ├───────┼───────┼───────┼───────┼───────┼───────┼───────┼─────────────────┤
+  │ 2.9   │ 4.8   │ 3.2   │ 3.1   │ 2.5   │ 8.9   │ 2.8   │ 1.1 GB          │
+  │ GB    │ GB    │ GB    │ GB    │ GB    │ GB    │ GB    │                 │
+  └───────┴───────┴───────┴───────┴───────┴───────┴───────┴─────────────────┘
+
+  - The normal pattern follows real users. Traffic is lowest around 3–5 AM
+    (10–40 MB/hour) and peaks at 10 AM to midnight (130–200 MB/hour). That's
+    about 3 GB/day, roughly 30 MB per user per day across about 100 users.
+  - One unusual spike: on Nov 23 between 3 and 8 AM IST, about 6.4 GB went out,
+    including 3.5 GB in the single 4 AM hour. Nothing on your PC ran at that
+    time (no backups, commits or logs), so it came from the deployed site or an
+    outside client. A bot or scraper, or an app stuck in a loop, are the likely
+    causes.
+  - Atlas alert: on Nov 23, 22:00–22:08 IST the cluster had no primary node for 
+    8 minutes. This is normal Atlas maintenance, but saving data would have
+    failed during those 8 minutes.
+
+  3. Who is using it
+
+  By database (Atlas read counters since the primary node last started, probably
+  about Nov 19):
+
+  ┌─────────────────────────────────────┬─────────┬────────────────────────┐
+  │              Database               │  Reads  │        Used by         │
+  ├─────────────────────────────────────┼─────────┼────────────────────────┤
+  │ gate-tracker-public                 │ 712,186 │ the public tracker     │
+  │                                     │         │ website (see below)    │
+  ├─────────────────────────────────────┼─────────┼────────────────────────┤
+  │ live-ques                           │ 168     │ gate-cse-que           │
+  ├─────────────────────────────────────┼─────────┼────────────────────────┤
+  │ GatePyqs + ScrappedGateQues         │ 451     │ this PYQ app           │
+  ├─────────────────────────────────────┼─────────┼────────────────────────┤
+  │ about 10 others (MyPassMgr,         │ 1–14    │ small personal apps    │
+  │ carrermedi, yt-subs-videos, test…)  │ each    │                        │
+  └─────────────────────────────────────┴─────────┴────────────────────────┘
+
+  Busiest collections inside gate-tracker-public: gate_users 535,454 reads,
+  pomodorodatas 56,083 (each about 12 KB), pomodorologs 28,741, timersessions
+  18,874.
+
+  Projects on E: that connect to this cluster:
+  - E:\g4gate_tracker_latest: the live website, plus its Android and desktop
+    apps. This is the main user.
+  - E:\G4Gate_Platform\gate-2027-tracker, gate-cse-que, gate-pyq-find and
+    test-tracker: also connect to gate-tracker-public.
+  - Small apps: careerview, focus-tube, my-pass-mgr, 2. Text-share and this PYQ
+    app.
+
+  Another cost you create yourself: the tracker's scripts/staging.mjs copies the
+  live database to your PC. You ran it 10 times this week (backups/prod-*.gz).
+  Each run lines up with a 200–400 MB spike, so it cost about 2–3 GB in total.
+
+  4. Why the website isn't affected (yet)
+
+  MongoDB's documentation says that when a Free cluster goes over the limit,
+  Atlas slows the cluster down: each connection waits about 1 second before it 
+  continues. If that were happening, every page would take several seconds and
+  timer saves could fail. Your site is fast, so it isn't happening.
+
+  I can't see Atlas's internal counter, so I can't tell you why it hasn't
+  started. Atlas may count traffic slightly differently from the node charts, or
+  it may be applying the limit loosely. Either way, you are about 3× over, and
+  the slowdown can begin at any moment without a warning email. When it does, it
+  hits all ~10 apps on this cluster at once, not just the tracker.
+
+  5. Next steps, in order
+
+  1. Today (5 minutes): set up an alert. In Atlas, go to Project 0 → Alerts →
+     Add alert → choose a host condition on Network: Bytes Out, and send it to
+     your email. Free clusters support this alert. Also search your inbox for
+     any Atlas "data transfer" emails.
+  2. Copy the live database to your PC less often. Run staging.mjs once or twice
+     a week instead of about 10 times, or copy only the collections you need.
+     This saves 2–3 GB a week.
+  3. Find the Nov 23, 3–8 AM spike. Open your Vercel project's logs for that
+     time and see which route was hit repeatedly. That one spike was more than
+     half of a week's limit on its own.
+  4. Measure which tracker routes use the most data, then fix them. Add a small
+     logger to the tracker's Mongo connection that records reply sizes per
+     route, and leave it running for a day. Then trim the worst routes (fetch
+     only the fields you need, cache results). gate_users being read 535,000
+     times is the main suspect: it looks like many requests load the whole user
+     record. To get under 10 GB a week you need about 1.4 GB a day or less, 
+     which means cutting traffic by about 55–65%.
+  5. Give the tracker its own cluster. The limit applies per cluster, so the
+     tracker is putting all your other apps at risk. You can create a new Atlas
+     project in the same organisation and get another free cluster there. Don't
+     move the tracker to the pogyam3 cluster: d4dsa and nabh_study already live
+     there, so it would just move the problem to them.
+  6. If step 4 can't get you under the limit: move the tracker to a paid tier
+     (Flex or M10). Paid tiers don't have the 10 GB/week cap. I didn't check
+     current prices, so look at Atlas Billing before deciding.
+
+  About this PYQ app: its .env.local currently points at the old cluster
+  09glds6, even though my earlier notes said it had been switched to pogyam3. It
+  isn't using much data, but tell me which cluster you want it on.
+
+  Steps 3–4 have to be done in the tracker project (E:\g4gate_tracker_latest),
+  which is a different repository from this one. Want me to add the logger
+  there? I can also turn this report into a shareable page if that's useful.
+
+✻ Worked for 11m 40s · done Wednesday 12:20 PM
+
+❯ [Image #1] status shown all good Alert System StatusAll GoodLast              
+  Login106.77.141.12                                                            
+  ©2026 MongoDB, Inc.StatusTermsPrivacyAtlas BlogContact Sales                  
+  ⎿  [Image #1]
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● That "All Good" doesn't mean what it looks like. The measured 28.5 GB is still
+  accurate, and these two indicators can't show it:
+
+  1. "Alert System Status: All Good" is MongoDB reporting that its own 
+  alert-sending service is working, meaning it can deliver alerts if any fire.
+  It's like a "smoke alarm battery OK" light. It tells you nothing about how
+  much data your cluster has used.
+
+  2. "0 Alerts" means no alert is open right now. But I just checked every alert
+  rule in both your projects (54 in Project 0, 45 in youtube), and none of them
+  watches network data transfer. The default rules only cover things like
+  connections above 80%, disk above 90%, CPU, and "no primary". So Atlas could
+  never raise an alert about the 10 GB limit with these settings.
+
+  You can see the alerts do work: the Nov 23 "no primary" alert (22:00–22:08
+  IST) fired and closed itself after 8 minutes. That's why it shows 0 now.
+
+  To see the usage yourself: open Project 0 → Cluster0 → Metrics tab → look at
+  the Network chart, choose a 7-day range, and look at "Bytes Out". Steady
+  traffic all day, with a big jump on Nov 23 early morning, matches the numbers
+  I pulled.
+
+  What would actually warn you: a custom alert on Network Bytes Out. Atlas
+  checks the current rate, not the 7-day total, so a sensible setting is above 
+  300 KB/s. Your normal daytime traffic is about 40–55 KB/s, so it wouldn't fire
+  on ordinary use. The Nov 23 spike ran at about 1 MB/s, so a spike like that
+  would trigger an email straight away.
+
+  Want me to create that alert in Project 0 with the Atlas CLI? It only adds a
+  notification rule; it doesn't change the cluster or any data, and you can
+  delete it any time. Or you can add it yourself under Project 0 → Alerts →
+  Alert Settings → Add.
+
+✻ Sautéed for 27s · done Wednesday 12:26 PM
+
+❯ today night, at 3 am, shall i create a new mongoDB account, and shift all     
+  user data there? i will put maintianece mode today for 3 am night? for 1      
+  hour. will it affect the users? and i use railway                             
+
+● Before answering, let me check how your tracker's maintenance mode actually
+  works: whether it blocks saves, and whether payment webhooks and timers get
+  through. Those decide whether anyone loses data.
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Short answer: your maintenance mode will protect users, so a 3 AM window is 
+  safe. But I don't recommend moving tonight, because a new free cluster doesn't
+  fix the problem.
+
+  Why moving to a new free cluster won't fix it
+
+  A new free cluster has the same 10 GB per week limit. Your tracker uses about
+  3 GB per day, so it would use up the new cluster's 10 GB in 3–4 days (around
+  Nov 29). After that you'd be in exactly the same situation as now, on a
+  different cluster. The only real fixes are cutting the tracker's data usage
+  below about 1.4 GB/day, or moving it to a paid tier.
+
+  Also, you don't need a new account. Each project in your current organisation
+  ("Prince's Org") can have its own free cluster, so a new project is enough.
+
+  Will it affect users? (I checked your tracker's code)
+
+  Your maintenance system already handles this well:
+  - Everyone sees the maintenance page for the hour. Every API call returns a
+    503 ("temporarily unavailable").
+  - Running timers pause on their own 15 seconds before the window starts.
+    Study-time saves are kept in the browser and sent once the site is back, so
+    no study time is lost. The code returns 503 rather than a 4xx deliberately
+    for this reason.
+  - Users stay logged in afterwards, as long as you don't change JWT_SECRET.
+  - 3 AM is your quietest time: about 10–40 MB/hour of traffic, compared with
+    150–200 MB/hour during the day.
+  - I didn't check how the Android app handles the 503s.
+
+  Problems to watch for if you do migrate
+
+  1. Schedule the window in advance from the admin panel, for example set it now
+     for 3:00–4:00. Don't switch it on by hand at 3 AM. Your server remembers
+     "maintenance is off" for up to 30 minutes, so a manual switch could take
+     that long to reach everyone. A scheduled window starts exactly on time.
+  2. Some things can still save data during maintenance, by design: logins and
+     signups (/api/auth), your admin panel, account deletions, and
+     Razorpay/Cashfree payment webhooks. Anything saved after you copy the data
+     stays only in the old database. After switching over, you'd need to check
+     payments, gate_users and account_deletion_requests in the old database and
+     copy across anything new.
+  3. The maintenance setting is stored in the database, so it gets copied too.
+     If you gave it an end time, it ends by itself on the new cluster as well.
+     If not, turn it off from the admin panel after switching.
+  4. Four other projects use the same database: gate-cse-que, gate-pyq-find,
+     gate-2027-tracker and test-tracker in E:\G4Gate_Platform. Any of them that
+     are live would keep reading and writing the old database unless you update
+     their connection settings too.
+  5. On Railway: the new cluster's Network Access must allow 0.0.0.0/0, the same
+     as your old one, because Railway doesn't give your app a fixed IP address.
+     Pick the Mumbai region, the same as the old cluster. Keep the old
+     connection string saved so you can switch back instantly.
+  6. Move only gate-tracker-public (about 116 MB). Leave the other databases
+     where they are.
+
+  What I'd do instead
+
+  - Tonight: don't migrate. Nothing breaks right now.
+  - Tomorrow: add the logger to the tracker that records how much data each
+    route sends, and let it run for a day. Then fix the worst routes. Also run
+    staging.mjs backups less often: 10 copies this week cost 2–3 GB.
+  - If you want it fixed immediately: upgrade the tracker's cluster to a paid
+    tier (Flex or M10). Check the current price and upgrade notes in Atlas
+    Billing first; I haven't verified them.
+
+  If you still want to move tonight, for example just to keep the tracker away
+  from your other apps, I can prepare the steps and the copy-and-check commands
+  now. You would need to be online at 3 AM to schedule the window, change the
+  Railway variable and run the commands. Which would you like: the migration
+  plan for tonight, or starting on the traffic logger?
+
+✻ Crunched for 1m 33s · done Wednesday 12:31 PM
+
+❯ why the tracker using 3-4 GB per day? we dont use that much data, you only,   
+  analyze the project and tell me, how can we use per day so much data? even    
+  check localdatabase, we can not use that much of data, check once             
+  E:\g4gate_tracker_latest                                                      
+
+● I'll dig through the tracker's code and the local copy of the database myself.
+  First: how big the data really is, and which documents are large.
+
+  Made 1 scratchpad edit +40, ran 2 shell commands (ctrl+o to expand)
+
+● One field, creditReceipts, makes up 88% of the pomodorodatas collection, which
+  could explain the slow saves if the timer loads the whole document each time.
+  I'm checking the code next. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● The main cause is the timer save route, which loads the full user document
+  (including creditReceipts, up to 640 KB) twice on every save. I'm checking
+  whether creditReceipts keeps growing, then estimating the daily bytes from
+  your local study hours. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Receipts are kept for 4 days with one added per save, so I'll count each
+  user's saves in the 24 hours before your local copy to work out the real
+  download size. · summary
+
+  Made 1 scratchpad edit +65, ran 1 shell command (ctrl+o to expand)
+
+● Timer saves alone account for about 1.46 GB of the 2.84 GB Atlas sent in 24
+  hours (roughly 51%), and 10 heavy studiers cause 30% of that. Next I'm looking
+  for the other half: other places that download whole documents. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Three more places download the whole timer document:
+  api/pomodoro/logs/route.js:27, core/actions.js:2962, and the public profile
+  page u/[username]/page.js:234. Checking how often each runs.
+
+  Ran 8 shell commands (ctrl+o to expand)
+
+● The second cause is that every logged-in API call pulls the user's full
+  profile record, via withAuth's call to readUserWithVisitSync, which accounts
+  for the 535K reads. I'm now checking the app's daily stats for request and
+  page-view counts. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Usage stats show 115–120 daily users and 2,300–2,800 daily page visits, and
+  the 127 timer users average a 6.9 KB profile document against the site-wide
+  2.3 KB. Next I'll look at what makes each browser call the API so often. 
+  · summary
+
+  Ran 1 shell command, wrote 2 memories · 1 failed (ctrl+o to expand)
+
+● You're right that you don't store much data: the whole tracker database is
+  only 116 MB (I checked your local copy). The 3 GB a day comes from how often
+  the app reads from the database and how much it downloads each time. Two
+  pieces of code download whole documents again and again when they only need a
+  few fields.
+
+  What happened in one measured day
+
+  Measured window: Nov 24, 9 AM to Nov 25, 9 AM IST. Atlas sent out 2.84 GB in
+  total.
+
+  ┌──────────────────────────────┬─────────┬────────┬─────────────────────┐
+  │            Cause             │  Data   │ Share  │      How sure       │
+  │                              │ per day │        │                     │
+  ├──────────────────────────────┼─────────┼────────┼─────────────────────┤
+  │ 1. Timer saves download the  │ 1.46 GB │ 51%    │ Calculated from     │
+  │ full timer record twice      │         │        │ real save records   │
+  ├──────────────────────────────┼─────────┼────────┼─────────────────────┤
+  │ 2. Every API call downloads  │ about   │ about  │ Estimate (the       │
+  │ the full user profile        │ 1.2 GB  │ 40%    │ numbers match       │
+  │                              │         │        │ closely)            │
+  ├──────────────────────────────┼─────────┼────────┼─────────────────────┤
+  │ 3. Everything else (page     │ about   │ about  │                     │
+  │ loads, Android, your         │ 0.2 GB  │ 9%     │ Rough               │
+  │ database copy)               │         │        │                     │
+  └──────────────────────────────┴─────────┴────────┴─────────────────────┘
+
+  Cause 1: the timer save (the biggest)
+
+  While someone studies, their timer saves to POST /api/pomodoro every 5
+  minutes. Each save does two things in app/api/pomodoro/route.js:
+  - Line 861: PomodoroData.findOne({ userId }).lean() downloads the user's
+    entire timer record.
+  - Line 1118: findOneAndUpdate(..., { returnDocument: 'after' }) saves, then
+    downloads the entire record again.
+
+  The record is big because of one field, creditReceipts, which is 88% of the
+  collection's data. Every save adds a receipt of about 268 bytes, and receipts
+  are kept for 4 days (lib/timerCreditReceipt.mjs). So:
+  - Someone who studies a lot has a record of 130–170 KB (the largest is 640 
+    KB).
+  - They also save the most often: 120–230 times a day.
+  - Each save downloads that record twice.
+
+  In this window, 127 users made 8,979 saves, which used 1.46 GB. Each of the
+  top 10 studiers alone used 32–51 MB a day. The more people study, the faster
+  this grows.
+
+  Cause 2: every logged-in request loads the full profile
+
+  withAuth in lib/apiHelper.js runs on every logged-in API call. It calls
+  readUserWithVisitSync(User, userId, { req }) without a field list, so it
+  downloads the whole gate_users document every time, including visit history,
+  IP log and devices. For your active users that document averages 6.9 KB.
+
+  Atlas shows roughly 180,000 database reads a day. Take away the timer saves,
+  and the remaining 1.38 GB spread over about 174,000 reads comes to 7.9 KB per 
+  read, almost exactly the profile size. That fits with gate_users having the
+  highest read count on the cluster (535,000).
+
+  Smaller causes
+
+  - getUserPomodoroData() (app/core/actions.js:2962) downloads the full timer
+    record, receipts included, on every leaderboard, ranks and profile page
+    load, and when the Android app calls /api/mobile/workspace. It only uses the
+    history fields.
+  - The public profile page /u/[username] downloads the full timer record on
+    every view.
+  - The Android app reloads leaderboard groups every 60 seconds while that
+    screen is open (LeaderboardGroups.kt:32).
+  - Your staging.mjs copies of the live database cost about 120–400 MB each.
+
+  The fix: code changes in the tracker (no migration needed)
+
+  1. Timer save:
+     - Make line 1118 return only the few fields it needs, using a projection
+       option, so the full record isn't sent back.
+     - Make line 861 download only the one receipt it needs, not all of them.
+       Clearing out old receipts can be done inside the database without
+       downloading them.
+     - This saves about 1.4 GB a day.
+  2. withAuth: download only the profile fields the routes actually use, or
+     briefly cache the profile, like the login check already does for 30
+     seconds. This saves most of the 1.2 GB.
+  3. getUserPomodoroData and the profile page: add .select('history 
+     subjectHistory streamHistory streamSubjectHistory'). This is a one-line
+     change.
+  4. Android: make the groups screen poll less often, and stop when the app is
+     in the background.
+
+  Expected result: about 0.2–0.5 GB a day, so 1.5–3.5 GB a week. That's under 
+  the 10 GB free limit, on your current cluster, with no migration. So skip the 
+  3 AM migration tonight; these fixes solve the actual problem.
+
+  One thing is still unexplained: the Nov 23 spike at 3–8 AM (6.4 GB). A device
+  stuck retrying timer saves would fit, because each retry downloads a 640 KB
+  record twice. Check your Railway logs for that time and see whether POST 
+  /api/pomodoro was being called non-stop.
+
+  Shall I make fixes 1–3 in E:\g4gate_tracker_latest on a new branch, with
+  tests, for you to review before deploying? The timer save code includes your
+  anti-cheat and no-double-credit protections, so I'd change it carefully and
+  run your existing timer tests.
+
+✻ Brewed for 4m 51s · done Wednesday 12:37 PM
+
+❯ [Image #2] [Image #3] shall i buy a plan?                                     
+  ⎿  [Image #2]
+  ⎿  [Image #3]
+
+● Before recommending one, I'll check two things that decide it: whether Flex
+  has its own data-transfer limit or charge, and your peak operations per
+  second, since Flex pricing depends on that.
+
+● web-fetch(Check Atlas Flex pricing rules)
+  ⎿  Done (4 tool uses · 57.1k tokens · 23s)
+  (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Yes, buy Flex at $8 a month (base tier). Don't buy Dedicated.
+
+  Why Flex fits
+
+  MongoDB's Flex pricing page says: "Flex clusters include unlimited data 
+  transfer in the base price."
+
+  ┌────────────────┬──────────────────┬─────────────────────────┬────────────┐
+  │                │ Free (what you   │          Flex           │ Dedicated  │
+  │                │    have now)     │                         │            │
+  ├────────────────┼──────────────────┼─────────────────────────┼────────────┤
+  │ Price          │ $0               │ $8/month at your usage  │ $57+/month │
+  │                │                  │ (never more than $30)   │            │
+  ├────────────────┼──────────────────┼─────────────────────────┼────────────┤
+  │ Data transfer  │ 10 GB/week, then │ Unlimited               │ Unlimited  │
+  │                │  slowed down     │                         │            │
+  ├────────────────┼──────────────────┼─────────────────────────┼────────────┤
+  │ Operations/sec │ 100              │ 500                     │ Much more  │
+  ├────────────────┼──────────────────┼─────────────────────────┼────────────┤
+  │ Storage        │ 512 MB           │ 5 GB                    │ 10 GB+     │
+  ├────────────────┼──────────────────┼─────────────────────────┼────────────┤
+  │ Backups        │ None             │ One automatic snapshot  │ Full       │
+  │                │                  │ a day                   │            │
+  └────────────────┴──────────────────┴─────────────────────────┴────────────┘
+
+  You'll stay in the $8 tier. I checked your real load:
+  - Last 24 hours: busiest minute 14.6 ops/sec, typical 2.9 ops/sec.
+  - Busiest hour all week: 24.7 ops/sec. That was Nov 23 at 3:30 AM IST, the
+    same mysterious spike.
+  - The $8 tier covers up to 100 ops/sec.
+
+  That's about ₹700 a month plus tax.
+
+  Dedicated is overkill. You use about 155 MB of storage and under 25 ops/sec,
+  so $57 a month would buy capacity you don't need.
+
+  Two extra benefits:
+  - You get daily backups. You currently have none on Atlas, only your manual
+    staging.mjs copies.
+  - Your other apps on this cluster are covered too, including this PYQ app and
+    my-pass-mgr.
+
+  How to do it
+
+  1. Upgrade your existing Cluster0 instead of creating a new account. In Atlas,
+     open Project 0 → Cluster0 → Edit Configuration → choose Flex, Mumbai
+     region. I couldn't confirm from MongoDB's docs whether the connection
+     address stays the same, or how long the downtime is. Read the warnings 
+     Atlas shows on that screen before you confirm.
+     - If the address stays the same, you don't need to change anything on
+       Railway.
+     - If it changes, update MONGODB_URI on Railway, and in the other projects
+       that use this cluster.
+  2. Do it at 3 AM using your maintenance plan. Schedule the window in advance
+     from the admin panel; don't switch it on by hand.
+     - One catch: if the database is unreachable for a few minutes during the
+       upgrade, your maintenance check lets traffic through by design. So some
+       users may briefly see errors instead of the maintenance page.
+     - Timer saves are still safe: they're kept in the browser and retried
+       afterwards.
+  3. Backup: you already have today's full copy
+     (backups/prod-2026-11-25T03-32-11Z.gz, taken at 9:02 AM). Take one more
+     just before the upgrade if you like.
+
+  Still do the code fixes, just not urgently
+
+  With Flex, data transfer no longer costs you anything, so the fixes I found
+  aren't urgent any more. They're still worth doing:
+  - Speed: a heavy studier's timer save currently downloads about 1.3 MB from
+    the database. Saves would get faster.
+  - Freedom: if you ever want to go back to the free tier, the fixes are what
+    would make that possible.
+
+  Want me to make those fixes in the tracker on a separate branch after you've
+  upgraded?
+
+✻ Cooked for 1m 11s · done Wednesday 12:42 PM
+
+❯ you can check on this date, someone with fake and troll account created many  
+  accounts, and was abusing the platform. you can check that guy, meddha        
+  readdy, and some vulgur names were there. you can check the projct commits    
+  and if there is any realted files present with this. also tell  me, the fixes 
+  that you said we should implement, wont cause any change in user using the    
+  application, right? applicaiton will work exactly same for the users with no  
+  data loss, right?                                                             
+
+● I'll check three places: the tracker's commit history, its notes and files,
+  and the user accounts in your local database copy around the Nov 23 spike.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● The commits show a wave of anti-abuse work on Nov 21–23, including a Nov 23
+  change to record the browser at sign-up and sign-in. My "troll" search was too
+  broad, so I'm now checking the database for those accounts and their activity
+  during the 3–8 AM spike. · summary
+
+  Made 1 scratchpad edit +52, ran 1 shell command (ctrl+o to expand)
+
+● The troll account "😂😂G4GATE ka Tisra Baap" was created at the exact start of
+  the Nov 23 spike and made 2,092 timer saves between 3 and 8 AM, versus 414
+  from all 28 real users combined. I'm now checking how much data it generated
+  and which other accounts it's linked to. · summary
+
+  Made 1 scratchpad edit +58, ran 2 shell commands, wrote 1 memory (ctrl+o to expand)
+
+● Part 1: The troll accounts
+
+  Yes, I found them, and one of them caused the Nov 23 spike.
+
+  The commits match. From Nov 19 to Nov 23 you added a series of anti-abuse
+  features:
+  - Nov 19: blocked throwaway accounts and fake study time, and required email
+    verification.
+  - Nov 21: started tracking sign-up IPs and added IP bans.
+  - Nov 22: showed related accounts in the admin.
+  - Nov 23: added an evidence hold for moderated accounts, content moderation
+    filters, review of flagged profiles, and "Record the browser at sign-up and 
+    sign-in to link troll accounts".
+
+  Banned accounts (16 in total, from your local copy of the database):
+
+  ┌───────────────┬─────────────────────────────────────────────────────────┐
+  │  When (IST)   │                        Accounts                         │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Nov 15        │ Baba Exam added 6hrs                                    │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Nov 19,       │ BABA EXAM ×3, IamGAYfriendOFg4gate, Shriyash Patil ×2   │
+  │ 14:41–15:32   │                                                         │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Nov 21,       │ Baba Exam, Ameya Reddy, Hizra ka beta Prince Singh, BAN │
+  │ 20:38–23:04   │  jo karega uska Baap Hizra, Prince Singh ka do Baap,    │
+  │               │ Medha Reddy, Choco Chatni                               │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ Nov 23, 03:25 │ 😂😂G4GATE ka Tisra Baap                                │
+  ├───────────────┼─────────────────────────────────────────────────────────┤
+  │ (July)        │ lauda                                                   │
+  └───────────────┴─────────────────────────────────────────────────────────┘
+
+  Medha Reddy (@Medha_Reddy) was created on Nov 21 at 21:53 with an outlook.com
+  email. It's banned, on evidence hold, and has no study time. It shares an IP 
+  address with "G4GATE ka Tisra Baap", so it's very likely the same person. I
+  can't link the other 13 accounts by IP, because they were created before you
+  started recording IPs on Nov 21.
+
+  What "G4GATE ka Tisra Baap" did (this is the Nov 23 spike):
+  - It was created at 03:25 AM. From 03:32 to 08:31 it sent 2,225 timer saves.
+    At the start that was about 23 a minute; a real timer sends one every 5
+    minutes. So it was a script, not a person.
+  - Each save claimed between 5 minutes and 4 hours of study time. Your
+    anti-cheat cut down 2,224 of the 2,225, but the account still got about 5 
+    hours credited for Nov 23.
+  - Each save downloaded its own timer record twice, and that record grew to 641
+    KB, the largest in your database. The accepted saves alone cost at least 
+    1.4 GB. The whole spike was about 6.4 GB. The rest was most likely the same
+    script's rejected or retried requests, which leave no record: that hour ran
+    at 24.7 ops/sec, about 10× normal. I can't prove that last part.
+
+  Part 2: Will the fixes change anything for users or lose data?
+
+  No data loss. None of the fixes change what gets saved or how it's saved. They
+  only change how much the server downloads before saving. Study time, receipts
+  and the double-credit protection all stay in the same document and are
+  updated exactly as now. If I made a mistake, the worst case would be a feature
+  showing wrong information until you roll back; Railway can redeploy the
+  previous version in about a minute. The stored data would stay intact.
+
+  Users should notice nothing, except faster timer saves. The risk is different
+  for each fix:
+
+  Fix: getUserPomodoroData: download only the 4 history fields
+  What changes: The function already returns only those 4 fields
+  Risk: None. The output is identical.
+  ────────────────────────────────────────
+  Fix: withAuth: skip only heavy fields (visit history, IP log, device list)
+  What changes: Every route still gets every field it uses
+  Risk: Low. I'd search every route for those fields before excluding them.
+  ────────────────────────────────────────
+  Fix: Timer save: don't download all the receipts
+  What changes: The same save, done the same way
+  Risk: Medium, because this is your anti-cheat code. If I missed a field it
+    reads, credits could be miscounted.
+
+  How I'd prove nothing changed before you deploy:
+  1. Run your existing timer tests, such as test:timer, test:timer-offline-queue
+     and test:timer-away-claim.
+  2. On the local copy of the database, run the same saves through the old code
+     and the new code, and compare the responses and the saved documents byte
+     for byte.
+  3. Deploy at a quiet hour, and keep the previous version ready to roll back on
+     Railway.
+
+  One optional extra: a guard that blocks a script from sending 23 saves a
+  minute. This would change behaviour, but only for abusers. It needs care,
+  because real users who were offline can legitimately send many saves quickly
+  when they reconnect, so I'd design it not to block those.
+
+  Shall I start on a new branch in E:\g4gate_tracker_latest, with the zero-risk
+  fix first and the timer fix last? I'd show you the test and comparison results
+  before anything is deployed.
+
+✻ Cooked for 4m 9s · done Wednesday 12:49 PM
+❯ /model                                                                        
+  ⎿  Set model to Opus 5.5 and saved as your default for new sessions · max
+     effort for this session only
+
+❯ yes start and optimize the flow so that and also implement the extra feature  
+  you told "One optional extra: a guard that blocks a script from sending 23    
+  saves a minute. This would change behaviour, but only for abusers. It needs   
+  care, because real users who were offline can legitimately send many saves    
+  quickly when they reconnect, so I'd design it not to block those." make       
+  robust changes, so that no user should face any problem with its data and     
+  also, tell me, when i push the code, will it affect the existing users?? or   
+  should i put maintinace mode of 3 AM, then we will shift data to a new        
+  mongoDB account, and as now query are optimize, so there, last 7 days will    
+  always be in limit. suggest the best possible plan, as in current plan, the   
+  limit is already excedded. please make robust changes, so that users in       
+  production dont face any issue                                                
+
+● I'll start by reading the tracker's own project instructions and checking its
+  git state before changing anything.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The tracker repo is clean on main, and I'll stick to its rules of never
+  writing to production and testing only against the local database. I'm
+  creating a branch and then reading the code I'll change. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Now measuring which profile fields make an active user's record heavy (6.9 KB
+  on average), so I know exactly what's worth leaving out of withAuth.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● For active users, tracking fields like ipLog and visitHistory make up about
+  half the profile size, so I'm checking whether no API handler uses them before
+  excluding them from withAuth's read. I'll read the timer save POST handler
+  first. · summary
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● The timer save only reads a handful of fields inside the retry loop and after
+  the write, so the receipt map can stay in the database. I'm checking what else
+  each save loads next. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Each save also gets a small Pro check that's limited to specific fields, which
+  is fine. I'm moving on to the client side, since it determines how the abuse
+  guard has to behave. · summary
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● The offline queue replays one request at a time and merges entries per subject
+  and date, and 429s stay queued rather than being discarded. I'm now checking
+  the live save path, the away-time split, and how the Android app handles
+  rejections. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Both clients keep 429 responses safe: the web client queues and resends them,
+  and Android keeps the entry and retries with backoff. Next I'll check whether
+  the web shows a warning on a 429, and how often Android sends saves. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web drops 429 responses silently, while Android queues every interval
+  separately, so the guard must allow large bursts and cap sustained floods. I'm
+  measuring your users' real save patterns over the last 4 days to choose the
+  limits. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The local settings give a 60-second lease, so Android may save about every 20
+  seconds, which is why the limits need real data. Running the simulation next. 
+  · summary
+
+  Made 1 scratchpad edit +37, ran 1 shell command (ctrl+o to expand)
+
+● Real-user data from 183 users and 38,156 saves shows that no simulated limit
+  blocked any real save, so I need Android's exact sending pattern before
+  choosing one. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Only 46 of 8,313 study sessions come from Android, and 60% of web saves land
+  exactly on the 5-minute interval. I'm checking next when the web timer resends
+  queued seconds after a 429. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The web timer resends saved seconds on visibility, load, or reconnect, so I'm
+  guarding saves with a 300-save burst then 6 per minute (real peaks were far
+  lower), returning 429 on throttle; the kill switch is TIMER_SAVE_GUARD=off or
+  monitor on Railway. Next I'm checking how the existing timer tests run against
+  MongoDB. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I'm trying to start a throwaway MongoDB on port 27019 so the skipped timer
+  test and my new ones can run, and I'm reading the visit-sync code and the
+  profile-field readers first. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● The visit-sync acknowledgement only needs three fields, so I'm checking each
+  library file to confirm none of them reads the heavy fields from the user that
+  withAuth passes in. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● No API route uses the related-accounts helpers, and the user-export route has
+  its own query. The remaining risk is a route that writes the whole user object
+  back, which could erase fields left out of the read, so I'm checking for that
+  next. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● That search pattern got mangled by shell quoting (it matched unrelated lines).
+  Redoing it properly:
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● Nothing writes the full user document back, and the Android app reads none of
+  the 10 tracking fields, so excluding them from withAuth's read is safe. I'm
+  checking library versions next, then starting the throwaway test database. 
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Starting a throwaway MongoDB on port 27019 in my scratch space, separate from
+  your local copy on 27017 and from production; the stack is Mongoose 9.12,
+  MongoDB driver 7.5, Next 16.4 and Node 22. · summary
+  Ran 3 shell commands (ctrl+o to expand)
+
+● The 429 response can use the documented NextResponse.json(body, { status, 
+  headers }) signature that the codebase already uses, so no new code is needed.
+  Next I'll check the remaining full-document reads in the profile page, the
+  session-log correction route, and the timer route. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● The activityDays field is hidden by default, so the new read will pull the
+  hidden-field list from the schema. I'm now checking how the profile page uses
+  the record. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Profile corrections only read sessionLogCorrections, so skipping the receipts
+  there is safe. I'm now adding a database-side receipt read and updating the
+  two helpers to use its summary. · summary
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(E:/g4gate_tracker_latest/lib/timerCreditReceipt.mjs)
+  ⎿  Added 104 lines, removed 7 lines
+       35    }
+       36    return previous + seconds;
+       37  }
+       38 -export function readCreditReceipt(record, identity) {         
+       39 -  const receipt = identity && record?.creditReceipts?.[identit
+          -y.key];                                                       
+       38 +// ── READING THE RECORD WITHOUT ITS RECEIPTS ────────────────
+          +───────────────────────────────────                           
+       39 +//                                                            
+       40 +// One receipt (~270 bytes) is kept per credited flush for CRE
+          +DIT_RECEIPT_RETENTION_MS, so an                               
+       41 +// account that studies every day carries hundreds of them. On
+          + 25 Nov 2026 the busiest documents                            
+       42 +// were 130-640 KB, about 88% of it this one map. The save pat
+          +h used to read the whole document on                          
+       43 +// every flush and receive it again from findOneAndUpdate, whi
+          +ch made it the largest single source                          
+       44 +// of the database's outbound traffic (about half of it).     
+       45 +//                                                            
+       46 +// The credit path needs only three facts about the map: the r
+          +eceipt for THIS event id, how many                            
+       47 +// receipts there are, and which ones are past the retry horiz
+          +on. creditRecordPipeline() works                              
+       48 +// those out inside the database, in the same single-document 
+          +read that returns the rest of the                             
+       49 +// record, so the compare-and-swap still works from one snapsh
+          +ot. Everything else comes back                                
+       50 +// exactly as `findOne().lean()` returned it, including leavin
+          +g out the schema's `select: false`                            
+       51 +// paths, which a plain findOne never returned either.        
+       52 +//                                                            
+       53 +// A receipt counts as expired only when its `at` is a number 
+          +below the cutoff. The receipts this                           
+       54 +// module writes always carry a numeric `at`; anything else is
+          + kept, which is the safe side:                                
+       55 +// keeping a receipt longer can never permit a double credit, 
+          +dropping one early could.                                     
+       56 +const RECEIPT_VIEW = '__creditReceiptView';                   
+       57 +                                                              
+       58 +/** Paths a default find() leaves out because the schema marks
+          + them `select: false`. */                                     
+       59 +export function hiddenSchemaPaths(Model) {                    
+       60 +  return Object.entries(Model?.schema?.paths || {})           
+       61 +    .filter(([, type]) => type?.options?.select === false)    
+       62 +    .map(([path]) => path);                                   
+       63 +}                                                             
+       64 +                                                              
+       65 +export function creditRecordPipeline({ userId, identity, nowMs
+          +, hiddenPaths = [] }) {                                       
+       66 +  const entries = { $objectToArray: { $cond: [{ $eq: [{ $type:
+          + '$creditReceipts' }, 'object'] }, '$creditReceipts', {}] } };
+       67 +  const view = identity && {                                  
+       68 +    receipt: `$creditReceipts.${identity.key}`,               
+       69 +    count: { $size: entries },                                
+       70 +    expiredKeys: { $map: {                                    
+       71 +      input: { $filter: { input: entries, as: 'r', cond: { $an
+          +d: [                                                          
+       72 +        { $isNumber: '$$r.v.at' },                            
+       73 +        { $lt: ['$$r.v.at', nowMs - CREDIT_RECEIPT_RETENTION_M
+          +S] },                                                         
+       74 +      ] } } },                                                
+       75 +      as: 'r',                                                
+       76 +      in: '$$r.k',                                            
+       77 +    } },                                                      
+       78 +  };                                                          
+       79 +  return [                                                    
+       80 +    { $match: { userId } },                                   
+       81 +    { $limit: 1 },                                            
+       82 +    ...(view ? [{ $set: { [RECEIPT_VIEW]: view } }] : []),    
+       83 +    { $unset: ['creditReceipts', ...hiddenPaths] },           
+       84 +  ];                                                          
+       85 +}                                                             
+       86 +                                                              
+       87 +/**                                                           
+       88 + * The credit path's read. `Model` is the PomodoroData model (
+          +anything with .aggregate() and a                              
+       89 + * .schema). Returns `{ record, receipts }`: `record` is the d
+          +ocument without `creditReceipts`                              
+       90 + * (null when the account has no document yet) and `receipts` 
+          +is the view that readCreditReceipt()                          
+       91 + * and attachCreditReceipt() accept in place of the map. It is
+          + null without an identity or a                                
+       92 + * record, cases in which both helpers already treat the map a
+          +s empty.                                                      
+       93 + */                                                           
+       94 +export async function readCreditRecord(Model, { userId, identi
+          +ty, nowMs }) {                                                
+       95 +  const [doc] = await Model.aggregate(creditRecordPipeline({ u
+          +serId, identity, nowMs, hiddenPaths: hiddenSchemaPaths(Model) 
+          +}));                                                          
+       96 +  if (!doc) return { record: null, receipts: null };          
+       97 +  const view = doc[RECEIPT_VIEW];                             
+       98 +  delete doc[RECEIPT_VIEW];                                   
+       99 +  if (!identity) return { record: doc, receipts: null };      
+      100 +  // Never guess. Without the view the duplicate check and the
+          + expiry list would both be wrong,                             
+      101 +  // so fail the request (the clients retry a 5xx) rather than
+          + credit from an incomplete read.                              
+      102 +  if (!view || typeof view !== 'object') throw new Error('The 
+          +study record was read without its receipt summary.');         
+      103 +  return {                                                    
+      104 +    record: doc,                                              
+      105 +    receipts: {                                               
+      106 +      key: identity.key,                                      
+      107 +      cutoffMs: nowMs - CREDIT_RECEIPT_RETENTION_MS,          
+      108 +      receipt: view.receipt ?? null,                          
+      109 +      count: Number(view.count) || 0,                         
+      110 +      expiredKeys: Array.isArray(view.expiredKeys) ? view.expi
+          +redKeys : [],                                                 
+      111 +    },                                                        
+      112 +  };                                                          
+      113 +}                                                             
+      114 +                                                              
+      115 +// A view answers questions about ONE event id at ONE instant.
+          + Using it for another is a                                    
+      116 +// programming error, so it is refused loudly instead of quiet
+          +ly answering "no receipt".                                    
+      117 +const viewFor = (receipts, identity) => {                     
+      118 +  if (receipts.key !== identity.key) throw new Error('A credit
+          + receipt view was used for a different timer event.');        
+      119 +  return receipts;                                            
+      120 +};                                                            
+      121 +                                                              
+      122 +export function readCreditReceipt(record, identity, receipts =
+          + null) {                                                      
+      123 +  const receipt = identity && (receipts ? viewFor(receipts, id
+          +entity).receipt : record?.creditReceipts?.[identity.key]);    
+      124    if (!receipt) return null;
+      125    if (receipt.fingerprint !== identity.fingerprint) {
+      126      throw new CreditReceiptError('This timer event ID was alre
+           ady used for different time.');
+     ...
+      128    return { ...receipt.result, duplicate: true };
+      129  }
+      130 
+       47 -/** Extend the credit's compare-and-swap and update, never wri
+          -te a receipt alone. */                                        
+       48 -export function attachCreditReceipt({ record, identity, result
+          -, nowMs, query, update }) {                                   
+      131 +/**                                                           
+      132 + * Extend the credit's compare-and-swap and update, never writ
+          +e a receipt alone. Pass `receipts`                            
+      133 + * (from readCreditRecord) when `record` was read without its 
+          +map.                                                          
+      134 + */                                                           
+      135 +export function attachCreditReceipt({ record, identity, result
+          +, nowMs, query, update, receipts = null }) {                  
+      136    if (!identity) return;
+       50 -  const receipts = record?.creditReceipts || {};              
+       51 -  const expired = Object.keys(receipts).filter(key => receipts
+          -[key].at < nowMs - CREDIT_RECEIPT_RETENTION_MS);              
+       52 -  if (Object.keys(receipts).length - expired.length >= MAX_CRE
+          -DIT_RECEIPTS) {                                               
+      137 +  const cutoffMs = nowMs - CREDIT_RECEIPT_RETENTION_MS;       
+      138 +  let count, expired;                                         
+      139 +  if (receipts) {                                             
+      140 +    viewFor(receipts, identity);                              
+      141 +    if (receipts.cutoffMs !== cutoffMs) throw new Error('A cre
+          +dit receipt view was used with a different clock.');          
+      142 +    count = receipts.count;                                   
+      143 +    expired = receipts.expiredKeys;                           
+      144 +  } else {                                                    
+      145 +    const all = record?.creditReceipts || {};                 
+      146 +    expired = Object.keys(all).filter(key => all[key].at < cut
+          +offMs);                                                       
+      147 +    count = Object.keys(all).length;                          
+      148 +  }                                                           
+      149 +  if (count - expired.length >= MAX_CREDIT_RECEIPTS) {        
+      150      // Never evict a retryable receipt to make room: that woul
+           d permit double credit.
+      151      throw new CreditReceiptError('Timer receipt storage is bus
+           y. Pause and retry later; pending time is preserved.', 429);
+      152    }
+
+● Next, the flood guard as its own small module, with the limits taken from the
+  measured data:
+
+● Write(E:/g4gate_tracker_latest/lib/timerSaveGuard.mjs)
+  ⎿  Wrote 90 lines to E:/g4gate_tracker_latest/lib/timerSaveGuard.mjs
+       1 // ── TIMER SAVE GUARD ─────────────────────────────────────────
+         ─────────────────────────────────
+       2 //
+       3 // Every credited study flush passes through POST /api/pomodoro.
+          A real timer sends one every sync
+       4 // interval (five minutes in production), a few more on pause, s
+         top and subject switches, and a
+       5 // short burst when a queue drains after being offline. Measured
+          on 25 Nov 2026 from four days of
+       6 // credit receipts (183 students, 38,156 saves): the busiest rea
+     … +85 lines (~4 KB) (ctrl+o to expand)
+
+● Now the route edits. First, a quick check that the web timer handles a 429
+  body with no lock field (the guard skips the lock renewal on purpose, to avoid
+  any database work):
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● A missing lock is a no-op on the web client (if (!answer) return false).
+  Editing the timer route now:
+
+● Timer route done. Now withAuth and the user-load helper: an explicit exclude
+  option that never strips the three fields the visit-sync acknowledgement
+  needs.
+
+● Update(E:/g4gate_tracker_latest/lib/visitSyncServer.js)
+  ⎿  File must be read first
+
+● Update(E:/g4gate_tracker_latest/lib/apiHelper.js)
+  ⎿  File must be read first
+● Update(E:/g4gate_tracker_latest/lib/apiHelper.js)
+  ⎿  File must be read first
+
+● Update(E:/g4gate_tracker_latest/app/core/actions.js)
+  ⎿  File must be read first
+
+● Update(E:/g4gate_tracker_latest/app/u/[username]/page.js)
+  ⎿  File must be read first
+
+● The edit tool needs its own read of each file first (I'd only viewed them
+  through the shell). Reading them:
+
+
+
+● All the code changes are in. Now verification, starting with whether the
+  throwaway MongoDB on port 27019 is up:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The test database is up and empty, and the existing receipt tests still pass.
+  Before writing the new tests, I'll check how the user-export route
+  authenticates, since it reads visitHistory:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The user-export route uses its own auth and query, so it's unaffected. I'm
+  adding a static test to catch any future withAuth route that relies on the
+  excluded fields, then I'll get the visit-sync batch format. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● I have the batch format. Writing the new tests: pure-logic tests first, then
+  the real-MongoDB ones.
+
+  Ran 1 shell command (ctrl+o to expand)
+● Failure #6 was a bug in my test, which called the old duplicate check on a
+  mismatched fingerprint; I'm working out the exact ID format for #4 and
+  checking what differs in #8 next. · summary
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Two causes are found: visit IDs under 8 characters were silently dropped,
+  which was my test's fault (#4), and my diagnostic script failed to find
+  mongoose, so I'm rerunning it with the tracker's own copy (#8). · summary
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Windows ESM needs file:// URLs for absolute imports. Fixing the diagnostic
+  script:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The only differences are the IDs and updatedAt, which Mongoose resets on every
+  write, so the projection changes nothing stored. All three failures were bugs
+  in my tests, so I'm fixing the tests rather than the code. · summary
+
+
+
+● 18 of 20 pass. The other two are value mismatches, and my output filter hid
+  the details. Showing the full diff for each:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The fixture's malformed receipts were pruned by the old loose comparison but
+  are kept by the new read, which is safe since all 40,695 real receipts have
+  numeric timestamps. I'll fix my test to compare well-formed receipts and check
+  the safe-side behaviour separately, then move to the second failure. 
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Mongoose dropped the +visitSyncDevices force-include when combined with -field
+  exclusions, so the visit-sync acknowledgement came back ok: false and
+  browsers would keep resending batches. I'm checking the projection Mongoose
+  sends for each variant before fixing it. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Mongoose drops the + when .select('+visitSyncDevices') runs as a separate
+  call, so I'll put it first in the same call instead. My earlier size figure
+  was off: three of those fields are already hidden by the schema, so the fix
+  saves about 1.9 KB per call, not half. I'm checking the other callers of the
+  user-load helper next. · summary
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+● The other two callers pass select or nothing, so they keep the exact original
+  code path. Only the new exclude path changes:
+
+
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● All 20 tests pass, including the real-server visit-sync test with exclusions
+  on. I'm running the tracker's full existing test suite of 338 files next to
+  confirm nothing else changed. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● 4 of 2,452 failed. I need to know if they're caused by my changes or were
+  already failing on main. Showing the details:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Tests #1621, #1622, #108 and #2218 look like mine: two mock findOneAndUpdate
+  to a plain Promise, which lacks .select('_id'), and two are source-text
+  checks. I'm reading all three test files to fix them properly. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+● Three test failures have straightforward fixes: I'll move a misplaced comment,
+  widen the withAuth pattern to accept the new exclude option, and revert my
+  .select('_id') change on the manual-sync and clear-day writes. I'm now
+  checking whether any test drives the timer save path through mocks, since that
+  path now calls aggregate. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Only the session-log mock (for upsertSessionLog) is involved there, so no test
+  drives the save path through mocks; my real-database tests cover it. Applying
+  the three fixes:
+
+● The full suite passes: 2,452 tests with no failures, including 6 extra
+  database tests run against the throwaway database. Next I'll compare old and
+  new reads across all 1,014 study records in the local copy, read-only, to
+  measure the byte savings. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Zero differences on real data: across 4,170 decisions the new read matched the
+  old one, and saves shrink from 23.9 KB to 3.0 KB on average. Next I'll run
+  lint and a production build, after first checking that no dev server is using
+  the tracker's .next folder. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● No tracker dev server is running and ESLint passes on all 12 changed files.
+  I'm starting the production build in the background to catch broken imports or
+  syntax errors before they reach Railway. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● My earlier withAuth savings figure was too high, so I'm re-measuring the
+  profile and per-save bytes with real numbers before and after. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Background command "Run the tracker production build" completed (exit code 0)
+
+● Timer saves dropped from 1,460 MB to 78 MB a day, and the withAuth profile
+  read fell from 4.9 KB to 3.0 KB per call (an earlier "about half" was wrong).
+  The build exited 0, and I'm checking its output and that no tracked files
+  changed. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The build compiled successfully (all 126 pages, /api/pomodoro included) and
+  changed no tracked files. Making sure none of the 12 build warnings involve my
+  files:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● All 12 warnings are pre-existing ones in the GATE paper tools
+  (lib/gate-year-paper-tracker-server.mjs), unrelated to these changes. Last,
+  I'll review the full code diff once more as a whole:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The diff reads correctly, but one comment in apiHelper.js overstates things:
+  it calls these fields "about half" of what withAuth read, when three were
+  already hidden by the schema. I'm correcting it with the measured numbers. 
+  · summary
+
+● I've made the changes in E:\g4gate_tracker_latest, on a new branch called
+  optimize-db-reads-and-timer-guard. Nothing is committed or pushed yet. All
+  2,452 tests pass and the production build compiles.
+
+  What changed
+
+  Change: Timer save (app/api/pomodoro/route.js): the bulky receipt list stays
+    inside the database; only the three facts the save needs come back
+  Data per use, before → after: 1,460 MB/day → 78 MB/day
+  How I checked it's safe: Compared old and new on all 1,014 real study
+    records: 0 differences in 4,170 checks
+  ────────────────────────────────────────
+  Change: Login check on every API call (withAuth): stops loading 10 tracking
+    fields that no API route uses
+  Data per use, before → after: 4.9 KB → 3.0 KB per call
+  How I checked it's safe: Checked every route and helper; a new test fails if
+    a route ever starts using one
+  ────────────────────────────────────────
+  Change: Leaderboard, ranks and profile page loads, and the Android app: load
+    only the 4 study-history fields they use
+  Data per use, before → after: 70.7 KB → 3.5 KB per load
+  How I checked it's safe: The function only ever returned those 4 fields
+  ────────────────────────────────────────
+  Change: Public profile pages: skip the receipt lists
+  Data per use, before → after: Up to 640 KB → a few KB
+  How I checked it's safe: The page never shows them
+  ────────────────────────────────────────
+  Change: New: abuse guard for scripts sending timer saves
+  Data per use, before → after: —
+  How I checked it's safe: Below
+
+  The guard: each account can send 300 saves at once, then 6 per minute. Your
+  busiest real student peaked at 13 a minute and 82 an hour, and replaying 4
+  days of real traffic through the guard blocked nothing. A blocked save gets a
+  "try again later" reply (HTTP 429). Both the website and the Android app keep
+  those seconds and resend them, so no study time is lost. To turn it off or
+  change its behaviour without a code change, set TIMER_SAVE_GUARD to off or
+  monitor on Railway.
+
+  The tests caught a real bug before it shipped. A Mongoose quirk would have
+  made every page-visit save report "not saved", so browsers would have kept
+  resending them. It's fixed and covered by a test.
+
+  I also need to correct one earlier number. I said the login-check fix would
+  save "about half". The real saving is 39% per call, because three of those
+  fields were already being skipped.
+
+  Will pushing affect existing users?
+
+  No. You don't need maintenance mode:
+  - Nothing about how data is stored changes, and there's no data migration. Old
+    and new code read the same records, so the switchover is safe.
+  - Users stay logged in.
+  - If a timer save happens during the few seconds Railway switches versions,
+    the app keeps it and resends it, as with any deploy you've done before.
+  - Users won't notice anything, except that timer saves get faster.
+
+  I don't know exactly how your Railway project deploys when you push (for
+  example, whether it auto-deploys from main), so check that before merging. The
+  quietest time is 3–6 AM IST, but it isn't required.
+
+  My recommended plan
+
+  1. Don't move to a new MongoDB account tonight. Deploying the code and moving
+     the database on the same night means that if something breaks, you can't
+     tell which change caused it.
+  2. Deploy this code first. It needs no maintenance window.
+  3. Wait about 2 days, then I'll pull the real numbers from Atlas. My estimate
+     is 4–8 GB per week, under the 10 GB free limit. Only the timer part is
+     measured; the rest is an estimate because I can't count API calls directly.
+  4. Then decide:
+     - If usage is under the limit: your current cluster recovers by itself as
+       old days drop out of the 7-day window. The Nov 23 spike drops out on Nov
+       30, and the total should be under 10 GB around Dec 1–3. If you'd rather
+       not wait, move then, at 3 AM with maintenance mode. A new project in your
+       existing Atlas organisation gives you a fresh free cluster, so you don't
+       need a new account. I can write a copy-and-verify script for that move.
+     - If usage is still too high: Flex at $8 a month is the no-risk fallback.
+
+  Also run staging.mjs (the live-database copy to your PC) less often: each run
+  costs 120–400 MB of the weekly limit.
+
+  Shall I commit the changes on this branch so you can push it?
+
+✻ Worked for 27m 25s · done Wednesday 1:27 PM
+❯ merge to main commit then check have we lower or weaken any security for the  
+  app, if not, then push, railway deploys it                                    
+
+● I'll do it in this order: commit on the branch → security review of exactly 
+  these changes → merge into main → push. Reviewing before the merge means main
+  stays untouched if the review finds a problem. Nothing is pushed until the
+  check passes.
+
+  One small robustness fix first: my new static test reads files relative to the
+  current folder, so I'll anchor it to the test file's location, as the repo's
+  other tests do.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The test passes from any folder now (the database case skips without the test
+  server, as designed). Before committing, I'll check whether GitHub's main has
+  moved since this branch was created:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● main hasn't moved, and only my 12 files are changed. Committing on the branch:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Committed as 2cbc40a; the line-ending warnings are harmless Windows
+  normalisation. I'm starting the security review now, pointed explicitly at the
+  tracker repository and this commit. · summary
+
+● Skill(security-review)
+  ⎿  Loaded skill
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Agent(Security review of tracker commit)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● The security review is running in the background against commit 2cbc40a in the
+  tracker repository. I've also pointed it away from the PYQ app, because the
+  review's automatic diff came from the wrong repo. I'll merge into main and
+  push only once it comes back clean.
+
+✻ Worked for 3m 19s · done Wednesday 1:45 PM
+
+› Message from general-purpose
+  NO FINDINGS
+
+  Commit 2cbc40a does not lower or weaken any security control: authentication,
+  bans, the email gate, premium/feature gates, account restrictions,
+  double-credit protection, injection safety and data exposure all hold. I read
+  the code and git history, and I evaluated the Mongoose 9.12.2 projections
+  offline: queries were built but never executed and no DB connection was made,
+  using a scratch script at `C:\Users\Prince\AppData\Local\Temp\claude\3a278743d
+  2181b34\de5fe60d-6760-4d62-af26-9c2b770947f0\scratchpad\projcheck.mjs`. No
+  repo files were modified.
+
+  What I checked:
+
+  - **Ban check, email gate and premium/feature gates still get their fields**
+  (`lib/apiHelper.js:176-219`).
+    - I built the exact query withAuth now makes. Without a visit batch it is a
+  pure exclusion. With a batch, `+visitSyncDevices -ipLog -visitHistory …` also
+  becomes a pure exclusion, and `visitSyncDevices` is still loaded for the ack
+  (the `applyPaths` minus-path collapse in
+  `node_modules/mongoose/lib/queryHelpers.js:143+`).
+    - So `isBanned` (:180) is still loaded, as is everything `emailGateActive`
+  reads (`lib/emailGate.mjs:20`: verifyEmailBeforeAccess, emailVerified,
+  authProvider, googleSub).
+    - `computeFeatureAccess` reads `lib/featureAccess.mjs:15-18` (isBanned,
+  isLifetimeFree, subscriptionUntil, trial fields, isExcludedFromGlobalFree).
+  `requireFeatureFromDoc` and `resolveStream` read only `stream`
+  (`lib/streamServer.js:42,94`). All still loaded.
+    - This needed checking because the commit's own real-server test
+  (`tests/auth-user-fields.test.mjs:95-101`) would still pass if the batch path
+  had collapsed to an inclusion-only projection; it does not.
+    - The only change to the `user` object is that 7 fields are no longer
+  loaded: visitHistory, visitHistory_arena, visitHistory_pyq,
+  recentVisitEventIds, lastPageVisits, seenQuestions, usernameHistory. ipLog,
+  browserLog and leaderboardBanHistory were already excluded before the commit.
+    - Fields that must stay private are still excluded on both paths: signupIp,
+  signupIpNet, androidUsage, fulfilledOrders, profileReview,
+  moderationBanAlerts. `visitSyncDevices` is still stripped after the ack
+  (`lib/visitSyncServer.js:29`).
+  - **No security decision reads the dropped fields.** I searched every file in
+  the repo, not only `app/api`, including dynamic `visitHistory_${…}` access.
+    - The only readers are admin pages and actions, the export-users route,
+  `app/u/[username]/page.js` and the `lib/admin*`, `ipAccounts` and
+  `relatedAccounts` helpers. Each does its own read and never receives
+  withAuth's `user`. The other uses are query filters or writes
+  (`profileReviewServer.js:230`, `freshStart.mjs:35`, the login lookup by
+  `usernameHistory.username`).
+    - No username-change cooldown, quota or anti-abuse check depends on them.
+    - Restrictions (`user.restrictions`), leaderboard hide/override fields,
+  `evidenceHold`, `createdAt` and `studyHistoryResetAt` are untouched.
+    - No handler writes the whole `user` back (no `replaceOne` or `{...user}`
+  written to the DB). It is a lean plain object.
+  - **The `exclude` list cannot come from a request.** It is a frozen constant.
+  The other callers (`app/core/actions.js:830`, `lib/ctrAccess.js:78`) behave
+  exactly as before, and `isBanned`, `pageVisitTrackingEnabled` and
+  `visitSyncDevices` can never be excluded (`lib/visitSyncServer.js:6,19`).
+  - **The new pipeline is safe from NoSQL injection.**
+    - `userId` comes only from the server-verified JWT (`lib/auth.js:159,166`)
+  and is checked with ObjectId.isValid (`lib/auth.js:180`,
+  `lib/apiHelper.js:171`). A client cannot put an object or operator into
+  `$match`.
+    - `identity.key` is the sha256 hex of a body.eventId that must be a string
+  of at most 200 characters (`lib/timerCreditReceipt.mjs:10-15`). It is always
+  64 characters of [0-9a-f], so it cannot inject into the
+  `$creditReceipts.<key>` path. `nowMs` comes from the server, and the expired
+  keys come back from the DB.
+    - The stage name `__creditReceiptView` is overwritten by `$set`, or ignored
+  and deleted when there is no identity.
+    - Moving from `findOne` to `aggregate` skips nothing: the repo has no global
+  plugins, no find/aggregate middleware and no sanitizeFilter. The unset hidden
+  paths (activityDays, activityAt, accountCopyDays) match what
+  `findOne().lean()` already left out.
+  - **Double-credit protection works as before.**
+    - The duplicate check and the fingerprint mismatch check (409) behave
+  identically (`lib/timerCreditReceipt.mjs:122-129`).
+    - The compare-and-swap is unchanged: `creditReceipts.<key>: {$exists:false}`
+  plus `creditReceiptRevision` equality, and the record still carries
+  `creditReceiptRevision` (`:153-155`).
+    - The view comes from the same single-document read. A missing view throws
+  (fails closed, `:102`), and using a view for the wrong event or clock throws
+  (`:117-120`, `:141`).
+    - Expiry is stricter than before (`$isNumber`), so receipts are kept longer,
+  which can only prevent a double credit.
+    - The write's `.select('-creditReceipts -sessionCreditTotals')` only changes
+  what comes back. Only `awayHistory` and `unverifiedHistory` are read from the
+  result (`app/api/pomodoro/route.js:1138-1161`). `sessionCreditTotals` is
+  still in the read record.
+  - **The flood guard cannot be turned against anyone or used to skip a check.**
+    - It runs after withAuth's auth, ban and email gates and after the Pro check
+  (`app/api/pomodoro/route.js:546-567`).
+    - Its only effect is an early 429, so it cannot let a request past any
+  existing check.
+    - It is keyed on the authenticated `String(userId)` in a Map
+  (`lib/timerSaveGuard.mjs:49-50`), so one user cannot drain another's bucket
+  and there is no prototype-pollution path.
+    - Its mode comes from an env var, which counts as trusted.
+    - It logs only the ObjectId.
+  - **Data exposure only goes down.**
+    - `getUserPomodoroData` (`app/core/actions.js:2965-2988`) returns the same
+  four maps it now selects.
+    - The public profile (`app/u/[username]/page.js:237,277-278,329`) uses only
+  history, subjectHistory and sessionLogCorrections, all still loaded. Hidden
+  fields stay excluded, and the admin path is unchanged.
+
+● The security review came back with no findings. It independently confirmed
+  that the ban check, email gate, premium/feature gates, account restrictions,
+  double-credit protection and injection safety are all unchanged or stricter,
+  and that less data is exposed. No false-positive filtering pass is needed,
+  since there's nothing to filter. Now merging into main. First, a check that
+  the review touched nothing in the repo:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Agent "Security review of tracker commit" finished · 7m 18s
+
+● The tree is clean and main is unchanged on GitHub, so I'm merging the branch
+  with a merge commit as this repo does and running the full suite on the merged
+  main before pushing. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The merge didn't go through, since git merge can't take its message from
+  stdin, so main is still at 7c5fd2e and the earlier test run used the old code.
+  I'm redoing the merge with the message passed directly. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Merged: main is now at 86e0e07, and its files are identical to the reviewed 
+  commit. Final full test run on the merged main before pushing:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● All 2,452 tests pass on the merged main (24 database tests were skipped, as
+  before), so I'm pushing main to GitHub to trigger the Railway deploy. 
+  · summary
+
+  Pushed to main (ctrl+o to expand)
+
+● Pushed (7c5fd2e..86e0e07). Railway should now be building. Checking whether
+  the site exposes which commit is running, so I can confirm the deploy actually
+  went live:
+
+  Searched for 1 pattern, ran 1 shell command (ctrl+o to expand)
+
+● I'm polling the public /api/mobile/version endpoint, which reports the commit
+  Railway is serving without touching the database, every 20 seconds for up to
+  20 minutes until the new commit goes live. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● While Railway deploys, I'm updating my project notes so a later session knows
+  this is live and what to measure next:
+  Wrote 1 memory (ctrl+o to expand)
+
+● The code is merged and pushed, and Railway is building it. I'm watching the
+  live site in the background and will confirm once g4gate.com is serving the
+  new commit.
+
+✻ Crunched for 12m 40s · done Wednesday 1:54 PM
+
+● Background command "Poll the live site until the new commit is serving"
+  completed (exit code 0)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The new commit is live, and I'm checking that the homepage and the timer API
+  respond normally, including that an unauthenticated request gets the expected
+  401. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The timer API correctly rejects requests without login (401) and the version
+  endpoint is healthy. The homepage returns a 307 redirect, which I'm checking,
+  since a redirect to the maintenance page would matter. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Security review and deploy: done
+
+  I found no security weaknesses in the change, so I merged it into main and
+  pushed it. Railway has deployed it and the site is running the new version.
+
+  Security review
+
+  No vulnerabilities found. Scope: tracker commit 2cbc40a (merged into main as
+  86e0e07). The review checked the actual tracker code; the automatic diff had
+  pulled in the wrong repository.
+
+  Area: Login, bans, email verification, Pro/feature gates
+  Result: Unchanged. isBanned, the email-verification fields, the
+    subscription/trial fields and stream are all still loaded, and isBanned
+    can never be excluded.
+  ────────────────────────────────────────
+  Area: What withAuth stopped loading
+  Result: Only 7 tracking fields: visitHistory (×3), recentVisitEventIds,
+    lastPageVisits, seenQuestions, usernameHistory. No security check or API
+    route reads them, no code writes the user record back whole, and private
+    fields like signupIp and fulfilledOrders stay hidden.
+  ────────────────────────────────────────
+  Area: Injection into the new database read
+  Result: Not possible. The user ID comes only from the verified login token
+    and is format-checked. The receipt key is always 64 hex characters derived
+    from the event ID, so request data can't change the query.
+  ────────────────────────────────────────
+  Area: Double-credit (anti-cheat) protection
+  Result: Same safeguards as before. Old receipts are now kept slightly
+    longer, which can only prevent double credit. A bad read makes the save
+    fail and retry; it never guesses.
+  ────────────────────────────────────────
+  Area: Abuse guard
+  Result: Adds protection; can't be used to skip any check. It runs only after
+    the login, ban, email and Pro checks, can only refuse a save, works per
+    logged-in account, and logs only the user ID.
+  ────────────────────────────────────────
+  Area: Data exposure
+  Result: Reduced. Less user data is loaded on every request.
+
+  Deploy
+
+  - Pushed: main moved from 7c5fd2e to 86e0e07. All 2,452 tests passed on the
+    merged code, with 0 failures.
+  - Live: g4gate.com was serving the new commit about 2½ minutes after the push,
+    confirmed through /api/mobile/version.
+  - Quick checks on the live site: the timer API correctly refuses requests
+    without login (401), and the homepage sends signed-out visitors to /login as
+    normal.
+
+  If anything goes wrong
+
+  - Turn off just the abuse guard: set TIMER_SAVE_GUARD=off on Railway. No code
+    change needed.
+  - Undo the whole change: run git revert -m 1 86e0e07 and push, or redeploy the
+    previous build from Railway.
+
+  Next step
+
+  In 1–2 days I can pull your MongoDB Atlas data-transfer numbers. Daytime
+  traffic was about 120–200 MB an hour; I expect it to drop to a fraction of
+  that, and the real figure will show whether you still need the 3 AM move or
+  the $8 Flex plan.
+
+✻ Brewed for 47s · done Wednesday 1:56 PM

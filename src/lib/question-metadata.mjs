@@ -46,12 +46,28 @@ export function normalizeQuestionMetadata(value, fail = (message) => { throw new
     metadata.questionType = value.questionType;
   }
   if (value.correctOptions !== undefined) {
-    if (!Array.isArray(value.correctOptions) || value.correctOptions.length > 4
-      || value.correctOptions.some((option) => !['A', 'B', 'C', 'D'].includes(option))
+    const letters = value.optE ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
+    if (!Array.isArray(value.correctOptions) || value.correctOptions.length > letters.length
+      || value.correctOptions.some((option) => !letters.includes(option))
       || new Set(value.correctOptions).size !== value.correctOptions.length) fail('Correct options are invalid.');
     metadata.correctOptions = [...value.correctOptions];
     if (value.questionType === 'MCQ' && value.correctOptions.length > 1) fail('MCQ accepts one correct option.');
     if (value.questionType === 'NAT' && value.correctOptions.length) fail('NAT cannot have correct option letters.');
+  }
+  if (value.acceptedOptionSets !== undefined) {
+    const sets = value.acceptedOptionSets;
+    if (!['MCQ', 'MSQ'].includes(value.questionType) || !Array.isArray(sets) || !sets.length || sets.length > 8
+      || sets.some(set => !Array.isArray(set) || !set.length || set.length > (value.questionType === 'MCQ' ? 1 : 5)
+        || new Set(set).size !== set.length || set.some(letter => !['A', 'B', 'C', 'D', 'E'].includes(letter)
+          || typeof value['opt' + letter] !== 'string' || !value['opt' + letter].trim()))) fail('Accepted option sets are invalid.');
+    metadata.acceptedOptionSets = sets.map(set => [...set].sort());
+  }
+  if (value.acceptedNatRanges !== undefined) {
+    const ranges = value.acceptedNatRanges;
+    if (value.questionType !== 'NAT' || !Array.isArray(ranges) || !ranges.length || ranges.length > 8
+      || ranges.some(range => !range || typeof range !== 'object' || Array.isArray(range)
+        || !Number.isFinite(range.min) || !Number.isFinite(range.max) || range.min > range.max)) fail('Accepted numerical ranges are invalid.');
+    metadata.acceptedNatRanges = ranges.map(({ min, max }) => ({ min, max }));
   }
   if (value.source !== undefined) {
     const source = value.source;

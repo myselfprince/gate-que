@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "gateOverflowPdfs": [
+    {
+      "file": "filter1_volume1.pdf",
+      "pages": 375,
+      "sha256": "e42a70646bdbc4f86edff44b97555a94c866deda508c761da40c20d95b493a2d"
+    },
+    {
+      "file": "filter1_volume2.pdf",
+      "pages": 403,
+      "sha256": "457f9e583b943b3c41e78d8431b09e322123b0d80765396af36ee2100196714f"
+    },
+    {
+      "file": "filter1_volume3.pdf",
+      "pages": 469,
+      "sha256": "5c552941136eb96612fabec8a5b2cb67fc07c17023ce15628408ca27d6640c24"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "gate-cs-1995",
+      "title": "GATE CS 1995",
+      "year": "1995",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 75,
+      "sourceSha256": "b8bedc2c747f30d0e05799ceaf47d0918608e4762fede643a0612451fe2f5f8c",
+      "sourcePageCount": 8,
+      "sourceFile": "1995.pdf"
+    },
+    {
+      "slug": "gate-cs-1996",
+      "title": "GATE CS 1996",
+      "year": "1996",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 76,
+      "sourceSha256": "0baf9bae37ad91d94d0e3e40cf6b1ab49d99ca235c7a09e98681304cc13a6665",
+      "sourcePageCount": 10,
+      "sourceFile": "1996.pdf"
+    },
+    {
+      "slug": "gate-cs-1997",
+      "title": "GATE CS 1997",
+      "year": "1997",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 76,
+      "sourceSha256": "9ece5c02b4e9a29093eff492dcb177c618f8eb449fc82898c11288e2aa219b0b",
+      "sourcePageCount": 12,
+      "sourceFile": "1997.pdf"
+    },
+    {
+      "slug": "gate-cs-1998",
+      "title": "GATE CS 1998",
+      "year": "1998",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 79,
+      "sourceSha256": "392fa496ea31784538bcd0dd45ef8bbe85daab30b514de193830f0cad4394574",
+      "sourcePageCount": 8,
+      "sourceFile": "1998.pdf"
+    },
+    {
+      "slug": "gate-cs-1999",
+      "title": "GATE CS 1999",
+      "year": "1999",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 70,
+      "sourceSha256": "3e96cc35d279eb23b69a4d923d0bc1017b67c6a5281c97fee282810b5feb8be3",
+      "sourcePageCount": 9,
+      "sourceFile": "1999.pdf"
+    },
+    {
+      "slug": "gate-cs-2000",
+      "title": "GATE CS 2000",
+      "year": "2000",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 69,
+      "sourceSha256": "72c2036a2c00a1ed4f4578ba0888e3bf2f745ef7a7b9f724640ad4540f7ee509",
+      "sourcePageCount": 10,
+      "sourceFile": "2000.pdf"
+    },
+    {
+      "slug": "gate-cs-2001",
+      "title": "GATE CS 2001",
+      "year": "2001",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 70,
+      "sourceSha256": "e4dd9d8849d91bb70dab35d848f726186a1b8f24acda7b2bed02c99809eef127",
+      "sourcePageCount": 10,
+      "sourceFile": "2001.pdf"
+    },
+    {
+      "slug": "gate-cs-2002",
+      "title": "GATE CS 2002",
+      "year": "2002",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 70,
+      "sourceSha256": "aaa059d0b47e32ade8ea98e4b9bf7e5615717145bbf48095490ea027b5c03a7e",
+      "sourcePageCount": 10,
+      "sourceFile": "2002.pdf"
+    },
+    {
+      "slug": "gate-cs-2003",
+      "title": "GATE CS 2003",
+      "year": "2003",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 90,
+      "sourceSha256": "96d31f045242668747703711ac67fa41d7a624f08e08af389d441681c357480d",
+      "sourcePageCount": 13,
+      "sourceFile": "2003.pdf"
+    },
+    {
+      "slug": "gate-cs-2004",
+      "title": "GATE CS 2004",
+      "year": "2004",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 90,
+      "sourceSha256": "ba48acc7ffb92c1722d6efc85bd324a1001e35f5bb1b8766dddbf3d629e081a5",
+      "sourcePageCount": 12,
+      "sourceFile": "2004.pdf"
+    },
+    {
+      "slug": "gate-cs-2005",
+      "title": "GATE CS 2005",
+      "year": "2005",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 90,
+      "sourceSha256": "4444090943ce9093ca672ddc0aa981bf3fb09559ba0bd1bc7c1588a82d199724",
+      "sourcePageCount": 12,
+      "sourceFile": "2005.pdf"
+    },
+    {
+      "slug": "gate-cs-2006",
+      "title": "GATE CS 2006",
+      "year": "2006",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 85,
+      "sourceSha256": "8155cf736514df6a162efa0f458ae7484a98a54c54bf3f370769424f34162f36",
+      "sourcePageCount": 13,
+      "sourceFile": "2006.pdf"
+    },
+    {
+      "slug": "gate-cs-2007",
+      "title": "GATE CS 2007",
+      "year": "2007",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 85,
+      "sourceSha256": "f3df0aaaf8a898ecd17380984636780d16d897a8d630463fdaab7f1d7187e463",
+      "sourcePageCount": 21,
+      "sourceFile": "2007.pdf"
+    },
+    {
+      "slug": "gate-cs-2008",
+      "title": "GATE CS 2008",
+      "year": "2008",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 85,
+      "sourceSha256": "f01fcd02a9a5544d1f89959eca288fe967bb537ed00513b46e5fe8f9f97f7202",
+      "sourcePageCount": 18,
+      "sourceFile": "2008.pdf"
+    },
+    {
+      "slug": "gate-cs-2009",
+      "title": "GATE CS 2009",
+      "year": "2009",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 60,
+      "sourceSha256": "d260584d7a0fdd14f3c7bd262e3e48c25eb6b2f75fe4df8889993b1b1c41b83a",
+      "sourcePageCount": 14,
+      "sourceFile": "2009.pdf"
+    },
+    {
+      "slug": "gate-cs-2010",
+      "title": "GATE CS 2010",
+      "year": "2010",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "c9ae2341cdf2a91b997fa0092bae579cc185c4d84b54af64cee5c01d28958801",
+      "sourcePageCount": 24,
+      "sourceFile": "2010.pdf"
+    },
+    {
+      "slug": "gate-cs-2011",
+      "title": "GATE CS 2011",
+      "year": "2011",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "d84d37b374ed77906a34c410f7fba96af7127808b7697466a0183aa4f82b3acc",
+      "sourcePageCount": 17,
+      "sourceFile": "2011.pdf"
+    },
+    {
+      "slug": "gate-cs-2012",
+      "title": "GATE CS 2012",
+      "year": "2012",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "ff1031a54b710960b9b7f7e941ff299c0ce77952ee540816e040aa01fbb30269",
+      "sourcePageCount": 20,
+      "sourceFile": "2012.pdf"
+    },
+    {
+      "slug": "gate-cs-2013",
+      "title": "GATE CS 2013",
+      "year": "2013",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "18d6722f584ad7bc4f98462f44b2aeaf81313bc939d97895c37d7b3393155e89",
+      "sourcePageCount": 20,
+      "sourceFile": "2013.pdf"
+    },
+    {
+      "slug": "gate-cs-2014-1",
+      "title": "GATE CS 2014 Set 1",
+      "year": "2014",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "5aa29e17bbe788a0e88c58d912e7f8f999509665b812f205845f7ac15464d1b3",
+      "sourcePageCount": 20,
+      "sourceFile": "2014 Set 1.pdf"
+    },
+    {
+      "slug": "gate-cs-2014-2",
+      "title": "GATE CS 2014 Set 2",
+      "year": "2014",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "49144dd77315fc3740fefb4a9c1d6fcbad987116b09aedf599b1c2eec75a8bf5",
+      "sourcePageCount": 21,
+      "sourceFile": "2014 Set 2.pdf"
+    },
+    {
+      "slug": "gate-cs-2014-3",
+      "title": "GATE CS 2014 Set 3",
+      "year": "2014",
+      "examPaper": "CS",
+      "setNum": "3",
+      "questionCount": 65,
+      "sourceSha256": "fa1eda1a0580710a0a67b500482c9bc692cef610b98caac388d0f8b9652718d8",
+      "sourcePageCount": 20,
+      "sourceFile": "2014 Set 3.pdf"
+    },
+    {
+      "slug": "gate-cs-2015-1",
+      "title": "GATE CS 2015 Set 1",
+      "year": "2015",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "09c1f0c66cebac5b74626b0b543ce9765f2ee0b0a4bbcd1c2a12e803d3561086",
+      "sourcePageCount": 21,
+      "sourceFile": "2015 Set 1.pdf"
+    },
+    {
+      "slug": "gate-cs-2015-2",
+      "title": "GATE CS 2015 Set 2",
+      "year": "2015",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "e88d6e183996bd01d52f61ca76f9ef3f5acadd7aefcb495156b66c50d675d8c0",
+      "sourcePageCount": 21,
+      "sourceFile": "2015 Set 2.pdf"
+    },
+    {
+      "slug": "gate-cs-2015-3",
+      "title": "GATE CS 2015 Set 3",
+      "year": "2015",
+      "examPaper": "CS",
+      "setNum": "3",
+      "questionCount": 65,
+      "sourceSha256": "fb2348d1305624e35835b417faba1b39c61ed345f5d4fd5288369a55e7759706",
+      "sourcePageCount": 22,
+      "sourceFile": "2015 Set 3.pdf"
+    },
+    {
+      "slug": "gate-cs-2016-1",
+      "title": "GATE CS 2016 Set 1",
+      "year": "2016",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "1ed2a8d432a551caaa5e807baef2929bdf00b159e955a84168879976c5989a69",
+      "sourcePageCount": 20,
+      "sourceFile": "2016 Set 1.pdf"
+    },
+    {
+      "slug": "gate-cs-2016-2",
+      "title": "GATE CS 2016 Set 2",
+      "year": "2016",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "73cb4dfd1e82574142fae1bfedebabfac2ad5c9f993db11e065b9469a38a55e4",
+      "sourcePageCount": 21,
+      "sourceFile": "2016 Set 2.pdf"
+    },
+    {
+      "slug": "gate-cs-2017-1",
+      "title": "GATE CS 2017 Set 1",
+      "year": "2017",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "690bc6f1984c26e89128fa450c233b4eee8b0002d8d4cdfd4465687e1df31eed",
+      "sourcePageCount": 27,
+      "sourceFile": "2017 Set 1.pdf"
+    },
+    {
+      "slug": "gate-cs-2017-2",
+      "title": "GATE CS 2017 Set 2",
+      "year": "2017",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "3c80fa081856b5ff9aa14771d8dbf269c06262c02356f542a9ca5846c7656206",
+      "sourcePageCount": 25,
+      "sourceFile": "2017 Set 2.pdf"
+    },
+    {
+      "slug": "gate-cs-2018",
+      "title": "GATE CS 2018",
+      "year": "2018",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "8e763db87f05123a0958579976fb37e7f9441b796358595ca96431ba83469a7d",
+      "sourcePageCount": 23,
+      "sourceFile": "2018.pdf"
+    },
+    {
+      "slug": "gate-cs-2019",
+      "title": "GATE CS 2019",
+      "year": "2019",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "3142f70976b01dcf061c9c18148aa95d9a397487a923f0bb2e522873cc34d5c2",
+      "sourcePageCount": 16,
+      "sourceFile": "2019.pdf"
+    },
+    {
+      "slug": "gate-cs-2020",
+      "title": "GATE CS 2020",
+      "year": "2020",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "644219554490531bceff08e62f3e4127c59974d1cc3e1eeb32d89dfc6c2c1ddd",
+      "sourcePageCount": 17,
+      "sourceFile": "2020.pdf"
+    },
+    {
+      "slug": "gate-cs-2021-1",
+      "title": "GATE CS 2021 Set 1",
+      "year": "2021",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "8d424d7009fc77bbe9dfa8e86667fc2585de3271bf90a1fa1bca4aed74f07c8f",
+      "sourcePageCount": 40,
+      "sourceFile": "2021 Set 1.pdf"
+    },
+    {
+      "slug": "gate-cs-2021-2",
+      "title": "GATE CS 2021 Set 2",
+      "year": "2021",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "413f505a27b48dba60863120740aaa231ac39909b267938f75d24fee9f8af3ea",
+      "sourcePageCount": 43,
+      "sourceFile": "2021 Set 2.pdf"
+    },
+    {
+      "slug": "gate-cs-2022",
+      "title": "GATE CS 2022",
+      "year": "2022",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "080280fa2ace37c5854325d78aec1d63f5b9c6edab49afb6966950d561536310",
+      "sourcePageCount": 41,
+      "sourceFile": "2022.pdf"
+    },
+    {
+      "slug": "gate-cs-2023",
+      "title": "GATE CS 2023",
+      "year": "2023",
+      "examPaper": "CS",
+      "setNum": "",
+      "questionCount": 65,
+      "sourceSha256": "4bc68e55244d272a55dc8ef5a7a3d030840e63019e0f658b2a351e047ab95be8",
+      "sourcePageCount": 69,
+      "sourceFile": "2023.pdf"
+    },
+    {
+      "slug": "gate-cs-2024-1",
+      "title": "GATE CS 2024 Set 1",
+      "year": "2024",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "18cf9ac15c01bdbf9d767c7a402d63234a28ae91c8ec227090ba5a5fdef121dd",
+      "sourcePageCount": 36,
+      "sourceFile": "2024 set 1.pdf"
+    },
+    {
+      "slug": "gate-cs-2024-2",
+      "title": "GATE CS 2024 Set 2",
+      "year": "2024",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "b5012f2e7da399f4129e9ac5c1713493e3374ba9c9d30d600383dc535b3b5072",
+      "sourcePageCount": 40,
+      "sourceFile": "2024 set 2.pdf"
+    },
+    {
+      "slug": "gate-cs-2025-1",
+      "title": "GATE CS 2025 Set 1",
+      "year": "2025",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "81a6517cc058c3a471dce9a39a6bb2291f4fff9aa7ebebe6a5f337f61e25ee81",
+      "sourcePageCount": 64,
+      "sourceFile": "2025 Set 1.pdf"
+    },
+    {
+      "slug": "gate-cs-2025-2",
+      "title": "GATE CS 2025 Set 2",
+      "year": "2025",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "6ed18668acb46b636ca0badf132d904756e4377a9972e8484a05eaebe9f17ddd",
+      "sourcePageCount": 48,
+      "sourceFile": "CS 2025 set 2.pdf"
+    },
+    {
+      "slug": "gate-cs-2026-1",
+      "title": "GATE CS 2026 Set 1",
+      "year": "2026",
+      "examPaper": "CS",
+      "setNum": "1",
+      "questionCount": 65,
+      "sourceSha256": "ccfa649cdb671e2ac777b266a3eba7729f902122ec5cd3553fef01dac409ed96",
+      "sourcePageCount": 46,
+      "sourceFile": "CS/2026_CS1.pdf"
+    },
+    {
+      "slug": "gate-cs-2026-2",
+      "title": "GATE CS 2026 Set 2",
+      "year": "2026",
+      "examPaper": "CS",
+      "setNum": "2",
+      "questionCount": 65,
+      "sourceSha256": "5016950bc4e5c96676fb526e3247bab243a3dde422b6cb40a8531cc9b45f36ff",
+      "sourcePageCount": 42,
+      "sourceFile": "CS/2026_CS2.pdf"
+    },
+    {
+      "slug": "gate-it-2004",
+      "title": "GATE IT 2004",
+      "year": "2004",
+      "examPaper": "IT",
+      "setNum": "",
+      "questionCount": 90,
+      "sourceSha256": "b54c54f17e183e8c0362d9c263b2d8fabb3207c3b6c4d1aafce6c825dbab7008",
+      "sourcePageCount": 14,
+      "sourceFile": "2004 it.pdf"
+    },
+    {
+      "slug": "gate-it-2005",
+      "title": "GATE IT 2005",
+      "year": "2005",
+      "examPaper": "IT",
+      "setNum": "",
+      "questionCount": 90,
+      "sourceSha256": "d23eb206c5eeeb8b167f13074509bc2b66ff06d841913f70dbd9b3fcb22497ee",
+      "sourcePageCount": 15,
+      "sourceFile": "2005 IT.pdf"
+    },
+    {
+      "slug": "gate-it-2006",
+      "title": "GATE IT 2006",
+      "year": "2006",
+      "examPaper": "IT",
+      "setNum": "",
+      "questionCount": 85,
+      "sourceSha256": "7abdc65e8c8ffee44cf9357d24c15417a2e4fa511ffb847b71a6dbe5c597dfaa",
+      "sourcePageCount": 14,
+      "sourceFile": "2006 IT.pdf"
+    },
+    {
+      "slug": "gate-it-2007",
+      "title": "GATE IT 2007",
+      "year": "2007",
+      "examPaper": "IT",
+      "setNum": "",
+      "questionCount": 85,
+      "sourceSha256": "9d65f9bdb9d1eb17c7620776b3a96b9e99c8e0e00fdf1ae26b49531ccfc2c9c3",
+      "sourcePageCount": 14,
+      "sourceFile": "2007 IT.pdf"
+    },
+    {
+      "slug": "gate-it-2008",
+      "title": "GATE IT 2008",
+      "year": "2008",
+      "examPaper": "IT",
+      "setNum": "",
+      "questionCount": 85,
+      "sourceSha256": "74b7b626325e509a7c94f879361153cbf6d0a2707df470a6729a34da19fcae74",
+      "sourcePageCount": 12,
+      "sourceFile": "2008 IT.pdf"
+    }
+  ]
+}

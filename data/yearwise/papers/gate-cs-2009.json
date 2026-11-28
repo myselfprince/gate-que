@@ -1,0 +1,2149 @@
+{
+  "slug": "gate-cs-2009",
+  "title": "GATE CS 2009",
+  "year": "2009",
+  "setNum": "",
+  "examPaper": "CS",
+  "questionCount": 60,
+  "totalMarks": 100,
+  "durationMinutes": 180,
+  "sourceSha256": "d260584d7a0fdd14f3c7bd262e3e48c25eb6b2f75fe4df8889993b1b1c41b83a",
+  "questions": [
+    {
+      "text": "Which one of the following is NOT necessarily a property of a Group?",
+      "code": "",
+      "optA": "Commutativity",
+      "optB": "Associativity",
+      "optC": "Existence of inverse for every element",
+      "optD": "Existence of identity",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "1",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A group requires associativity, an identity and an inverse for each element. Commutativity is an additional Abelian-group axiom; a permutation group such as S3 need not satisfy it.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/795/gate-cse-2009-question-1",
+      "verificationStatus": "independent-authored-review",
+      "number": 1,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.4.21",
+          "page": 104,
+          "answerKeyPage": 126,
+          "answer": "A",
+          "question": "1",
+          "url": "https://gateoverflow.in/795/gate-cse-2009-question-1"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the chromatic number of an n-vertex simple connected graph which does not contain any odd length cycle? Assume $n \\ge 2$.",
+      "code": "",
+      "optA": "2",
+      "optB": "3",
+      "optC": "$n - 1$",
+      "optD": "$n$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "2",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A graph with no odd cycle is bipartite, so two colours suffice. Connectedness with at least two vertices ensures an edge, so one colour cannot suffice.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/796/gate-cse-2009-question-2",
+      "verificationStatus": "independent-authored-review",
+      "number": 2,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.4.3",
+          "page": 42,
+          "answerKeyPage": 55,
+          "answer": "A",
+          "question": "2",
+          "url": "https://gateoverflow.in/796/gate-cse-2009-question-2"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following is TRUE for any simple connected undirected graph with more than 2 vertices?",
+      "code": "",
+      "optA": "No two vertices have the same degree",
+      "optB": "At least two vertices have the same degree",
+      "optC": "At least three vertices have the same degree",
+      "optD": "All vertices have the same degree",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "3",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "In a connected simple n-vertex graph the degrees lie in 1 through n-1. There are n vertices but only n-1 possible degrees, so the pigeonhole principle forces two equal degrees.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/804/gate-cse-2009-question-3",
+      "verificationStatus": "independent-authored-review",
+      "number": 3,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.2.7",
+          "page": 39,
+          "answerKeyPage": 55,
+          "answer": "B",
+          "question": "3",
+          "url": "https://gateoverflow.in/804/gate-cse-2009-question-3"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the binary relation: R = {(x, y), (x, z), (z, x), (z, y)} on the set {x, y, z}. Which one of the following is TRUE?",
+      "code": "",
+      "optA": "R is symmetric but NOT antisymmetric",
+      "optB": "R is NOT symmetric but antisymmetric",
+      "optC": "R is both symmetric and antisymmetric",
+      "optD": "R is neither symmetric nor antisymmetric",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "4",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The pair (x,y) occurs but (y,x) does not, disproving symmetry. Both (x,z) and (z,x) occur with x different from z, disproving antisymmetry.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/797/gate-cse-2009-question-4",
+      "verificationStatus": "independent-authored-review",
+      "number": 4,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.12.29",
+          "page": 119,
+          "answerKeyPage": 126,
+          "answer": "D",
+          "question": "4",
+          "url": "https://gateoverflow.in/797/gate-cse-2009-question-4"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "$(1217)_8$ is equivalent to",
+      "code": "",
+      "optA": "$(1217)_{16}$",
+      "optB": "$(028F)_{16}$",
+      "optC": "$(2297)_{10}$",
+      "optD": "$(0B17)_{16}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "5",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "$(1217)_8=1\\cdot512+2\\cdot64+1\\cdot8+7=655$. In hexadecimal, $655=2\\cdot256+8\\cdot16+15=(028F)_{16}$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1297/gate-cse-2009-question-5-isro2017-57",
+      "verificationStatus": "independent-authored-review",
+      "number": 5,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.28.30",
+          "page": 353,
+          "answerKeyPage": 363,
+          "answer": "B",
+          "question": "5, ISRO2017-57",
+          "url": "https://gateoverflow.in/1297/gate-cse-2009-question-5-isro2017-57"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the minimum number of gates required to implement the Boolean function $(AB+C)$ if we have to use only 2-input NOR gates?",
+      "code": "",
+      "optA": "2",
+      "optB": "3",
+      "optC": "4",
+      "optD": "5",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "6",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Write $AB+C=(A+C)(B+C)$. Two NOR gates produce $u=\\overline{A+C}$ and $v=\\overline{B+C}$; a third gives $\\overline{u+v}=(A+C)(B+C)$. Two gates cannot produce this nonconstant three-variable function: an unrepeated NOR cascade gives $XY+\\overline Z$, not $XY+Z$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1298/gate-cse-2009-question-6",
+      "verificationStatus": "independent-authored-review",
+      "number": 6,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.24.4",
+          "page": 340,
+          "answerKeyPage": 362,
+          "answer": "B",
+          "question": "6",
+          "url": "https://gateoverflow.in/1298/gate-cse-2009-question-6"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "How many $32\\mathrm{K}\\times1$ RAM chips are needed to provide a memory capacity of 256 K-bytes?",
+      "code": "",
+      "optA": "8",
+      "optB": "32",
+      "optC": "64",
+      "optD": "128",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "7",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Each chip stores $32\\mathrm K$ bits. The target is $256\\mathrm K\\times8$ bits, requiring $(256\\cdot8)/32=64$ chips.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1299/gate-cse-2009-question-7-isro2015-3",
+      "verificationStatus": "independent-authored-review",
+      "number": 7,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.23.2",
+          "page": 339,
+          "answerKeyPage": 362,
+          "answer": "C",
+          "question": "7, ISRO2015-3",
+          "url": "https://gateoverflow.in/1299/gate-cse-2009-question-7-isro2015-3"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A CPU generally handles an interrupt by executing an interrupt service routine",
+      "code": "",
+      "optA": "as soon as an interrupt is raised",
+      "optB": "by checking the interrupt register at the end of fetch cycle.",
+      "optC": "by checking the interrupt register after finishing the execution of the current instruction",
+      "optD": "by checking the interrupt register at fixed time intervals",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "8",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The processor normally finishes the current instruction before recognizing a pending interrupt and entering the service routine. An interrupt during instruction execution does not normally abandon that instruction midway.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1300/gate-cse-2009-question-8-ugcnet-june2012-iii-58",
+      "verificationStatus": "independent-authored-review",
+      "number": 8,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.20.6",
+          "page": 66,
+          "answerKeyPage": 94,
+          "answer": "C",
+          "question": "8, UGCNET-June2012-III: 58",
+          "url": "https://gateoverflow.in/1300/gate-cse-2009-question-8-ugcnet-june2012-iii-58"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In which of the following page replacement policies, Belady’s anomaly may occur?",
+      "code": "",
+      "optA": "FIFO",
+      "optB": "Optimal",
+      "optC": "LRU",
+      "optD": "MRU",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "9",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "FIFO is the conventional non-stack replacement policy exhibiting Belady's anomaly. For example, reference string 1,2,3,4,1,2,5,1,2,3,4,5 causes 9 FIFO faults with three frames but 10 with four.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1301/gate-cse-2009-question-9-isro2016-52",
+      "verificationStatus": "independent-authored-review",
+      "number": 9,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.20.16",
+          "page": 404,
+          "answerKeyPage": 468,
+          "answer": "A",
+          "question": "9, ISRO2016-52",
+          "url": "https://gateoverflow.in/1301/gate-cse-2009-question-9-isro2016-52"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The essential content(s) in each entry of a page table is/are",
+      "code": "",
+      "optA": "virtual page number",
+      "optB": "page frame number",
+      "optC": "both virtual page number and page frame number",
+      "optD": "access right information",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "10",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A page-table index identifies the virtual page implicitly. A valid entry must identify its physical page frame; explicit virtual-page labels and access permissions are not the essential translation result asked for here.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1302/gate-cse-2009-question-10",
+      "verificationStatus": "independent-authored-review",
+      "number": 10,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.33.24",
+          "page": 464,
+          "answerKeyPage": 469,
+          "answer": "B",
+          "question": "10",
+          "url": "https://gateoverflow.in/1302/gate-cse-2009-question-10"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the number of swaps required to sort $n$ elements using selection sort, in the worst case?",
+      "code": "",
+      "optA": "$\\Theta(n)$",
+      "optB": "$\\Theta(n\\log n)$",
+      "optC": "$\\Theta(n^2)$",
+      "optD": "$\\Theta(n^2\\log n)$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "11",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Selection sort performs at most one swap per outer iteration, hence at most $n-1$ swaps. Inputs exist requiring a linear number, giving $\\Theta(n)$ swaps even though comparisons are quadratic.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1303/gate-cse-2009-question-11",
+      "verificationStatus": "independent-authored-review",
+      "number": 11,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.38.1",
+          "page": 96,
+          "answerKeyPage": 115,
+          "answer": "A",
+          "question": "11",
+          "url": "https://gateoverflow.in/1303/gate-cse-2009-question-11"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "$S\\to aSa\\mid bSb\\mid a\\mid b$\nThe language generated by the above grammar over the alphabet $\\{a,b\\}$ is the set of",
+      "code": "",
+      "optA": "All palindromes.",
+      "optB": "All odd length palindromes.",
+      "optC": "Strings that begin and end with the same symbol",
+      "optD": "All even length palindromes.",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "12",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The base productions generate the one-letter palindromes a and b. Every recursive production adds the same symbol at both ends, increasing length by two. Every odd-length palindrome can be stripped this way, and no even-length word is generated.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1304/gate-cse-2009-question-12-isro2016-37",
+      "verificationStatus": "independent-authored-review",
+      "number": 12,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.3.13",
+          "page": 335,
+          "answerKeyPage": 402,
+          "answer": "B",
+          "question": "12, ISRO2016-37",
+          "url": "https://gateoverflow.in/1304/gate-cse-2009-question-12-isro2016-37"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following statement(s) is/are correct regarding Bellman-Ford shortest path algorithm?\nP. Always finds a negative weighted cycle, if one exists.\nQ. Finds whether any negative weighted cycle is reachable from the source",
+      "code": "",
+      "optA": "P only",
+      "optB": "Q only",
+      "optC": "Both P and Q",
+      "optD": "Neither P nor Q",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "13",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A source-initialized Bellman-Ford run detects a negative cycle only if that cycle is reachable from its source: an edge remains relaxable after the usual passes. A negative cycle in an unreachable component leaves all its distances infinite, so P is false and Q is true.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1305/gate-cse-2009-question-13",
+      "verificationStatus": "independent-authored-review",
+      "number": 13,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.4.1",
+          "page": 32,
+          "answerKeyPage": 114,
+          "answer": "B",
+          "question": "13",
+          "url": "https://gateoverflow.in/1305/gate-cse-2009-question-13"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $\\pi_A$ be a problem that belongs to the class NP. Then which one of the following is TRUE?",
+      "code": "",
+      "optA": "There is no polynomial time algorithm for $\\pi_A$",
+      "optB": "If $\\pi_A$ can be solved deterministically in polynomial time, then $\\mathrm{P}=\\mathrm{NP}$",
+      "optC": "If $\\pi_A$ is NP-hard, then it is NP-complete",
+      "optD": "$\\pi_A$ may be undecidable",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "14",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "NP membership plus NP-hardness is precisely NP-completeness. An arbitrary NP problem could already lie in P, so solving that particular problem in polynomial time does not by itself establish P=NP. All NP languages are decidable.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1306/gate-cse-2009-question-14",
+      "verificationStatus": "independent-authored-review",
+      "number": 14,
+      "answer": "(C)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following languages over the alphabet $\\{0, 1\\}$ is described by the regular expression: $(0+1)^*0(0+1)^*0(0+1)^*$?",
+      "code": "",
+      "optA": "The set of all strings containing the substring 00",
+      "optB": "The set of all strings containing at most two 0's",
+      "optC": "The set of all strings containing at least two 0's",
+      "optD": "The set of all strings that begin and end with either 0 or 1",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "15",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The expression explicitly requires two occurrences of 0, with arbitrary binary strings before, between and after them. The two zeroes need not be adjacent.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1307/gate-cse-2009-question-15",
+      "verificationStatus": "independent-authored-review",
+      "number": 15,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.18.13",
+          "page": 389,
+          "answerKeyPage": 403,
+          "answer": "C",
+          "question": "15",
+          "url": "https://gateoverflow.in/1307/gate-cse-2009-question-15"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following is FALSE?",
+      "code": "",
+      "optA": "There is unique minimal DFA for every regular language",
+      "optB": "Every NFA can be converted to an equivalent PDA.",
+      "optC": "Complement of every context-free language is recursive.",
+      "optD": "Every nondeterministic PDA can be converted to an equivalent deterministic PDA.",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "16",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Nondeterministic pushdown automata recognize all context-free languages, while deterministic pushdown automata recognize a strict subset. Minimal DFA uniqueness is understood up to state renaming; an NFA is a PDA that ignores its stack, and context-free languages and their complements are decidable.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1308/gate-cse-2009-question-16-isro2017-12",
+      "verificationStatus": "independent-authored-review",
+      "number": 16,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.15.7",
+          "page": 380,
+          "answerKeyPage": 403,
+          "answer": "D",
+          "question": "16, ISRO2017-12",
+          "url": "https://gateoverflow.in/1308/gate-cse-2009-question-16-isro2017-12"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Match all items in Group-1 with correct options from those given in Group-2:\nGroup 1\nP. Regular expression\nQ. Pushdown automata\nR. Dataflow analysis\nS. Register allocation\nGroup 2\n1. Syntax analysis\n2. Code generation\n3. Lexical analysis\n4. Code Optimization",
+      "code": "",
+      "optA": "P-4, Q-1, R-2, S-3",
+      "optB": "P-3, Q-1, R-4, S-2",
+      "optC": "P-3, Q-4, R-1, S-2",
+      "optD": "P-2, Q-1, R-4, S-3",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "17",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Regular expressions describe lexical tokens (P-3); pushdown automata model syntax analysis (Q-1); dataflow analysis supplies code optimization (R-4); register allocation belongs to code generation (S-2).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1309/gate-cse-2009-question-17",
+      "verificationStatus": "independent-authored-review",
+      "number": 17,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.7.4",
+          "page": 127,
+          "answerKeyPage": 187,
+          "answer": "B",
+          "question": "17",
+          "url": "https://gateoverflow.in/1309/gate-cse-2009-question-17"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the program below:\n[CODE]\nThe value printed is",
+      "code": "#include <stdio.h>\nint fun(int n, int * f_p) {\n    int t, f;\n    if (n <= 1) {\n        *f_p = 1;\n        return 1;\n    }\n    t = fun(n-1, f_p);\n    f = t + *f_p;\n    *f_p = t;\n    return f;\n}\nint main() {\n    int x = 15;\n    printf(\"%d\\n\", fun(5, &x));\n    return 0;\n}",
+      "optA": "6",
+      "optB": "8",
+      "optC": "14",
+      "optD": "15",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "18",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Track the pair (return value, pointed-to value). For n=1 it is (1,1), then for n=2,3,4,5 the pairs are (2,1), (3,2), (5,3), (8,5). Thus fun(5,&x) prints 8; the initial x=15 is overwritten in the base case.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1310/gate-cse-2009-question-18",
+      "verificationStatus": "independent-authored-review",
+      "number": 18,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.23.19",
+          "page": 62,
+          "answerKeyPage": 115,
+          "answer": "B",
+          "question": "18",
+          "url": "https://gateoverflow.in/1310/gate-cse-2009-question-18"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The coupling between different modules of a software is categorized as follows:\nI. Content coupling\nII. Common coupling\nIII. Control coupling\nIV. Stamp coupling\nV. Data coupling\nCoupling between modules can be ranked in the order of strongest (least desirable) to weakest (most desirable) as follows:",
+      "optA": "I - II - III - IV - V",
+      "optB": "V - IV - III - II - I",
+      "optC": "I - III - V - II - IV",
+      "optD": "IV - II - V - III - I",
+      "originalLabel": "19",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Depending on another module's internals is strongest (content), followed by shared global data (common), control flags, a shared composite structure (stamp), and individual data parameters. Thus the five listed categories run I, II, III, IV, V.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1311/gate-cse-2009-question-19",
+      "verificationStatus": "independent-authored-review",
+      "number": 19,
+      "answer": "(A)",
+      "diagram": "",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the HTML table definition given below:\n[CODE]\nThe number of rows in each column and the number of columns in each row are:",
+      "code": "<table border=1>\n <tr> <td rowspan=2> ab </td>\n      <td colspan=2> cd </td>\n </tr>\n <tr> <td> ef </td>\n      <td rowspan=2> gh </td>\n </tr>\n <tr> <td colspan=2> ik </td>\n </tr>\n</table>",
+      "optA": "$\\langle2,2,3\\rangle$ and $\\langle2,3,2\\rangle$",
+      "optB": "$\\langle2,2,3\\rangle$ and $\\langle2,2,3\\rangle$",
+      "optC": "$\\langle2,3,2\\rangle$ and $\\langle2,3,2\\rangle$",
+      "optD": "$\\langle2,3,2\\rangle$ and $\\langle2,2,3\\rangle$",
+      "originalLabel": "20",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The rendered grid has top row ab/cd, middle row the continuing ab/ef/gh, and bottom row ik/the continuing gh. Counting distinct cells intersecting each grid column gives 2,3,2; counting those intersecting each row also gives 2,3,2.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1312/gate-cse-2009-question-20",
+      "verificationStatus": "independent-authored-review",
+      "number": 20,
+      "answer": "(C)",
+      "diagram": "",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "An unbalanced dice (with 6 faces, numbered from 1 to 6) is thrown. The probability that the face value is odd is 90% of the probability that the face value is even. The probability of getting any even numbered face is the same.\nIf the probability that the face is even given that it is greater than 3 is 0.75, which one of the following options is closest to the probability that the face value exceeds 3?",
+      "code": "",
+      "optA": "0.453",
+      "optB": "0.468",
+      "optC": "0.485",
+      "optD": "0.492",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "21",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Let the probability of an even result be $E$. Then $E+0.9E=1$, so $E=10/19$, and each even face has probability $10/57$. The probability of an even face greater than 3 is $20/57$. Hence $P(X>3)=(20/57)/(3/4)=80/171\\simeq0.467836$, closest to 0.468.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/798/gate-cse-2009-question-21",
+      "verificationStatus": "independent-authored-review",
+      "number": 21,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "7.6.6",
+          "page": 206,
+          "answerKeyPage": 226,
+          "answer": "B",
+          "question": "21",
+          "url": "https://gateoverflow.in/798/gate-cse-2009-question-21"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "For the composition table of a cyclic group shown below\n$$\\begin{array}{c|cccc}*&a&b&c&d\\\\\\hline a&a&b&c&d\\\\b&b&a&d&c\\\\c&c&d&b&a\\\\d&d&c&a&b\\end{array}$$\nWhich one of the following choices is correct?",
+      "code": "",
+      "optA": "a, b are generators",
+      "optB": "b, c are generators",
+      "optC": "c, d are generators",
+      "optD": "d, a are generators",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "22",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "a is the identity; b squared is a, so b has order two. For c the successive powers are c,b,d,a, and for d they are d,b,c,a. Thus c and d both generate all four elements.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/799/gate-cse-2009-question-22",
+      "verificationStatus": "independent-authored-review",
+      "number": 22,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.4.22",
+          "page": 104,
+          "answerKeyPage": 126,
+          "answer": "C",
+          "question": "22",
+          "url": "https://gateoverflow.in/799/gate-cse-2009-question-22"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following is the most appropriate logical formula to represent the statement: \"Gold and silver ornaments are precious\" The following notations are used: $G(x)$: $x$ is a gold ornament $S(x)$: $x$ is a silver ornament $P(x)$: $x$ is precious",
+      "code": "",
+      "optA": "$\\forall x(P(x) \\rightarrow (G(x) \\wedge S(x)))$",
+      "optB": "$\\forall x((G(x)\\wedge S(x))\\to P(x))$",
+      "optC": "$\\exists x((G(x) \\wedge S(x)) \\rightarrow P(x))$",
+      "optD": "$\\forall x((G(x) \\vee S(x)) \\rightarrow P(x))$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "23",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The claim applies to any ornament that is gold OR silver: $\\forall x((G(x)\\vee S(x))\\to P(x))$. An intersection would assert the property only for objects that are simultaneously both.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/800/gate-cse-2009-question-23",
+      "verificationStatus": "independent-authored-review",
+      "number": 23,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "3.1.11",
+          "page": 66,
+          "answerKeyPage": 81,
+          "answer": "D",
+          "question": "23",
+          "url": "https://gateoverflow.in/800/gate-cse-2009-question-23"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The binary operation $\\square$ is defined as follows:\n$$\\begin{array}{cc|c}P&Q&P\\square Q\\\\\\hline T&T&T\\\\T&F&T\\\\F&T&F\\\\F&F&T\\end{array}$$\nWhich one of the following is equivalent to $P\\vee Q$?",
+      "code": "",
+      "optA": "$\\neg Q \\square \\neg P$",
+      "optB": "$P \\square \\neg Q$",
+      "optC": "$\\neg P \\square Q$",
+      "optD": "$\\neg P \\square \\neg Q$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "24",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The displayed operation is $P\\square Q=P\\vee\\neg Q$. Substitute $\\neg Q$ as its second argument: $P\\square\\neg Q=P\\vee Q$. This verifies all four truth-table rows.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/801/gate-cse-2009-question-24",
+      "verificationStatus": "independent-authored-review",
+      "number": 24,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "3.3.26",
+          "page": 77,
+          "answerKeyPage": 81,
+          "answer": "B",
+          "question": "24",
+          "url": "https://gateoverflow.in/801/gate-cse-2009-question-24"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "$\\displaystyle\\int_0^{\\pi/4}(1-\\tan x)/(1+\\tan x)\\,dx$ evaluates to",
+      "code": "",
+      "optA": "0",
+      "optB": "1",
+      "optC": "$\\ln2$",
+      "optD": "$\\dfrac12\\ln2$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "25",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The integrand is $\\tan(\\pi/4-x)$. With $u=\\pi/4-x$, the integral is $\\int_0^{\\pi/4}\\tan u\\,du=[-\\ln\\cos u]_0^{\\pi/4}=\\tfrac12\\ln2$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/802/gate-cse-2009-question-25",
+      "verificationStatus": "independent-authored-review",
+      "number": 25,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "5.4.4",
+          "page": 143,
+          "answerKeyPage": 150,
+          "answer": "D",
+          "question": "25",
+          "url": "https://gateoverflow.in/802/gate-cse-2009-question-25"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following well-formed formulae:\nI. $\\neg \\forall x(P(x))$\nII. $\\neg \\exists x(P(x))$\nIII. $\\neg \\exists x(\\neg P(x))$\nIV. $\\exists x(\\neg P(x))$\nWhich of the above are equivalent?",
+      "code": "",
+      "optA": "I and III",
+      "optB": "I and IV",
+      "optC": "II and III",
+      "optD": "II and IV",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "26",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Negating a universal quantifier gives an existential quantifier with the predicate negated: $\\neg\\forall xP(x)\\equiv\\exists x\\neg P(x)$. Thus I and IV are equivalent. II instead means that P is false everywhere, while III means it is true everywhere.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/803/gate-cse-2009-question-26",
+      "verificationStatus": "independent-authored-review",
+      "number": 26,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "3.1.12",
+          "page": 66,
+          "answerKeyPage": 81,
+          "answer": "B",
+          "question": "26",
+          "url": "https://gateoverflow.in/803/gate-cse-2009-question-26"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Given the following state table of an FSM with two states A and B, one input and one output:\n$$\\begin{array}{cc|c|cc|c}\\text{Present}&\\text{Present}&\\text{Input}&\\text{Next}&\\text{Next}&\\text{Output}\\\\\\text{State A}&\\text{State B}&&\\text{State A}&\\text{State B}&\\\\\\hline0&0&0&0&0&1\\\\0&1&0&1&0&0\\\\1&0&0&0&1&0\\\\1&1&0&1&0&0\\\\0&0&1&0&1&0\\\\0&1&1&0&0&1\\\\1&0&1&0&1&1\\\\1&1&1&0&0&1\\end{array}$$\nIf the initial state is A = 0, B = 0, what is the minimum length of an input string which will take the machine to the state A = 0, B = 1 with output = 1?",
+      "code": "",
+      "optA": "3",
+      "optB": "4",
+      "optC": "5",
+      "optD": "6",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "27",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Using the literal source table, input 101 gives 00 -> 01 (output 0) -> 10 (output 0) -> 01 (output 1). The only target transition with output 1 starts from 10. Reaching 10 from 00 requires at least two inputs, so three is minimal. The TOC book duplicate has different transitions; the source agrees with the sequential-circuits copy.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1313/gate-cse-2009-question-27",
+      "verificationStatus": "independent-authored-review",
+      "number": 27,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.15.4",
+          "page": 324,
+          "answerKeyPage": 362,
+          "answer": "A",
+          "question": "27",
+          "url": "https://gateoverflow.in/1313/gate-cse-2009-question-27"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a 4 stage pipeline processor. The number of cycles needed by the four instructions I1, I2, I3, I4 in stages S1, S2, S3, S4 is shown below:\n$$\\begin{array}{c|cccc}&\\mathrm{S1}&\\mathrm{S2}&\\mathrm{S3}&\\mathrm{S4}\\\\\\hline\n\\mathrm{I1}&2&1&1&1\\\\\\mathrm{I2}&1&3&2&2\\\\\\mathrm{I3}&2&1&1&3\\\\\\mathrm{I4}&1&2&2&2\\end{array}$$\nWhat is the number of cycles needed to execute the following loop?\n[CODE]",
+      "code": "for (i = 1 to 2) {I1; I2; I3; I4;}",
+      "optA": "16",
+      "optB": "23",
+      "optC": "28",
+      "optD": "30",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "28",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Manual review: the scan does not specify interstage buffering or whether successive loop iterations overlap. For the fully overlapped in-order model with queues, earliest completion times at stages 1-4 for I1,I2,I3,I4,I1,I2,I3,I4 are (2,3,4,5), (3,6,8,10), (5,7,9,13), (6,9,11,15), (8,10,12,16), (9,13,15,18), (11,14,16,21), (12,16,18,23), giving B=23. Draining after each iteration gives 15+15=30, the Made Easy D. These are different hardware/loop assumptions, so neither is imposed as an automatic result.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/1314/gate-cse-2009-question-28",
+      "verificationStatus": "source-defect-or-assumption-sensitive-manual-review",
+      "number": 28,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.24.12",
+          "page": 83,
+          "answerKeyPage": 94,
+          "answer": "B",
+          "question": "28",
+          "url": "https://gateoverflow.in/1314/gate-cse-2009-question-28"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Consider a 4-way set associative cache (initially empty) with total 16 cache blocks. The main memory consists of 256 blocks and the request for memory blocks is in the following order:\n0, 255, 1, 4, 3, 8, 133, 159, 216, 129, 63, 8, 48, 32, 73, 92, 155\nWhich one of the following memory block will NOT be in cache if LRU replacement policy is used?",
+      "code": "",
+      "optA": "3",
+      "optB": "8",
+      "optC": "129",
+      "optD": "216",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "29",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "There are four sets, selected by block number modulo 4. The set containing 216 sees 0,4,8,216,8,48,32,92 and finishes with LRU-to-MRU contents 8,48,32,92, evicting 216. The other queried blocks 3,8,129 remain in their respective sets.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1315/gate-cse-2009-question-29",
+      "verificationStatus": "independent-authored-review",
+      "number": 29,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.5.26",
+          "page": 41,
+          "answerKeyPage": 93,
+          "answer": "D",
+          "question": "29",
+          "url": "https://gateoverflow.in/1315/gate-cse-2009-question-29"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a system with 4 types of resources R1 (3 units), R2 (2 units), R3 (3 units), R4 (2 units). A non-preemptive resource allocation policy is used. At any given instance, a request is not entertained if it cannot be completely satisfied. Three processes P1, P2, P3 request the resources as follows if executed independently.\n$\\begin{array}{|c|c|c|}\\hline \\text{Process P1:} & \\text{Process P2:} & \\text{Process P3:} \\\\ \\hline \\text{t = 0: requests 2 units of R2} & \\text{t = 0: requests 2 units of R3} & \\text{t = 0: requests 1 unit of R4} \\\\ \\hline \\text{t = 1: requests 1 unit of R3} & \\text{t = 2: requests 1 unit of R4} & \\text{t = 2: requests 2 units of R1} \\\\ \\hline \\text{t = 3: requests 2 units of R1} & \\text{t = 4: requests 1 unit of R1} & \\text{t = 5: releases 2 units of R1} \\\\ \\hline \\text{t = 5: releases 1 unit of R2} & \\text{t = 6: releases 1 unit of R3} & \\text{t = 7: requests 1 unit of R2} \\\\ \\hline \\text{and 1 unit of R1} & \\text{t = 8: Finishes} & \\text{t = 8: requests 1 unit of R3} \\\\ \\hline \\text{t = 7: releases 1 unit of R3} &  & \\text{t = 9: Finishes} \\\\ \\hline \\text{t = 8: requests 2 units of R4} &  &  \\\\ \\hline \\text{t = 10: Finishes} &  &  \\\\ \\hline\\end{array}$\nWhich one of the following statements is TRUE if all three processes run concurrently starting at time $t=0$?",
+      "code": "",
+      "optA": "All processes will finish without any deadlock",
+      "optB": "Only P1 and P2 will be in deadlock",
+      "optC": "Only P1 and P3 will be in deadlock",
+      "optD": "All three processes will be in deadlock",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "30",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "P1 can block on its two-unit R1 request while P3 holds two R1 units. P3 subsequently releases both; this enables P1. P2 can obtain the remaining R1 unit, releases R3, and completes, freeing its other holdings. P1 releases a unit of R2, allowing P3's R2 request; sufficient R3 then becomes available for P3 to finish. P3 releases R4 so P1 can finish. Blocking delays the later operations of that process; the finite waits do not form a permanent cycle.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1316/gate-cse-2009-question-30",
+      "verificationStatus": "independent-authored-review",
+      "number": 30,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.25.16",
+          "page": 447,
+          "answerKeyPage": 469,
+          "answer": "A",
+          "question": "30",
+          "url": "https://gateoverflow.in/1316/gate-cse-2009-question-30"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a disk system with 100 cylinders. The requests to access the cylinders occur in following sequence:\n4, 34, 10, 7, 19, 73, 2, 15, 6, 20\nAssuming that the head is currently at cylinder 50, what is the time taken to satisfy all requests if it takes 1 ms to move from one cylinder to adjacent one and shortest seek time first policy is used?",
+      "code": "",
+      "optA": "95 ms",
+      "optB": "119 ms",
+      "optC": "233 ms",
+      "optD": "276 ms",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "31",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "SSTF visits 50 -> 34 -> 20 -> 19 -> 15 -> 10 -> 7 -> 6 -> 4 -> 2 -> 73. The movements are 16+14+1+4+5+3+1+2+2+71=119 cylinders, or 119 ms.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1317/gate-cse-2009-question-31",
+      "verificationStatus": "independent-authored-review",
+      "number": 31,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.8.8",
+          "page": 388,
+          "answerKeyPage": 468,
+          "answer": "B",
+          "question": "31",
+          "url": "https://gateoverflow.in/1317/gate-cse-2009-question-31"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In the following process state transition diagram for a uniprocessor system, assume that there are always some processes in the ready state:\n[IMG_1]\nNow consider the following statements:\nI. If a process makes a transition D, it would result in another process making transition A immediately.\nII. A process $P_2$ in blocked state can make transition E while another process $P_1$ is in running state.\nIII. The OS uses preemptive scheduling.\nIV. The OS uses non-preemptive scheduling.\nWhich of the above statements are TRUE?",
+      "code": "",
+      "optA": "I and II",
+      "optB": "I and III",
+      "optC": "II and III",
+      "optD": "II and IV",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-001",
+      "originalLabel": "32",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "D is termination, after which another ready process is dispatched using B rather than admitted using A, so I is false. An I/O completion can move a different blocked process to ready while the CPU runs another process (II). The running-to-ready transition C permits preemption (III), excluding IV.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1318/gate-cse-2009-question-32",
+      "verificationStatus": "independent-authored-review",
+      "number": 32,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.23.19",
+          "page": 413,
+          "answerKeyPage": 468,
+          "answer": "C",
+          "question": "32",
+          "url": "https://gateoverflow.in/1318/gate-cse-2009-question-32"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The enter_CS() and leave_CS() functions to implement critical section of a process are realized using test-and-set instruction as follows:\n[CODE]\nIn the above solution, X is a memory location associated with the CS and is initialized to 0.\nNow consider the following statements\nI. The above solution to CS problem is deadlock-free.\nII. The solution is starvation free.\nIII. The processes enter CS in FIFO order.\nIV. More than one process can enter CS at the same time.\nWhich of the above statements are TRUE?",
+      "code": "void enter_CS(X)\n{\n    while (test-and-set(X));\n}\n\nvoid leave_CS(X)\n{\n    X=0;\n}",
+      "optA": "I only",
+      "optB": "I and II",
+      "optC": "I and III",
+      "optD": "IV only",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "33",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Atomic test-and-set lets only one contender observe a zero lock and enter. After release some contender can acquire it, so the ordinary critical-section model is deadlock-free. It provides neither FIFO order nor bounded waiting, so starvation is possible. Source option C is I and III; the book copy incorrectly has II and III.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1319/gate-cse-2009-question-33",
+      "verificationStatus": "independent-authored-review",
+      "number": 33,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.24.31",
+          "page": 433,
+          "answerKeyPage": 469,
+          "answer": "A",
+          "question": "33",
+          "url": "https://gateoverflow.in/1319/gate-cse-2009-question-33"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A multilevel page table is preferred in comparison to a single level page table for translating virtual address to physical address because",
+      "code": "",
+      "optA": "it reduces the memory access time to read or write a memory location",
+      "optB": "it helps to reduce the size of page table needed to implement the virtual address space of a process",
+      "optC": "it is required by the translation look aside buffer",
+      "optD": "it helps to reduce the number of page faults in page replacement algorithms.",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "34",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A multilevel page table allocates lower-level tables only for mapped regions of a sparse virtual address space. It reduces page-table memory use, while an uncached translation may actually need more memory accesses. It is neither a TLB requirement nor a page-replacement improvement.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1320/gate-cse-2009-question-34",
+      "verificationStatus": "independent-authored-review",
+      "number": 34,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.33.25",
+          "page": 464,
+          "answerKeyPage": 469,
+          "answer": "B",
+          "question": "34",
+          "url": "https://gateoverflow.in/1320/gate-cse-2009-question-34"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The running time of an algorithm is represented by the following recurrence relation:\n$$T(n)=\\begin{cases}n&n\\le3\\\\T\\!\\left(\\frac n3\\right)+cn&\\text{otherwise}\\end{cases}$$\nWhich of the following represents the time complexity of the algorithm?",
+      "code": "",
+      "optA": "$\\Theta(n)$",
+      "optB": "$\\Theta(n\\log n)$",
+      "optC": "$\\Theta(n^2)$",
+      "optD": "$\\Theta(n^2\\log n)$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "35",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Unrolling gives $cn+cn/3+cn/9+\\cdots+O(1)$. This geometric sum is at most $3cn/2+O(1)$ and at least $cn$, hence $\\Theta(n)$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1321/gate-cse-2009-question-35",
+      "verificationStatus": "independent-authored-review",
+      "number": 35,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.35.21",
+          "page": 89,
+          "answerKeyPage": 115,
+          "answer": "A",
+          "question": "35",
+          "url": "https://gateoverflow.in/1321/gate-cse-2009-question-35"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The keys 12, 18, 13, 2, 3, 23, 5 and 15 are inserted into an initially empty hash table of length 10 using open addressing with hash function $h(k)=k\\bmod 10$ and linear probing. What is the resultant hash table?",
+      "code": "",
+      "optA": "$\\begin{array}{|c|l|}\\hline 0 &  \\\\ \\hline 1 &  \\\\ \\hline 2 & 2 \\\\ \\hline 3 & 23 \\\\ \\hline 4 &  \\\\ \\hline 5 & 15 \\\\ \\hline 6 &  \\\\ \\hline 7 &  \\\\ \\hline 8 & 18 \\\\ \\hline 9 &  \\\\ \\hline\\end{array}$",
+      "optB": "$\\begin{array}{|c|l|}\\hline 0 &  \\\\ \\hline 1 &  \\\\ \\hline 2 & 12 \\\\ \\hline 3 & 13 \\\\ \\hline 4 &  \\\\ \\hline 5 & 5 \\\\ \\hline 6 &  \\\\ \\hline 7 &  \\\\ \\hline 8 & 18 \\\\ \\hline 9 &  \\\\ \\hline\\end{array}$",
+      "optC": "$\\begin{array}{|c|l|}\\hline 0 &  \\\\ \\hline 1 &  \\\\ \\hline 2 & 12 \\\\ \\hline 3 & 13 \\\\ \\hline 4 & 2 \\\\ \\hline 5 & 3 \\\\ \\hline 6 & 23 \\\\ \\hline 7 & 5 \\\\ \\hline 8 & 18 \\\\ \\hline 9 & 15 \\\\ \\hline\\end{array}$",
+      "optD": "$\\begin{array}{|c|l|}\\hline 0 &  \\\\ \\hline 1 &  \\\\ \\hline 2 & 12,2 \\\\ \\hline 3 & 13,3,23 \\\\ \\hline 4 &  \\\\ \\hline 5 & 5,15 \\\\ \\hline 6 &  \\\\ \\hline 7 &  \\\\ \\hline 8 & 18 \\\\ \\hline 9 &  \\\\ \\hline\\end{array}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "36",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Insertions under linear probing place 12 at 2, 18 at 8, 13 at 3, 2 at 4, 3 at 5, 23 at 6, 5 at 7, and 15 at 9. Slots 0 and 1 stay empty. Only C has exactly these positions.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1322/gate-cse-2009-question-36",
+      "verificationStatus": "independent-authored-review",
+      "number": 36,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.8.6",
+          "page": 229,
+          "answerKeyPage": 254,
+          "answer": "C",
+          "question": "36",
+          "url": "https://gateoverflow.in/1322/gate-cse-2009-question-36"
+        }
+      ],
+      "answerStatus": "keyed",
+      "optLayout": "4col"
+    },
+    {
+      "text": "What is the maximum height of any AVL-tree with 7 nodes? Assume that the height of a tree with a single node is 0.",
+      "code": "",
+      "optA": "2",
+      "optB": "3",
+      "optC": "4",
+      "optD": "5",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "37",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The minimum nodes for AVL heights -1,0,1,2,3,4 are 0,1,2,4,7,12, from N(h)=1+N(h-1)+N(h-2). Seven nodes can reach height 3, but height 4 requires at least twelve.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1323/gate-cse-2009-question-37-isro-dec2017-55",
+      "verificationStatus": "independent-authored-review",
+      "number": 37,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.1.4",
+          "page": 197,
+          "answerKeyPage": 253,
+          "answer": "B",
+          "question": "37,ISRO-DEC2017-55",
+          "url": "https://gateoverflow.in/1323/gate-cse-2009-question-37-isro-dec2017-55"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following graph:\n[IMG_1]\nWhich one of the following is NOT the sequence of edges added to the minimum spanning tree using Kruskal's algorithm?",
+      "code": "",
+      "optA": "(b,e) (e,f) (a,c) (b,c) (f,g) (c,d)",
+      "optB": "(b,e) (e,f) (a,c) (f,g) (b,c) (c,d)",
+      "optC": "(b,e) (a,c) (e,f) (b,c) (f,g) (c,d)",
+      "optD": "(b,e) (e,f) (b,c) (a,c) (f,g) (c,d)",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-002",
+      "originalLabel": "38",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Kruskal must add the weight-2 edge (b,e), the weight-3 edges (e,f) and (a,c) in either order, then the weight-4 edges (b,c) and (f,g) in either order, then (c,d) of weight 5. D adds weight 4 (b,c) before the still-available weight 3 (a,c), so it cannot be such a sequence.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1324/gate-cse-2009-question-38",
+      "verificationStatus": "independent-authored-review",
+      "number": 38,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.31.13",
+          "page": 74,
+          "answerKeyPage": 115,
+          "answer": "D",
+          "question": "38",
+          "url": "https://gateoverflow.in/1324/gate-cse-2009-question-38"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In quick sort, for sorting $n$ elements, the $\\left(\\frac{n}{4}\\right)$th smallest element is selected as pivot using an $O(n)$ time algorithm. What is the worst case time complexity of the quick sort?",
+      "code": "",
+      "optA": "$\\Theta(n)$",
+      "optB": "$\\Theta(n\\log n)$",
+      "optC": "$\\Theta(n^2)$",
+      "optD": "$\\Theta(n^2\\log n)$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "39",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Selecting the first quartile makes recursive subproblem sizes approximately $n/4$ and $3n/4$, with linear pivot selection and partitioning. Thus $T(n)=T(n/4)+T(3n/4)+\\Theta(n)=\\Theta(n\\log n)$. A constant fraction split prevents quadratic degeneration.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1325/gate-cse-2009-question-39",
+      "verificationStatus": "independent-authored-review",
+      "number": 39,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.34.8",
+          "page": 83,
+          "answerKeyPage": 115,
+          "answer": "B",
+          "question": "39",
+          "url": "https://gateoverflow.in/1325/gate-cse-2009-question-39"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $L=L_{1}\\cap L_{2}$ , where $L_{1}$ and $L_{2}$ are languages as defined below: \n$L_{1}= \\{a^{m}b^{m} c a^{n} b^{n}|m,n\\geq 0 \\}$ \n$L_{2}=\\{a^{i}b^{j}c^{k}|i,j,k\\geq 0 \\}$ \nThen L is",
+      "code": "",
+      "optA": "Not recursive",
+      "optB": "Regular",
+      "optC": "Context free but not regular",
+      "optD": "Recursively enumerable but not context free",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "40",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Membership in $a^*b^*c^*$ forbids any a or b after the middle c of $L_1$, forcing $n=0$. The intersection is exactly $\\{a^m b^m c\\mid m\\ge0\\}$. A PDA can compare the two counts; deleting the final c gives the usual nonregular equal-count language.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1326/gate-cse-2009-question-40",
+      "verificationStatus": "independent-authored-review",
+      "number": 40,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.9.15",
+          "page": 367,
+          "answerKeyPage": 402,
+          "answer": "C",
+          "question": "40",
+          "url": "https://gateoverflow.in/1326/gate-cse-2009-question-40"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "[IMG_1]\nThe above DFA accepts the set of all strings over {0, 1} that",
+      "code": "",
+      "optA": "begin either with 0 or 1",
+      "optB": "end with 0",
+      "optC": "end with 00",
+      "optD": "contain the substring 00",
+      "ext": ".png",
+      "diagram": "figure-003",
+      "originalLabel": "41",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Interpret the states as no trailing zero, one trailing zero, and at least two trailing zeroes. Every 1 returns to the start; a 0 advances toward the accepting state, where further zeroes loop. Acceptance is therefore exactly for strings ending in 00.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1327/gate-cse-2009-question-41",
+      "verificationStatus": "independent-authored-review",
+      "number": 41,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.7.18",
+          "page": 354,
+          "answerKeyPage": 402,
+          "answer": "C",
+          "question": "41",
+          "url": "https://gateoverflow.in/1327/gate-cse-2009-question-41"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following statements are TRUE?\nI. There exist parsing algorithms for some programming languages whose complexities are less than $\\theta(n^3)$.\nII. A programming language, which allows recursion can be implemented with static storage allocation.\nIII. No L-attributed definition can be evaluated in the framework of bottom-up parsing.\nIV. Code improving transformations can be performed at both source language and intermediate code level.",
+      "code": "",
+      "optA": "I and II",
+      "optB": "I and IV",
+      "optC": "III and IV",
+      "optD": "I, III and IV",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "42",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "I is true because LL/LR parsing handles suitable languages in linear time. General recursion requires distinct simultaneous activation records, making II false under static-only storage allocation. S-attributed definitions are L-attributed and support bottom-up evaluation, disproving III. Source-level and intermediate-level optimization both exist (IV).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1328/gate-cse-2009-question-42",
+      "verificationStatus": "independent-authored-review",
+      "number": 42,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.22.16",
+          "page": 169,
+          "answerKeyPage": 188,
+          "answer": "B",
+          "question": "42",
+          "url": "https://gateoverflow.in/1328/gate-cse-2009-question-42"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider two transactions $T_1$ and $T_2$, and four schedules $S_1$, $S_2$, $S_3$, $S_4$ of $T_1$ and $T_2$ as given below:\n$T_1:R_1[x]\\ W_1[x]\\ W_1[y]$\n$T_2:R_2[x]\\ R_2[y]\\ W_2[y]$\n$S_1:R_1[x]\\ R_2[x]\\ R_2[y]\\ W_1[x]\\ W_1[y]\\ W_2[y]$\n$S_2:R_1[x]\\ R_2[x]\\ R_2[y]\\ W_1[x]\\ W_2[y]\\ W_1[y]$\n$S_3:R_1[x]\\ W_1[x]\\ R_2[x]\\ W_1[y]\\ R_2[y]\\ W_2[y]$\n$S_4:R_2[x]\\ R_2[y]\\ R_1[x]\\ W_1[x]\\ W_1[y]\\ W_2[y]$\nWhich of the above schedules are conflict-serializable?",
+      "code": "",
+      "optA": "$S_1$ and $S_2$",
+      "optB": "$S_2$ and $S_3$",
+      "optC": "$S_3$ only",
+      "optD": "$S_4$ only",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "43",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Compare only operations on the SAME data item from different transactions, with at least one write. S1 and S4 have T2 -> T1 from R2[x] before W1[x] and T1 -> T2 from W1[y] before W2[y], so each is cyclic. In S2 all conflicts point T2 -> T1; T1 never conflicts with a T2 write on x because no such write exists. S3 has only T1 -> T2. Thus exactly S2 and S3 are conflict-serializable. An exhaustive same-item conflict audit confirms the printed B key.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1329/gate-cse-2009-question-43",
+      "verificationStatus": "independent-authored-review",
+      "number": 43,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.4.2",
+          "page": 192,
+          "answerKeyPage": 273,
+          "answer": "B",
+          "question": "43",
+          "url": "https://gateoverflow.in/1329/gate-cse-2009-question-43"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The following key values are inserted into a $B^+$ tree in which order of the internal nodes is 3, and that of the leaf nodes is 2, in the sequence given below. The order of internal nodes is the maximum number of tree pointers in each node, and the order of leaf nodes is the maximum number of data items that can be stored in it. The $B^+$ tree is initially empty.\n10, 3, 6, 8, 4, 2, 1\nThe maximum number of times leaf nodes would get split up as a result of these insertions is",
+      "code": "",
+      "optA": "2",
+      "optB": "3",
+      "optC": "4",
+      "optD": "5",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "44",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Manual review: C=4 is the printed Made Easy key and the conventional GATE Overflow reference. Keeping the middle item on the left and copying the maximum-left separator (route equality left) splits leaves after 6,4,2,1. With the also-valid minimum-right separator (route equality right) and a two-left/one-right split, the leaves split after 6,8,4,2,1, giving D=5. A one-left/two-right split gives three. Leaf capacity and internal order alone do not specify separator convention or split bias; executable insertion traces exhibit these outcomes. The conventional C is retained as a reference, with no definite automatic grade.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/1330/gate-cse-2009-question-44",
+      "verificationStatus": "source-defect-or-assumption-sensitive-manual-review",
+      "number": 44,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.2.17",
+          "page": 186,
+          "answerKeyPage": 272,
+          "answer": "C",
+          "question": "44",
+          "url": "https://gateoverflow.in/1330/gate-cse-2009-question-44"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Let R and S be relational schemes such that $R=\\{a,b,c\\}$ and $S=\\{c\\}$. Now consider the following queries on the database:\nI. $\\pi_{R-S}(r)-\\pi_{R-S}(\\pi_{R-S}(r)\\times s-\\pi_{R-S,S}(r))$\nII. $\\{t\\mid t\\in\\pi_{R-S}(r)\\land\\forall u\\in s(\\exists v\\in r(u=v[s]\\land t=v[R-S]))\\}$\nIII. $\\{t\\mid t\\in\\pi_{R-S}(r)\\land\\forall v\\in r(\\exists u\\in s(u=v[s]\\land t=v[R-S]))\\}$\nIV.\n[CODE]\nWhich of the above queries are equivalent?",
+      "code": "Select R.a, R.b\nfrom R, S\nwhere R.c = S.c",
+      "optA": "I and II",
+      "optB": "I and III",
+      "optC": "II and IV",
+      "optD": "III and IV",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "45",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Manual review: I is intended as relational division, returning $(a,b)$ pairs associated with every c in s; II expresses that universal requirement directly. IV is only a join/existence query and III quantifies over all rows of r instead. Intended answer A. The scan prints $v[s]$ although s denotes a relation rather than its attribute set S, and $\\pi_{R-S,S}$ is nonstandard shorthand. Literal ill-typed notation is retained and explained instead of silently rewritten for grading.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/1331/gate-cse-2009-question-45",
+      "verificationStatus": "source-defect-or-assumption-sensitive-manual-review",
+      "number": 45,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.19.9",
+          "page": 235,
+          "answerKeyPage": 273,
+          "answer": "A",
+          "question": "45",
+          "url": "https://gateoverflow.in/1331/gate-cse-2009-question-45"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "In the RSA public key cryptosystem, the private and public keys are $(e,n)$ and $(d,n)$ respectively, where $n=p*q$ and $p$ and $q$ are large primes. Besides, $n$ is public and $p$ and $q$ are private. Let $M$ be an integer such that $0<M<n$ and $\\phi(n)=(p-1)(q-1)$. Now consider the following equations.\nI. $M'=M^e\\bmod n$; $M=(M')^d\\bmod n$\nII. $ed\\equiv1\\bmod n$\nIII. $ed\\equiv1\\bmod\\phi(n)$\nIV. $M'=M^e\\bmod\\phi(n)$; $M=(M')^d\\bmod\\phi(n)$\nWhich of the above equations correctly represent RSA cryptosystem?",
+      "optA": "I and II",
+      "optB": "I and III",
+      "optC": "II and IV",
+      "optD": "III and IV",
+      "originalLabel": "46",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "RSA uses arithmetic modulo $n$ for messages and $ed\\equiv1\\pmod{\\phi(n)}$ for inverse exponents. Therefore I and III apply. Congruence modulo n in II is the wrong inverse condition, and reducing messages modulo $\\phi(n)$ in IV loses information. The scan calls e private and d public, reversing common variable naming; the inverse-exponent mathematics works in either direction. Euler's theorem for units and CRT for multiples of p or q justify recovery.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1332/gate-cse-2009-question-46",
+      "verificationStatus": "independent-authored-review",
+      "number": 46,
+      "answer": "(B)",
+      "diagram": "",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "While opening a TCP connection, the initial sequence number is to be derived using a time-of-day (ToD) clock that keeps running even when the host is down. The lower order 32 bits of the counter of the ToD clock is to be used for the initial sequence numbers. The clock counter increments once per millisecond. The maximum packet lifetime is given to be 64s.\nWhich one of the choices given below is closest to the minimum permissible rate at which sequence numbers used for packets of a connection can increase?",
+      "code": "",
+      "optA": "0.015/s",
+      "optB": "0.064/s",
+      "optC": "0.135/s",
+      "optD": "0.327/s",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "47",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Manual review; B is the printed Made Easy key, not a verified unique result. The ToD counter is already fixed at 1000 increments/s, none of the options. Data sequence numbers follow bytes sent, so no positive minimum send rate follows. The no-wrap upper bound from a 64 s lifetime is $2^{32}/64=2^{26}$ sequence values/s, also absent. GATE Overflow discusses A from $1/64\\simeq0.015625$, but that is an added convention, not a consequence of the stated clock. The ambiguous minimum/rate wording is preserved.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/1333/gate-cse-2009-question-47",
+      "verificationStatus": "source-defect-or-assumption-sensitive-manual-review",
+      "number": 47,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.35.1",
+          "page": 159,
+          "answerKeyPage": 166,
+          "answer": "A",
+          "question": "47",
+          "url": "https://gateoverflow.in/1333/gate-cse-2009-question-47"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Let $G(x)$ be the generator polynomial used for CRC checking. What is the condition that should be satisfied by $G(x)$ to detect odd number of bits in error?",
+      "code": "",
+      "optA": "$G(x)$ contains more than two terms",
+      "optB": "$G(x)$ does not divide $1+x^{k}$, for any $k$ not exceeding the frame length",
+      "optC": "$1+x$ is a factor of $G(x)$",
+      "optD": "$G(x)$ has an odd number of terms",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "48",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For an odd-weight error polynomial E, $E(1)=1$ over GF(2). If G has factor $x+1$, every multiple of G has value zero at 1. Therefore such an E cannot be divisible by G, and the CRC detects every odd number of flipped bits.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1334/gate-cse-2009-question-48",
+      "verificationStatus": "independent-authored-review",
+      "number": 48,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.12.3",
+          "page": 125,
+          "answerKeyPage": 165,
+          "answer": "C",
+          "question": "48",
+          "url": "https://gateoverflow.in/1334/gate-cse-2009-question-48"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following statements are TRUE?\nI. The context diagram should depict the system as a single bubble.\nII. External entities should be identified clearly at all levels of DFDs.\nIII. Control information should not be represented in a DFD.\nIV. A data store can be connected either to another data store or to an external entity.",
+      "optA": "II and III",
+      "optB": "I, II and IV",
+      "optC": "I and III",
+      "optD": "I, II and III",
+      "originalLabel": "49",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A context diagram represents the complete system as one process (I). A conventional DFD represents data movement rather than control flow (III). External entities are included where relevant, rather than necessarily repeated on every decomposition level (II). A store-to-store or store-to-external-entity flow needs an intervening process, so IV is false. Source option B is I, II and IV; the web question duplicates A there.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1335/gate-cse-2009-question-49",
+      "verificationStatus": "independent-authored-review",
+      "number": 49,
+      "answer": "(C)",
+      "diagram": "",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following statements about the cyclomatic complexity of the control flow graph of a program module. Which of these are TRUE?\nI. The cyclomatic complexity of a module is equal to the maximum number of linearly independent circuits in the graph.\nII. The cyclomatic complexity of a module is the number of decisions in the module plus one, where a decision is effectively any conditional statement in the module.\nIII. The cyclomatic complexity can also be used as a number of linearly independent paths that should be tested during path coverage testing.",
+      "optA": "I and II",
+      "optB": "II and III",
+      "optC": "I and III",
+      "optD": "I, II and III",
+      "originalLabel": "50",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Manual review: under the usual binary-decision, single-entry/single-exit CFG convention, $V=E-N+2$ is decisions plus one and the number of independent entry-to-exit paths, so II and III give B. The raw graph's circuit rank is $E-N+1$, making I false. If the exit-to-entry edge is added, its independent-circuit rank equals V and I becomes true, yielding D. The scan does not specify that augmentation or restrict decisions to two exits; the terminological dispute is retained.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/1336/gate-cse-2009-question-50",
+      "verificationStatus": "source-defect-or-assumption-sensitive-manual-review",
+      "number": 50,
+      "answer": "(B)",
+      "diagram": "",
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Common Data for Questions 51 and 52:\nA hard disk has 63 sectors per track, 10 platters each with 2 recording surfaces and 1000 cylinders. The address of a sector is given as a triple $\\langle c,h,s\\rangle$, where $c$ is the cylinder number, $h$ is the surface number and $s$ is the sector number. Thus, the $0^{\\text{th}}$ sector is addressed as $\\langle0,0,0\\rangle$, the $1^{\\text{st}}$ sector as $\\langle0,0,1\\rangle$, and so on.\nThe address $\\langle400,16,29\\rangle$ corresponds to sector number:",
+      "code": "",
+      "optA": "505035",
+      "optB": "505036",
+      "optC": "505037",
+      "optD": "505038",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "51",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Use zero-based sector numbering: $((c\\cdot20)+h)\\cdot63+s$. Thus $(400\\cdot20+16)\\cdot63+29=505037$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1337/gate-cse-2009-question-51",
+      "verificationStatus": "independent-authored-review",
+      "number": 51,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.7.17",
+          "page": 384,
+          "answerKeyPage": 468,
+          "answer": "C",
+          "question": "51",
+          "url": "https://gateoverflow.in/1337/gate-cse-2009-question-51"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Common Data for Questions 51 and 52:\nA hard disk has 63 sectors per track, 10 platters each with 2 recording surfaces and 1000 cylinders. The address of a sector is given as a triple $\\langle c,h,s\\rangle$, where $c$ is the cylinder number, $h$ is the surface number and $s$ is the sector number. Thus, the $0^{\\text{th}}$ sector is addressed as $\\langle0,0,0\\rangle$, the $1^{\\text{st}}$ sector as $\\langle0,0,1\\rangle$, and so on.\nThe address of $1039^{\\text{th}}$ sector is",
+      "code": "",
+      "optA": "$\\langle0,15,31\\rangle$",
+      "optB": "$\\langle0,16,30\\rangle$",
+      "optC": "$\\langle0,16,31\\rangle$",
+      "optD": "$\\langle0,17,31\\rangle$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "52",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "One cylinder contains $20\\cdot63=1260$ sectors, so sector 1039 is in cylinder zero. Dividing $1039=16\\cdot63+31$ gives surface 16 and sector 31, hence $\\langle0,16,31\\rangle$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/43477/gate-cse-2009-question-52",
+      "verificationStatus": "independent-authored-review",
+      "number": 52,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.7.18",
+          "page": 384,
+          "answerKeyPage": 468,
+          "answer": "C",
+          "question": "52",
+          "url": "https://gateoverflow.in/43477/gate-cse-2009-question-52"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Common Data for Questions 53 and 54:\nA sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences $X[m]$ and $Y[n]$ of lengths $m$ and $n$, respectively, with indexes of $X$ and $Y$ starting from 0.\nWe wish to find the length of the longest common sub-sequence (LCS) of $X[m]$ and $Y[n]$ as $l(m,n)$, where an incomplete recursive definition for the function $l(i,j)$ to compute the length of the LCS of $X[m]$ and $Y[n]$ is given below:\n$$l(i,j)=\\begin{cases}0,&\\text{if either }i=0\\text{ or }j=0,\\\\\\mathrm{expr1},&\\text{if }i,j>0\\text{ and }X[i-1]=Y[j-1],\\\\\\mathrm{expr2},&\\text{if }i,j>0\\text{ and }X[i-1]\\ne Y[j-1].\\end{cases}$$\nWhich one of the following options is correct?",
+      "code": "",
+      "optA": "$\\mathrm{expr1}\\equiv l(i-1,j)+1$",
+      "optB": "$\\mathrm{expr1}\\equiv l(i,j-1)$",
+      "optC": "$\\mathrm{expr2}\\equiv\\max\\bigl(l(i-1,j),l(i,j-1)\\bigr)$",
+      "optD": "$\\mathrm{expr2}\\equiv\\max\\bigl(l(i-1,j-1),l(i,j)\\bigr)$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "53",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For equal last symbols, $l(i,j)=1+l(i-1,j-1)$. For unequal last symbols, drop either final symbol and take the better result: $l(i,j)=\\max(l(i-1,j),l(i,j-1))$. Thus expr2 in C is correct; D contains a circular dependency on l(i,j).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1338/gate-cse-2009-question-53",
+      "verificationStatus": "independent-authored-review",
+      "number": 53,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.16.3",
+          "page": 40,
+          "answerKeyPage": 114,
+          "answer": "C",
+          "question": "53",
+          "url": "https://gateoverflow.in/1338/gate-cse-2009-question-53"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Common Data for Questions 53 and 54:\nA sub-sequence of a given sequence is just the given sequence with some elements (possibly none or all) left out. We are given two sequences $X[m]$ and $Y[n]$ of lengths $m$ and $n$, respectively, with indexes of $X$ and $Y$ starting from 0.\nContext from Question 53 (repeated for this independent page): $l(i,j)$ is the LCS length of the prefixes, with the incomplete definition\n$$l(i,j)=\\begin{cases}0,&\\text{if either }i=0\\text{ or }j=0,\\\\\\mathrm{expr1},&\\text{if }i,j>0\\text{ and }X[i-1]=Y[j-1],\\\\\\mathrm{expr2},&\\text{if }i,j>0\\text{ and }X[i-1]\\ne Y[j-1].\\end{cases}$$\nThe values of $l(i,j)$ could be obtained by dynamic programming based on the correct recursive definition of $l(i,j)$ of the form given above, using an array $L[M,N]$, where $M=m+1$ and $N=n+1$, such that $L[i,j]=l(i,j)$.\nWhich one of the following statements would be TRUE regarding the dynamic programming solution for the recursive definition of $l(i,j)$?",
+      "code": "",
+      "optA": "All elements of $L$ should be initialized to 0 for the values of $l(i,j)$ to be properly computed",
+      "optB": "The values of $l(i,j)$ may be computed in a row major order or column major order of $L[M,N]$",
+      "optC": "The values of $l(i,j)$ cannot be computed in either row major order or column major order of $L[M,N]$",
+      "optD": "$L[p,q]$ needs to be computed before $L[r,s]$ if either $p<r$ or $q<s$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "54",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Initialize only row zero and column zero. Each remaining cell depends on its top, left and optionally diagonal predecessor; increasing row-major or increasing column-major traversal supplies all of them. D imposes an unjustified ordering even between unrelated cells, such as (0,2) and (1,1).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/43476/gate-cse-2009-question-54",
+      "verificationStatus": "independent-authored-review",
+      "number": 54,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.16.4",
+          "page": 40,
+          "answerKeyPage": 114,
+          "answer": "B",
+          "question": "54",
+          "url": "https://gateoverflow.in/43476/gate-cse-2009-question-54"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Common Data for Questions 55 and 56:\nConsider the following relational schema:\n$\\mathrm{Suppliers}(\\underline{\\mathrm{sid:integer}},\\mathrm{sname:string},\\mathrm{city:string},\\mathrm{street:string})$\n$\\mathrm{Parts}(\\underline{\\mathrm{pid:integer}},\\mathrm{pname:string},\\mathrm{color:string})$\n$\\mathrm{Catalog}(\\underline{\\mathrm{sid:integer},\\mathrm{pid:integer}},\\mathrm{cost:real})$\nConsider the following relational query on the above database:\n[CODE]\nAssume that relations corresponding to the above schema are not empty. Which one of the following is the correct interpretation of the above query?",
+      "code": "SELECT S.sname\nFROM Suppliers S\nWHERE S.sid NOT IN (SELECT C.sid\n    FROM Catalog C\n    WHERE C.pid NOT IN (SELECT P.pid\n        FROM Parts P\n        WHERE P.color <> 'blue'))",
+      "optA": "Find the names of all suppliers who have supplied a non-blue part",
+      "optB": "Find the names of all suppliers who have not supplied a non-blue part",
+      "optC": "Find the names of all suppliers who have supplied only blue parts",
+      "optD": "Find the names of all suppliers who have not supplied only blue parts",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "55",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Manual review: with normal non-NULL colours and catalog/parts referential integrity, the innermost query finds non-blue part IDs. The middle query therefore finds suppliers who supplied a blue part; the outer query returns suppliers with NO blue parts, including suppliers who supplied nothing. No source option says this exactly. D (not supplied only blue parts) also admits mixed-colour suppliers; B says no non-blue parts, the opposite condition. The web variant changes C to only non-blue, but this scan says only blue. Nullable colour adds another qualification. The original option text is retained and no definite automatic grade is assigned.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/1339/gate-cse-2009-question-55",
+      "verificationStatus": "source-defect-or-assumption-sensitive-manual-review",
+      "number": 55,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.24",
+          "page": 245,
+          "answerKeyPage": 273,
+          "answer": "X",
+          "question": "55",
+          "url": "https://gateoverflow.in/1339/gate-cse-2009-question-55"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Common Data for Questions 55 and 56:\nConsider the following relational schema:\n$\\mathrm{Suppliers}(\\underline{\\mathrm{sid:integer}},\\mathrm{sname:string},\\mathrm{city:string},\\mathrm{street:string})$\n$\\mathrm{Parts}(\\underline{\\mathrm{pid:integer}},\\mathrm{pname:string},\\mathrm{color:string})$\n$\\mathrm{Catalog}(\\underline{\\mathrm{sid:integer},\\mathrm{pid:integer}},\\mathrm{cost:real})$\nAssume that, in the suppliers relation above, each supplier and each street within a city has a unique name, and (sname, city) forms a candidate key. No other functional dependencies are implied other than those implied by primary and candidate keys. Which one of the following is TRUE about the above schema?",
+      "code": "",
+      "optA": "The schema is in BCNF",
+      "optB": "The schema is in 3NF but not in BCNF",
+      "optC": "The schema is in 2NF but not in 3NF",
+      "optD": "The schema is not in 2NF",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "56",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Every nontrivial dependency is explicitly restricted to one implied by a primary or candidate key. Its determinant is therefore a superkey, satisfying BCNF. Suppliers has the stated sid and (sname,city) keys; Parts has pid and Catalog has (sid,pid). Unique street naming alone does not imply city -> street or city -> sname.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/43474/gate-cse-2009-question-56",
+      "verificationStatus": "independent-authored-review",
+      "number": 56,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.25",
+          "page": 245,
+          "answerKeyPage": 273,
+          "answer": "A",
+          "question": "56",
+          "url": "https://gateoverflow.in/43474/gate-cse-2009-question-56"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 57 and 58:\nFrames of $1000$ bits are sent over a $10^{6},\\text{bps}$ duplex link between two hosts. The propagation time is $25,\\text{ms}$. Frames are to be transmitted into this link to maximally pack them in transit (within the link). What is the minimum number of bits ($l$) that will be required to represent the sequence numbers distinctly? Assume that no time gap needs to be given between transmission of two frames.",
+      "code": "",
+      "optA": "$l=2$",
+      "optB": "$l=3$",
+      "optC": "$l=4$",
+      "optD": "$l=5$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "57",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A frame takes $1000/10^6=1$ ms to enter the link. The 25 ms propagation interval can contain 25 distinct frames. Therefore $2^l\\ge25$, so $l=\\lceil\\log_2 25\\rceil=5$. This is one-way in-transit packing, as the scan explicitly says, rather than full RTT window sizing.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1340/gate-cse-2009-question-57-isro2016-75",
+      "verificationStatus": "independent-authored-review",
+      "number": 57,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.30.6",
+          "page": 149,
+          "answerKeyPage": 165,
+          "answer": "D",
+          "question": "57, ISRO2016-75",
+          "url": "https://gateoverflow.in/1340/gate-cse-2009-question-57-isro2016-75"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 57 and 58:\nFrames of $1000$ bits are sent over a $10^{6},\\text{bps}$ duplex link between two hosts. The propagation time is $25,\\text{ms}$. Frames are to be transmitted into this link to maximally pack them in transit (within the link). Suppose that the sliding window protocol is used with the sender window size of $2^{l}$, where $l$ is the number of bits identified in Question 57 and acknowledgements are always piggy backed. After sending $2^{l}$ frames, what is the minimum time the sender will have to wait before starting transmission of the next frame? (Identify the closest choice ignoring the frame processing time.)",
+      "code": "",
+      "optA": "$16,\\text{ms}$",
+      "optB": "$18,\\text{ms}$",
+      "optC": "$20,\\text{ms}$",
+      "optD": "$22,\\text{ms}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "58",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Manual review: using Q57, the sender transmits 32 frames in 32 ms. If an equal-size reverse data frame carries the first ACK immediately after complete reception, the ACK arrives at 1+25+1+25=52 ms, giving 52-32=20 ms (C). Piggybacking availability and reverse-frame timing are not specified explicitly. A negligible ACK transmission gives 19 ms, still closest to C, while delayed reverse traffic can change the wait. C is a conditional reference; the linked prerequisite Q57 must be correct before these marks can be self-assessed.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/43470/gate-cse-2009-question-58",
+      "verificationStatus": "source-defect-or-assumption-sensitive-manual-review",
+      "number": 58,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.30.7",
+          "page": 149,
+          "answerKeyPage": 165,
+          "answer": "C",
+          "question": "58",
+          "url": "https://gateoverflow.in/43470/gate-cse-2009-question-58"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 59 and 60:\nConsider a binary max-heap implemented using an array.\nWhich one of the following array represents a binary max-heap?",
+      "code": "",
+      "optA": "{25, 12, 16, 13, 10, 8, 14}",
+      "optB": "{25, 14, 13, 16, 10, 8, 12}",
+      "optC": "{25, 14, 16, 13, 10, 8, 12}",
+      "optD": "{25, 14, 12, 13, 10, 8, 16}",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "59",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "In a max-heap each parent is at least as large as both children. C satisfies all inequalities. A has parent 12 below child 13, B has parent 14 below child 16, and D has parent 12 below child 16.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1341/gate-cse-2009-question-59",
+      "verificationStatus": "independent-authored-review",
+      "number": 59,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.4.12",
+          "page": 205,
+          "answerKeyPage": 253,
+          "answer": "C",
+          "question": "59",
+          "url": "https://gateoverflow.in/1341/gate-cse-2009-question-59"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 59 and 60:\nConsider a binary max-heap implemented using an array.\nQuestion 59 asks which array represents a binary max-heap, with choices:\n(A) {25, 12, 16, 13, 10, 8, 14}\n(B) {25, 14, 13, 16, 10, 8, 12}\n(C) {25, 14, 16, 13, 10, 8, 12}\n(D) {25, 14, 12, 13, 10, 8, 16}\nWhat is the content of the array after two delete operations on the correct answer to the previous question?",
+      "code": "",
+      "optA": "{14, 13, 12, 10, 8}",
+      "optB": "{14, 12, 13, 8, 10}",
+      "optC": "{14, 13, 8, 12, 10}",
+      "optD": "{14, 13, 12, 8, 10}",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "60",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Starting from C of Q59, remove 25, move 12 to the root and sift down to get [16,14,12,13,10,8]. Remove 16, move 8 to the root and sift through 14 then 13 to get [14,13,12,8,10]. This is D. The source explicitly disallows credit if Q59 was wrong or unattempted.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/43466/gate-cse-2009-question-60",
+      "verificationStatus": "independent-authored-review",
+      "number": 60,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.4.13",
+          "page": 205,
+          "answerKeyPage": 253,
+          "answer": "D",
+          "question": "60",
+          "url": "https://gateoverflow.in/43466/gate-cse-2009-question-60"
+        }
+      ],
+      "answerStatus": "keyed"
+    }
+  ],
+  "sourceFile": "2009.pdf",
+  "sourcePageCount": 14
+}

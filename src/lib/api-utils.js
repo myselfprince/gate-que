@@ -62,7 +62,7 @@ export const getSafeImageNames = (diagram) => readString(diagram || '', 'Images'
 export const validateQuestion = (value) => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ValidationError('Each question must be an object.');
   const optLayout = readString(value.optLayout || 'auto', 'Options layout', { maxLength: 10, trim: true });
-  if (!['auto', '1col', '2col'].includes(optLayout)) throw new ValidationError('Options layout is invalid.');
+  if (!['auto', '1col', '2col', '4col'].includes(optLayout)) throw new ValidationError('Options layout is invalid.');
 
   return {
     ...normalizeQuestionMetadata({ ...value, examPaper: value.examPaper ?? 'CS' }, (message) => { throw new ValidationError(message); }),
@@ -79,6 +79,8 @@ export const validateQuestion = (value) => {
     optB: readString(value.optB || '', 'Option B'),
     optC: readString(value.optC || '', 'Option C'),
     optD: readString(value.optD || '', 'Option D'),
+    ...(value.optE !== undefined ? { optE: readString(value.optE || '', 'Option E') } : {}),
+    ...(value.printedLabel !== undefined ? { printedLabel: readString(value.printedLabel, 'Printed question label', { maxLength: 40, trim: true }) } : {}),
     natAnswer: readString(value.natAnswer || '', 'NAT answer', { maxLength: 2_000 }),
     isBlank: readBoolean(value.isBlank),
     isPosLocked: readBoolean(value.isPosLocked),
@@ -177,6 +179,14 @@ export const validateExportPayload = (data) => {
   try { pdfSettings = normalizePdfSettings(data?.pdfSettings); }
   catch (error) { throw new ValidationError(error.message); }
   questions.forEach((question, index) => {
+    if (identity.subject === 'yearwise' && data.questions[index].awardMarksToAll === true) {
+      question.awardMarksToAll = true;
+      question.datasetId = identity.chapter;
+    }
+    if (identity.subject === 'yearwise' && question.questionType === 'SUBJECTIVE') {
+      question.answer = readString(data.questions[index].answer || '', 'Printed answer', { maxLength: 2000 });
+      question.referenceAnswer = readString(data.questions[index].referenceAnswer || '', 'Worked answer');
+    }
     try { questionPdfSettings(pdfSettings, question.pdfStyle); }
     catch (error) { throw new ValidationError(`Question ${index + 1}: ${error.message}`); }
   });

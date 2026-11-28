@@ -1,4 +1,4 @@
-import { collectLatexImages, escapeLatex, renderSourceQuestion, LISTINGS_UNICODE } from './latex-source.mjs';
+import { collectLatexImages, escapeLatex, renderSourceQuestion, LISTINGS_UNICODE, LATEX_UNICODE_PREAMBLE } from './latex-source.mjs';
 import { normalizePdfSettings, PDF_PAGE_SIZES, questionPdfSettings } from './pdf-settings.mjs';
 import { documentTitle, pageDecorations, watermarkTex, YOUTUBE_ICON_TEX } from './pdf-decorations.mjs';
 import { answerTogglePreamble, ANSWER_TOGGLE_CATALOG } from './pdf-answers.mjs';
@@ -22,6 +22,7 @@ export function buildQuestionPages({ subject, chapter, questions, pdfSettings },
 \\usepackage[paperwidth=${widthPt.toFixed(3)}bp,paperheight=${heightPt.toFixed(3)}bp,margin=${settings.marginMm}mm]{geometry}
 \\usepackage{amsmath,amssymb,graphicx,listings,xcolor}
 \\usepackage[hidelinks]{hyperref}
+${LATEX_UNICODE_PREAMBLE}
 \\pagecolor{${settings.theme === 'dark' ? 'black' : 'white'}}
 \\color{${foreground}}
 \\pagestyle{empty}
@@ -80,7 +81,7 @@ ${settings.answerMode === 'toggle' ? answerTogglePreamble(foreground) : ''}
 \\begin{lrbox}{\\questionbox}
 \\begin{minipage}[t]{\\textwidth}
 ${showTitle ? `{\\${{ left: 'raggedright', center: 'centering', right: 'raggedleft' }[settings.titleAlignment]}\\fontsize{${settings.titleFontSize}}{${settings.titleFontSize + 4}}\\selectfont\\color{${foreground}!65} ${title}\\par}\n\\vspace{8pt}\n{\\color{${foreground}!30}\\hrule height 0.4pt}\n\\vspace{18pt}` : ''}
-${settings.showQuestionNumber || settings.showQuestionMeta ? `{\\fontsize{15}{21}\\selectfont\\bfseries ${settings.showQuestionNumber ? escapeLatex(number) : ''}${settings.showQuestionNumber && settings.showQuestionMeta ? '\\quad ' : ''}${settings.showQuestionMeta ? `[${escapeLatex(meta)}]` : ''}\\par}\n\\vspace{12pt}` : ''}
+${settings.showQuestionNumber || settings.showQuestionMeta ? `{\\fontsize{15}{21}\\selectfont\\bfseries ${settings.showQuestionNumber ? escapeLatex(q.printedLabel || number) : ''}${settings.showQuestionNumber && settings.showQuestionMeta ? '\\quad ' : ''}${settings.showQuestionMeta ? `[${escapeLatex(meta)}]` : ''}\\par}\n\\vspace{12pt}` : ''}
 \\fontsize{${fontSize}}{${(fontSize * style.lineSpacing).toFixed(2)}}\\selectfont
 \\questionbody
 \\par

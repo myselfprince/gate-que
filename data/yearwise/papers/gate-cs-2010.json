@@ -1,0 +1,2331 @@
+{
+  "slug": "gate-cs-2010",
+  "title": "GATE CS 2010",
+  "year": "2010",
+  "setNum": "",
+  "examPaper": "CS",
+  "questionCount": 65,
+  "totalMarks": 100,
+  "durationMinutes": 180,
+  "sourceSha256": "c9ae2341cdf2a91b997fa0092bae579cc185c4d84b54af64cee5c01d28958801",
+  "questions": [
+    {
+      "text": "Let $G=(V,E)$ be a graph. Define $\\xi(G)=\\sum_d i_d\\times d$, where $i_d$ is the number of vertices of degree $d$ in $G$. If $S$ and $T$ are two different trees with $\\xi(S)=\\xi(T)$, then",
+      "code": "",
+      "optA": "$|S| = 2|T|$",
+      "optB": "$|S| = |T| - 1$",
+      "optC": "$|S| = |T|$",
+      "optD": "$|S| = |T| + 1$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "1",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The handshaking lemma gives $\\xi(G)=2|E|$. A tree with $v$ vertices has $v-1$ edges. Equal degree sums therefore imply equal numbers of vertices: $|S|=|T|$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1147/gate-cse-2010-question-1",
+      "verificationStatus": "independent-authored-review",
+      "number": 1,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.2.8",
+          "page": 40,
+          "answerKeyPage": 55,
+          "answer": "C",
+          "question": "1",
+          "url": "https://gateoverflow.in/1147/gate-cse-2010-question-1"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Newton-Raphson method is used to compute a root of the equation $x^2-13=0$ with 3.5 as the initial value. The approximation after one iteration is",
+      "code": "",
+      "optA": "3.575",
+      "optB": "3.677",
+      "optC": "3.667",
+      "optD": "3.607",
+      "originalLabel": "2",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Newton's update is $x_1=x_0-(x_0^2-13)/(2x_0)$. At $x_0=3.5$, this is $3.5+0.75/7=3.607142857\\ldots$, rounding to 3.607.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1148/gate-cse-2010-question-2",
+      "verificationStatus": "independent-authored-review",
+      "number": 2,
+      "answer": "(D)",
+      "diagram": "",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the possible number of reflexive relations on a set of 5 elements?",
+      "code": "",
+      "optA": "$2^{10}$",
+      "optB": "$2^{15}$",
+      "optC": "$2^{20}$",
+      "optD": "$2^{25}$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "3",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "There are 25 ordered pairs. Reflexivity fixes the five diagonal pairs; each of the remaining 20 pairs may independently be included or excluded. Hence $2^{20}$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1149/gate-cse-2010-question-3",
+      "verificationStatus": "independent-authored-review",
+      "number": 3,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.12.30",
+          "page": 119,
+          "answerKeyPage": 126,
+          "answer": "C",
+          "question": "3",
+          "url": "https://gateoverflow.in/1149/gate-cse-2010-question-3"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the set S = {1, $\\omega$, $\\omega^2$}, where $\\omega$ and $\\omega^2$ are cube roots of unity. If $*$ denotes the multiplication operation, the structure {S, *} forms",
+      "code": "",
+      "optA": "a group",
+      "optB": "a ring",
+      "optC": "an integral domain",
+      "optD": "a field",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "4",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Multiplication is closed and associative on the three cube roots, 1 is the identity, and $\\omega$ and $\\omega^2$ are inverses. This is a cyclic group of order 3. A ring or field would also require a specified addition operation.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1150/gate-cse-2010-question-4",
+      "verificationStatus": "independent-authored-review",
+      "number": 4,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.4.23",
+          "page": 104,
+          "answerKeyPage": 126,
+          "answer": "A",
+          "question": "4",
+          "url": "https://gateoverflow.in/1150/gate-cse-2010-question-4"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the value of $\\displaystyle\\lim_{n\\to\\infty}\\left(1-\\dfrac1n\\right)^{2n}$?",
+      "code": "",
+      "optA": "0",
+      "optB": "$e^{-2}$",
+      "optC": "$e^{-1/2}$",
+      "optD": "1",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "5",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The logarithm of the expression is $2n\\log(1-1/n)\\to-2$, so the limit is $e^{-2}$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1151/gate-cse-2010-question-5",
+      "verificationStatus": "independent-authored-review",
+      "number": 5,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "5.5.4",
+          "page": 145,
+          "answerKeyPage": 150,
+          "answer": "B",
+          "question": "5",
+          "url": "https://gateoverflow.in/1151/gate-cse-2010-question-5"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The minterm expansion of $f(P,Q,R)=PQ+Q\\overline R+P\\overline R$ is",
+      "code": "",
+      "optA": "$m_2+m_4+m_6+m_7$",
+      "optB": "$m_0+m_1+m_3+m_5$",
+      "optC": "$m_0+m_2+m_6+m_7$",
+      "optD": "$m_2+m_3+m_4+m_5$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "6",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Using P,Q,R as the binary minterm bits, PQ covers 6,7; $Q\\overline R$ covers 2,6; and $P\\overline R$ covers 4,6. Their union is $\\{2,4,6,7\\}$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2177/gate-cse-2010-question-6",
+      "verificationStatus": "independent-authored-review",
+      "number": 6,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.6.4",
+          "page": 299,
+          "answerKeyPage": 362,
+          "answer": "A",
+          "question": "6",
+          "url": "https://gateoverflow.in/2177/gate-cse-2010-question-6"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A main memory unit with a capacity of 4 megabytes is built using $1\\mathrm{M}\\times1$-bit DRAM chips. Each DRAM chip has 1K rows of cells with 1K cells in each row. The time taken for a single refresh operation is 100 nanoseconds. The time required to perform one refresh operation on all the cells in the memory unit is",
+      "code": "",
+      "optA": "100 nanoseconds",
+      "optB": "$100\\times2^{10}$ nanoseconds",
+      "optC": "$100\\times2^{20}$ nanoseconds",
+      "optD": "$3200\\times2^{20}$ nanoseconds",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "7",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A refresh operation refreshes one row in each chip in parallel. There are $2^{10}$ rows per chip, requiring $100\\times2^{10}$ ns for a full refresh. The number of parallel chips does not multiply this time. This uses the conventional simultaneous-chip refresh model.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2178/gate-cse-2010-question-7",
+      "verificationStatus": "independent-authored-review",
+      "number": 7,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.23.3",
+          "page": 339,
+          "answerKeyPage": 362,
+          "answer": "B",
+          "question": "7",
+          "url": "https://gateoverflow.in/2178/gate-cse-2010-question-7"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "P is a 16-bit signed integer. The 2's complement representation of P is $(F87B)_{16}$. The 2's complement representation of $8*P$ is",
+      "code": "",
+      "optA": "$(C3D8)_{16}$",
+      "optB": "$(187B)_{16}$",
+      "optC": "$(F878)_{16}$",
+      "optD": "$(987B)_{16}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "8",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Multiplication by 8 shifts the 16-bit two's-complement word three places left: $(\\mathtt{F87B}\\ll3)\\bmod2^{16}=\\mathtt{C3D8}$. As signed integers, $P=-1925$ and $8P=-15400$, which fits in 16 bits.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2179/gate-cse-2010-question-8",
+      "verificationStatus": "independent-authored-review",
+      "number": 8,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.28.31",
+          "page": 353,
+          "answerKeyPage": 363,
+          "answer": "A",
+          "question": "8",
+          "url": "https://gateoverflow.in/2179/gate-cse-2010-question-8"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The Boolean expression for the output f of the multiplexer shown below is\n[IMG_1]",
+      "code": "",
+      "optA": "$\\overline{P\\oplus Q\\oplus R}$",
+      "optB": "$P\\oplus Q\\oplus R$",
+      "optC": "$P+Q+R$",
+      "optD": "$\\overline{P+Q+R}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-001",
+      "originalLabel": "9",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For selector PQ=00,01,10,11, the mux selects $R,\\overline R,\\overline R,R$, respectively. The select parity $P\\oplus Q$ decides whether R is complemented, giving $f=P\\oplus Q\\oplus R$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2182/gate-cse-2010-question-9",
+      "verificationStatus": "independent-authored-review",
+      "number": 9,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.8.30",
+          "page": 311,
+          "answerKeyPage": 362,
+          "answer": "B",
+          "question": "9",
+          "url": "https://gateoverflow.in/2182/gate-cse-2010-question-9"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In a binary tree with n nodes, every node has an odd number of descendants. Every node is considered to be its own descendant. What is the number of nodes in the tree that have exactly one child?",
+      "code": "",
+      "optA": "0",
+      "optB": "1",
+      "optC": "$\\frac{(n - 1)}{2}$",
+      "optD": "$n - 1$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "10",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "If a node had exactly one child, its subtree size would be one plus that child's odd subtree size, hence even. This contradicts the stated odd descendant count at every node. Thus no node has exactly one child.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2183/gate-cse-2010-question-10",
+      "verificationStatus": "independent-authored-review",
+      "number": 10,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.6.31",
+          "page": 222,
+          "answerKeyPage": 254,
+          "answer": "A",
+          "question": "10",
+          "url": "https://gateoverflow.in/2183/gate-cse-2010-question-10"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What does the following program print?\n[CODE]",
+      "code": "#include <stdio.h>\nvoid f(int *p, int *q) {\n    p = q;\n    *p = 2;\n}\nint i = 0, j = 1;\nint main() {\n    f(&i, &j);\n    printf(\"%d %d\\n\", i, j);\n    return 0;\n}",
+      "optA": "2 2",
+      "optB": "2 1",
+      "optC": "0 1",
+      "optD": "0 2",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "11",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Pointers are passed by value. The assignment p=q changes only local p, which now points to j; *p=2 changes j. Global i stays 0, so the program prints 0 2.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2184/gate-cse-2010-question-11",
+      "verificationStatus": "independent-authored-review",
+      "number": 11,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "5.8.6",
+          "page": 290,
+          "answerKeyPage": 319,
+          "answer": "D",
+          "question": "11",
+          "url": "https://gateoverflow.in/2184/gate-cse-2010-question-11"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Two alternative packages A and B are available for processing a database having $10^k$ records. Package A requires $0.0001n^2$ time units and package B requires $10n\\log_{10}n$ time units to process $n$ records. What is the smallest value of $k$ for which package B will be preferred over A?",
+      "code": "",
+      "optA": "12",
+      "optB": "10",
+      "optC": "6",
+      "optD": "5",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "12",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "For $n=10^k$, B is faster when $10\\cdot10^k k<10^{-4}10^{2k}$, equivalently $10^k>10^5 k$. At k=5 it fails; at k=6, $10^6>600000$. The least offered positive integer is 6.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2185/gate-cse-2010-question-12",
+      "verificationStatus": "independent-authored-review",
+      "number": 12,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.43.20",
+          "page": 109,
+          "answerKeyPage": 116,
+          "answer": "C",
+          "question": "12",
+          "url": "https://gateoverflow.in/2185/gate-cse-2010-question-12"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which data structure in a compiler is used for managing information about variables and their attributes?",
+      "code": "",
+      "optA": "Abstract syntax tree",
+      "optB": "Symbol table",
+      "optC": "Semantic stack",
+      "optD": "Parse table",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "13",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A symbol table associates each identifier with attributes such as type, scope, location and linkage. The syntax tree and parse table serve other purposes.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2186/gate-cse-2010-question-13",
+      "verificationStatus": "independent-authored-review",
+      "number": 13,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.15.3",
+          "page": 154,
+          "answerKeyPage": 188,
+          "answer": "B",
+          "question": "13",
+          "url": "https://gateoverflow.in/2186/gate-cse-2010-question-13"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which languages necessarily need heap allocation in the runtime environment?",
+      "code": "",
+      "optA": "Those that support recursion",
+      "optB": "Those that use dynamic scoping",
+      "optC": "Those that allow dynamic data structure",
+      "optD": "Those that use global variables",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "14",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Dynamically created structures with lifetimes not tied to procedure activation need runtime dynamic storage, conventionally the heap. Recursion itself can use a stack, and neither global variables nor dynamic scoping alone requires heap allocation.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2187/gate-cse-2010-question-14",
+      "verificationStatus": "independent-authored-review",
+      "number": 14,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.24.17",
+          "page": 177,
+          "answerKeyPage": 188,
+          "answer": "C",
+          "question": "14",
+          "url": "https://gateoverflow.in/2187/gate-cse-2010-question-14"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "One of the header fields in an IP datagram is the Time-to-Live (TTL) field. Which of the following statements best explains the need for this field?",
+      "code": "",
+      "optA": "It can be used to prioritize packets",
+      "optB": "It can be used to reduce delays",
+      "optC": "It can be used to optimize throughput",
+      "optD": "It can be used to prevent packet looping",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "15",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The IPv4 TTL field is reduced during forwarding. A packet whose TTL expires is discarded, bounding how long a packet can keep circulating in a routing loop. It is not a scheduling priority or throughput control.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2188/gate-cse-2010-question-15-pgee-2018",
+      "verificationStatus": "independent-authored-review",
+      "number": 15,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.17.2",
+          "page": 133,
+          "answerKeyPage": 165,
+          "answer": "D",
+          "question": "15. PGEE 2018",
+          "url": "https://gateoverflow.in/2188/gate-cse-2010-question-15-pgee-2018"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which one of the following is not a client-server application?",
+      "code": "",
+      "optA": "Internet chat",
+      "optB": "Web browsing",
+      "optC": "E-mail",
+      "optD": "Ping",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "16",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Ping uses ICMP echo request/reply handled by the network stack; it does not require an application server process. Chat, browsing and email conventionally use client-server application services.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2189/gate-cse-2010-question-16",
+      "verificationStatus": "independent-authored-review",
+      "number": 16,
+      "answer": "(D)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $L_1$ be a recursive language. Let $L_2$ and $L_3$ be languages that are recursively enumerable but not recursive. Which of the following statements is not necessarily true?",
+      "code": "",
+      "optA": "$L_2 - L_1$ is recursively enumerable",
+      "optB": "$L_1 - L_3$ is recursively enumerable",
+      "optC": "$L_2\\cap L_3$ is recursively enumerable",
+      "optD": "$L_2\\cup L_3$ is recursively enumerable",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "17",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "RE languages are closed under union and intersection. Also $L_2-L_1=L_2\\cap\\overline{L_1}$ is RE because recursive languages are closed under complement. But take $L_1=\\Sigma^*$: $L_1-L_3=\\overline{L_3}$ is not RE when $L_3$ is RE but not recursive.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2190/gate-cse-2010-question-17",
+      "verificationStatus": "independent-authored-review",
+      "number": 17,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.16.9",
+          "page": 385,
+          "answerKeyPage": 403,
+          "answer": "B",
+          "question": "17",
+          "url": "https://gateoverflow.in/2190/gate-cse-2010-question-17"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a $B^+$ tree in which the maximum number of keys in a node is 5. What is the minimum number of keys in any non-root node?",
+      "code": "",
+      "optA": "1",
+      "optB": "2",
+      "optC": "3",
+      "optD": "4",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "18",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A maximum of five keys means at most six child pointers in an internal node. A non-root internal node needs at least $\\lceil6/2\\rceil=3$ children and therefore two separator keys. Leaf minimum occupancy can differ; the question asks the minimum in any non-root node, so 2 is attainable internally.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2191/gate-cse-2010-question-18",
+      "verificationStatus": "independent-authored-review",
+      "number": 18,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.2.18",
+          "page": 186,
+          "answerKeyPage": 272,
+          "answer": "B",
+          "question": "18",
+          "url": "https://gateoverflow.in/2191/gate-cse-2010-question-18"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A relational schema for a train reservation database is given below:\n$\\mathrm{Passenger}(pid,pname,age)$\n$\\mathrm{Reservation}(pid,class,tid)$\n\nTable: Passenger\n$$\\begin{array}{c|l|c}pid&pname&Age\\\\\\hline0&\\text{'Sachin'}&65\\\\1&\\text{'Rahul'}&66\\\\2&\\text{'Sourav'}&67\\\\3&\\text{'Anil'}&69\\end{array}$$\nTable: Reservation\n$$\\begin{array}{c|l|c}pid&class&tid\\\\\\hline0&\\text{'AC'}&8200\\\\1&\\text{'AC'}&8201\\\\2&\\text{'SC'}&8201\\\\5&\\text{'AC'}&8203\\\\1&\\text{'SC'}&8204\\\\3&\\text{'AC'}&8202\\end{array}$$\nWhat pids are returned by the following SQL query for the above instance of the tables?\n[CODE]",
+      "code": "SELECT pid\nFROM Reservation\nWHERE class = 'AC' AND\n      EXISTS (SELECT *\n              FROM Passenger\n              WHERE age > 65 AND\n                    Passenger.pid = Reservation.pid)",
+      "optA": "1, 0",
+      "optB": "1, 2",
+      "optC": "1, 3",
+      "optD": "1, 5",
+      "originalLabel": "19",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The outer query selects AC reservations and requires a matching passenger older than 65. Passenger 0 is 65 and fails; passenger 1 is 66 and succeeds; passenger 3 is 69 and succeeds; pid 5 has no passenger row. The returned pids are 1 and 3.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2194/gate-cse-2010-question-19",
+      "verificationStatus": "independent-authored-review",
+      "number": 19,
+      "answer": "(C)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.26",
+          "page": 246,
+          "answerKeyPage": 273,
+          "answer": "C",
+          "question": "19",
+          "url": "https://gateoverflow.in/2194/gate-cse-2010-question-19"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following concurrency control protocols ensure both conflict serializability and freedom from deadlock?\nI.  2-phase locking\nII.  Time-stamp ordering",
+      "code": "",
+      "optA": "I only",
+      "optB": "II only",
+      "optC": "Both I and II",
+      "optD": "Neither I nor II",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "20",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Two-phase locking guarantees conflict serializability but may deadlock. Timestamp ordering orders conflicting operations by timestamps and aborts/restarts transactions rather than forming a lock-wait cycle, giving both requested properties.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2196/gate-cse-2010-question-20",
+      "verificationStatus": "independent-authored-review",
+      "number": 20,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.25.6",
+          "page": 263,
+          "answerKeyPage": 274,
+          "answer": "B",
+          "question": "20",
+          "url": "https://gateoverflow.in/2196/gate-cse-2010-question-20"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The cyclomatic complexity of each of the modules A and B shown below is 10. What is the cyclomatic complexity of the sequential integration shown on the right hand side?\n[IMG_1]",
+      "code": "",
+      "optA": "19",
+      "optB": "21",
+      "optC": "20",
+      "optD": "10",
+      "ext": ".png",
+      "diagram": "figure-002",
+      "originalLabel": "21",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Cyclomatic complexity is decision count plus one for a connected single-entry flow graph. Each module contributes 9 decisions. Sequentially composing the two contributes 18 decisions and one base path: $10+10-1=19$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2199/gate-cse-2010-question-21-isro2017-60",
+      "verificationStatus": "independent-authored-review",
+      "number": 21,
+      "answer": "(A)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the appropriate pairing of items in the two columns listing various activities encountered in a software life cycle?\n$$\\begin{array}{ll}P.\\ \\text{Requirements Capture}&1.\\ \\text{Module Development and Integration}\\\\Q.\\ \\text{Design}&2.\\ \\text{Domain Analysis}\\\\R.\\ \\text{Implementation}&3.\\ \\text{Structural and Behavioral Modeling}\\\\S.\\ \\text{Maintenance}&4.\\ \\text{Performance Tuning}\\end{array}$$",
+      "code": "",
+      "optA": "P-3 Q-2 R-4 S-1",
+      "optB": "P-2 Q-3 R-1 S-4",
+      "optC": "P-3 Q-2 R-1 S-4",
+      "optD": "P-2 Q-3 R-4 S-1",
+      "originalLabel": "22",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Requirements capture pairs with domain analysis (P-2); design with structural/behavioral modeling (Q-3); implementation with module development/integration (R-1); maintenance with performance tuning (S-4).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2201/gate-cse-2010-question-22",
+      "verificationStatus": "independent-authored-review",
+      "number": 22,
+      "answer": "(B)",
+      "diagram": "",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the methods used by processes P1 and P2 for accessing their critical sections whenever needed, as given below. The initial values of shared Boolean variables S1 and S2 are randomly assigned.\n[CODE]\nWhich one of the following statements describes the properties achieved?",
+      "code": "Method used by P1        Method used by P2\nwhile (S1 == S2);        while (S1 != S2);\nCritical Section        Critical Section\nS1 = S2;                S2 = not(S1);",
+      "optA": "Mutual exclusion but not progress",
+      "optB": "Progress but not mutual exclusion",
+      "optC": "Neither mutual exclusion nor progress",
+      "optD": "Both mutual exclusion and progress",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "23",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "P1 proceeds only when S1 differs from S2; P2 proceeds only when they are equal. These complementary conditions preserve mutual exclusion. If only the currently blocked process wants to enter and the other remains outside, the flags may never change, so progress is not ensured.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2202/gate-cse-2010-question-23",
+      "verificationStatus": "independent-authored-review",
+      "number": 23,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.24.32",
+          "page": 433,
+          "answerKeyPage": 469,
+          "answer": "A",
+          "question": "23",
+          "url": "https://gateoverflow.in/2202/gate-cse-2010-question-23"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A system uses FIFO policy for page replacement. It has 4 page frames with no pages loaded to begin with. The system first accesses 100 distinct pages in some order and then accesses the same 100 pages but now in the reverse order. How many page faults will occur?",
+      "code": "",
+      "optA": "196",
+      "optB": "192",
+      "optC": "197",
+      "optD": "195",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "24",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The first 100 distinct accesses all fault. The reverse pass first hits the four pages still resident and then faults on the remaining 96 pages. Total: 100+96=196. A direct FIFO simulation gives the same count.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2203/gate-cse-2010-question-24",
+      "verificationStatus": "independent-authored-review",
+      "number": 24,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.20.17",
+          "page": 404,
+          "answerKeyPage": 468,
+          "answer": "A",
+          "question": "24",
+          "url": "https://gateoverflow.in/2203/gate-cse-2010-question-24"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following statements are true?\nI. Shortest remaining time first scheduling may cause starvation.\nII. Preemptive scheduling may cause starvation.\nIII. Round robin is better than FCFS in terms of response time.",
+      "code": "",
+      "optA": "I only",
+      "optB": "I and III only",
+      "optC": "II and III only",
+      "optD": "I, II and III",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "25",
+      "sectionName": "One-mark questions",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "An indefinite stream of short jobs can starve a long job under shortest-remaining-time scheduling. Preemptive priority scheduling can also starve low-priority jobs, so II says may, not must. Round robin offers an early time slice to waiting jobs rather than waiting for an entire long FCFS predecessor; III uses the conventional interactive-response-time comparison. Thus the intended statements are I, II and III.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2204/gate-cse-2010-question-25",
+      "verificationStatus": "independent-authored-review",
+      "number": 25,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.23.20",
+          "page": 414,
+          "answerKeyPage": 468,
+          "answer": "D",
+          "question": "25",
+          "url": "https://gateoverflow.in/2204/gate-cse-2010-question-25"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider a company that assembles computers. The probability of a faulty assembly of any computer is $p$. The company therefore subjects each computer to a testing process. This testing process gives the correct result for any computer with a probability of $q$. What is the probability of a computer being declared faulty?",
+      "code": "",
+      "optA": "$pq+(1-p)(1-q)$",
+      "optB": "$(1-q)p$",
+      "optC": "$(1-p)q$",
+      "optD": "$pq$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "26",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Partition into truly faulty and truly good computers. A faulty one is declared faulty with probability pq; a good one is incorrectly declared faulty with probability $(1-p)(1-q)$. Add the disjoint cases: $pq+(1-p)(1-q)$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1152/gate-cse-2010-question-26",
+      "verificationStatus": "independent-authored-review",
+      "number": 26,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "7.13.9",
+          "page": 216,
+          "answerKeyPage": 227,
+          "answer": "A",
+          "question": "26",
+          "url": "https://gateoverflow.in/1152/gate-cse-2010-question-26"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the probability that a divisor of $10^{99}$ is a multiple of $10^{96}$?",
+      "code": "",
+      "optA": "$\\frac{1}{625}$",
+      "optB": "$\\frac{4}{625}$",
+      "optC": "$\\frac{12}{625}$",
+      "optD": "$\\frac{16}{625}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "27",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A divisor of $10^{99}=2^{99}5^{99}$ is $2^a5^b$ with $0\\le a,b\\le99$: 10000 equally likely divisors. Being a multiple of $10^{96}$ requires each exponent in 96,97,98,99: 16 divisors. Probability $16/10000=1/625$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1153/gate-cse-2010-question-27",
+      "verificationStatus": "independent-authored-review",
+      "number": 27,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "7.13.10",
+          "page": 216,
+          "answerKeyPage": 227,
+          "answer": "A",
+          "question": "27",
+          "url": "https://gateoverflow.in/1153/gate-cse-2010-question-27"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The degree sequence of a simple graph is the sequence of the degrees of the nodes in the graph in decreasing order. Which of the following sequences can not be the degree sequence of any graph?\nI. 7, 6, 5, 4, 4, 3, 2, 1\nII. 6, 6, 6, 6, 3, 3, 2, 2\nIII. 7, 6, 6, 4, 4, 3, 2, 2\nIV. 8, 7, 7, 6, 4, 2, 1, 1",
+      "code": "",
+      "optA": "I and II",
+      "optB": "III and IV",
+      "optC": "IV only",
+      "optD": "II and IV",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "28",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "II is not graphical: its first four degrees sum to 24, exceeding the Erdos-Gallai bound $4\\cdot3+(3+3+2+2)=22$. IV has degree 8 with only eight vertices, impossible in a simple graph. Havel-Hakimi reduction succeeds for I and III. Thus II and IV only.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1154/gate-cse-2010-question-28",
+      "verificationStatus": "independent-authored-review",
+      "number": 28,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.2.9",
+          "page": 40,
+          "answerKeyPage": 55,
+          "answer": "D",
+          "question": "28",
+          "url": "https://gateoverflow.in/1154/gate-cse-2010-question-28"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following matrix:\n$$A=\\begin{bmatrix}2&3\\\\x&y\\end{bmatrix}$$\nIf the eigenvalues of $A$ are 4 and 8, then",
+      "code": "",
+      "optA": "$x=4,\\;y=10$",
+      "optB": "$x=5,\\;y=8$",
+      "optC": "$x=-3,\\;y=9$",
+      "optD": "$x=-4,\\;y=10$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "29",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The trace gives $2+y=4+8=12$, so y=10. The determinant gives $2y-3x=4\\cdot8=32$, so $20-3x=32$ and x=-4.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1155/gate-cse-2010-question-29",
+      "verificationStatus": "independent-authored-review",
+      "number": 29,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "6.3.6",
+          "page": 166,
+          "answerKeyPage": 187,
+          "answer": "D",
+          "question": "29",
+          "url": "https://gateoverflow.in/1155/gate-cse-2010-question-29"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Suppose the predicate $F(x, y, t)$ is used to represent the statement that person $x$ can fool person $y$ at time $t$. Which one of the statements below expresses best the meaning of the formula $\\forall x \\exists y \\exists t (\\neg F(x, y, t))$?",
+      "code": "",
+      "optA": "Everyone can fool some person at some time",
+      "optB": "No one can fool everyone all the time",
+      "optC": "Everyone cannot fool some person all the time",
+      "optD": "No one can fool some person at some time",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "30",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The formula says: for every person x there is some person y and some time t at which x does not fool y. Equivalently, no x fools every person at every time. This is best expressed by 'No one can fool everyone all the time'.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/1156/gate-cse-2010-question-30",
+      "verificationStatus": "independent-authored-review",
+      "number": 30,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "3.1.13",
+          "page": 67,
+          "answerKeyPage": 81,
+          "answer": "B",
+          "question": "30",
+          "url": "https://gateoverflow.in/1156/gate-cse-2010-question-30"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "What is the boolean expression for the output f of the combinational logic circuit of NOR gates given below?\n[IMG_1]",
+      "code": "",
+      "optA": "$\\overline{Q+R}$",
+      "optB": "$\\overline{P+Q}$",
+      "optC": "$\\overline{P+R}$",
+      "optD": "$\\overline{P+Q+R}$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-003",
+      "originalLabel": "31",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The upper intermediate NOR computes $(P+Q)(Q+R)=Q+PR$, and the lower computes $(P+R)(Q+R)=R+PQ$. The final NOR gives $\\overline{Q+PR+R+PQ}=\\overline{Q+R}$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2205/gate-cse-2010-question-31",
+      "verificationStatus": "independent-authored-review",
+      "number": 31,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.8.28",
+          "page": 310,
+          "answerKeyPage": 362,
+          "answer": "A",
+          "question": "31",
+          "url": "https://gateoverflow.in/2205/gate-cse-2010-question-31"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "In the sequential circuit shown below, if the initial value of the output $Q_1Q_0$ is 00, what are the next four values of $Q_1Q_0$?\n[IMG_1]",
+      "code": "",
+      "optA": "11, 10, 01, 00",
+      "optB": "10, 11, 01, 00",
+      "optC": "10, 00, 01, 11",
+      "optD": "11, 10, 00, 01",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-004",
+      "originalLabel": "32",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Both T inputs are 1. Q0 toggles on each positive external clock edge; Q1 toggles on a positive edge of Q0. Starting Q1Q0=00: first Q0 rises and toggles Q1 to give 11; next Q0 falls, giving 10; next it rises and toggles Q1 down, giving 01; next it falls, giving 00.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2206/gate-cse-2010-question-32",
+      "verificationStatus": "independent-authored-review",
+      "number": 32,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.8.29",
+          "page": 310,
+          "answerKeyPage": 362,
+          "answer": "A",
+          "question": "32",
+          "url": "https://gateoverflow.in/2206/gate-cse-2010-question-32"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A 5-stage pipelined processor has Instruction Fetch (IF), Instruction Decode (ID), Operand Fetch (OF), Perform Operation (PO) and Write Operand (WO) stages. The IF, ID, OF and WO stages take 1 clock cycle each for any instruction. The PO stage takes 1 clock cycle for ADD and SUB instructions 3 clock cycles for MUL instruction, and 6 clock cycles for DIV instruction respectively. Operand forwarding is used in the pipeline. What is the number of clock cycles needed to execute the following sequence of instructions?\n[CODE]",
+      "code": "Instruction          Meaning of Instruction\nI0: MUL R2, R0, R1   R2 <- R0 * R1\nI1: DIV R5, R3, R4   R5 <- R3/R4\nI2: ADD R2, R5, R2   R2 <- R5 + R2\nI3: SUB R5, R2, R6   R5 <- R2 - R6",
+      "optA": "13",
+      "optB": "15",
+      "optC": "17",
+      "optD": "19",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "33",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The single PO stage executes MUL during cycles 4-6, DIV during 7-12, ADD in 13 and SUB in 14. Forwarding supplies the dependent ADD and SUB operands without waiting for register write-back. The last WO is in cycle 15. This assumes the conventional in-order, non-overlapped PO unit described by the stage model.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2207/gate-cse-2010-question-33",
+      "verificationStatus": "independent-authored-review",
+      "number": 33,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.24.13",
+          "page": 83,
+          "answerKeyPage": 94,
+          "answer": "B",
+          "question": "33",
+          "url": "https://gateoverflow.in/2207/gate-cse-2010-question-33"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The weight of a sequence $a_0,a_1,\\ldots,a_{n-1}$ of real numbers is defined as $a_0+\\frac{a_1}{2}+\\cdots+\\frac{a_{n-1}}{2^{n-1}}$. A subsequence of a sequence is obtained by deleting some elements from the sequence, keeping the order of the remaining elements the same. Let $X$ denote the maximum possible weight of a subsequence of $a_0,a_1,\\ldots,a_{n-1}$ and $Y$ the maximum possible weight of a subsequence of $a_1,a_2,\\ldots,a_{n-1}$. Then $X$ is equal to",
+      "code": "",
+      "optA": "$\\max(Y,a_0+Y)$",
+      "optB": "$\\max\\left(Y,a_0+\\frac Y2\\right)$",
+      "optC": "$\\max(Y,a_0+2Y)$",
+      "optD": "$a_0+\\frac Y2$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "34",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "If the optimal subsequence omits $a_0$, its weight is Y. If it includes $a_0$, the chosen suffix elements shift one position right, so their contribution is Y/2. Therefore $X=\\max(Y,a_0+Y/2)$, option B. The supplied Made Easy Greedy Method key, item 3.38, instead prints D. For $a_0=-1,a_1=2$, Y=2 and X=2, whereas D gives 0. The independent derivation and GATE Overflow discussion support B; the conflicting printed key is retained as a documented source defect, and this item is self-assessed.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/2208/gate-cse-2010-question-34",
+      "verificationStatus": "disputed-key-or-interpretation; post-submission-self-assessment",
+      "number": 34,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.16.5",
+          "page": 40,
+          "answerKeyPage": 114,
+          "answer": "B",
+          "question": "34",
+          "url": "https://gateoverflow.in/2208/gate-cse-2010-question-34"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "What is the value printed by the following C program?\n[CODE]",
+      "code": "#include <stdio.h>\nint f(int *a, int n) {\n    if(n <= 0) return 0;\n    else if(*a % 2 == 0) return *a + f(a+1, n-1);\n    else return *a - f(a+1, n-1);\n}\nint main() {\n    int a[] = {12, 7, 13, 4, 11, 6};\n    printf(\"%d\", f(a, 6));\n    return 0;\n}",
+      "optA": "-9",
+      "optB": "5",
+      "optC": "15",
+      "optD": "19",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "35",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Evaluate the recursion from the end. The successive suffix values, starting at the empty suffix, are $0,6,5,9,4,3,15$: 6+0=6; 11-6=5; 4+5=9; 13-9=4; 7-4=3; 12+3=15. Thus the program prints 15, option C.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2336/gate-cse-2010-question-35",
+      "verificationStatus": "independent-authored-review",
+      "number": 35,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.23.20",
+          "page": 62,
+          "answerKeyPage": 115,
+          "answer": "C",
+          "question": "35",
+          "url": "https://gateoverflow.in/2336/gate-cse-2010-question-35"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The following C function takes a singly-linked list as input argument. It modifies the list by moving the last element to the front of the list and returns the modified list. Some part of the code is left blank.\n[CODE]\nChoose the correct alternative to replace the blank line.",
+      "code": "typedef struct node {\n    int value;\n    struct node *next;\n} Node;\nNode *move_to_front(Node *head) {\n    Node *p, *q;\n    if ((head == NULL) || (head->next == NULL)) return head;\n    q = NULL; p = head;\n    while (p->next != NULL) {\n        q = p;\n        p = p->next;\n    }\n    __________________________________\n    return head;\n}",
+      "optA": "q = NULL; p->next = head; head = p;",
+      "optB": "q->next = NULL; head = p; p->next = head;",
+      "optC": "head = p; p->next = q; q->next = NULL;",
+      "optD": "q->next = NULL; p->next = head; head = p;",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "36",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "At loop exit p is the last node and q its predecessor. Set q->next=NULL to detach the last node, p->next=head to link it before the old head, then head=p. The order matters: changing head first creates a self-loop in option B.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2337/gate-cse-2010-question-36",
+      "verificationStatus": "independent-authored-review",
+      "number": 36,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.10.15",
+          "page": 235,
+          "answerKeyPage": 254,
+          "answer": "D",
+          "question": "36",
+          "url": "https://gateoverflow.in/2337/gate-cse-2010-question-36"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The program below uses six temporary variables a, b, c, d, e, f.\n[CODE]\nAssuming that all operations take their operands from registers, what is the minimum number of registers needed to execute this program without spilling?",
+      "code": "a = 1\nb = 10\nc = 20\nd = a + b\ne = c + d\nf = c + e\nb = c + e\ne = b + f\nd = 5 + e\nreturn d + f",
+      "optA": "2",
+      "optB": "3",
+      "optC": "4",
+      "optD": "6",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "37",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "After a,b,c are defined, all three values are live before d=a+b, requiring three registers. Reuse a register for d after a dies; thereafter at most three values remain live (for example c,d,e or b,e,f). Three suffice and two cannot hold that initial live set. This is register allocation of the supplied operations, without constant folding or algebraic program replacement.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2338/gate-cse-2010-question-37",
+      "verificationStatus": "independent-authored-review",
+      "number": 37,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.23.3",
+          "page": 172,
+          "answerKeyPage": 188,
+          "answer": "B",
+          "question": "37",
+          "url": "https://gateoverflow.in/2338/gate-cse-2010-question-37"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The grammar $S\\to aSa\\mid bS\\mid c$ is",
+      "code": "",
+      "optA": "LL(1) but not LR(1)",
+      "optB": "LR(1) but not LL(1)",
+      "optC": "Both LL(1) and LR(1)",
+      "optD": "Neither LL(1) nor LR(1)",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "38",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The three productions have disjoint FIRST sets: a, b, c. There is no epsilon production, so a predictive parser chooses one production with one lookahead. The grammar is LL(1), and an LL(1) grammar is also LR(1).",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2339/gate-cse-2010-question-38",
+      "verificationStatus": "independent-authored-review",
+      "number": 38,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.12.36",
+          "page": 142,
+          "answerKeyPage": 187,
+          "answer": "C",
+          "question": "38",
+          "url": "https://gateoverflow.in/2339/gate-cse-2010-question-38"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $L = \\{w \\in (0 + 1)^* \\mid w \\text{ has even number of 1s}\\}$, i.e., L is the set of all bit strings with even number of 1s. Which one of the regular expressions below represents L?",
+      "code": "",
+      "optA": "$(0^*10^*1)^*$",
+      "optB": "$0^*(10^*10^*)^*$",
+      "optC": "$0^*(10^*1)^*0^*$",
+      "optD": "$0^*1(10^*1)^*10^*$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "39",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "An even number of 1s can be grouped into pairs, with arbitrary zeros before, between, and after them. The expression $0^*(10^*10^*)^*$ allows exactly this, including strings of only zeros and the empty string.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2340/gate-cse-2010-question-39",
+      "verificationStatus": "independent-authored-review",
+      "number": 39,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.18.14",
+          "page": 390,
+          "answerKeyPage": 403,
+          "answer": "B",
+          "question": "39",
+          "url": "https://gateoverflow.in/2340/gate-cse-2010-question-39"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the languages \n$L1=\\{0^{i}1^{j}\\;| \\; i\\neq j\\}$\n$L2=\\{0^{i}1^{j}\\;| \\; i=j\\}$\n$L3=\\{0^{i}1^{j}\\;| \\; i=2j+1\\}$\n$L4=\\{0^{i}1^{j}\\;| \\; i \\neq 2j\\}$ \nWhich one of the following statements is true?",
+      "code": "",
+      "optA": "Only L2 is context free",
+      "optB": "Only L2 and L3 are context free",
+      "optC": "Only L1 and L2 are context free",
+      "optD": "All are context free",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "40",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A pushdown automaton can count zeros against ones at ratios 1:1 or 2:1, with a finite-state offset for $i=2j+1$. The unequal cases split into the unions i<j or i>j, and i<2j or i>2j, each checkable by such a PDA. All four languages are context free.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2341/gate-cse-2010-question-40",
+      "verificationStatus": "independent-authored-review",
+      "number": 40,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.9.16",
+          "page": 367,
+          "answerKeyPage": 402,
+          "answer": "D",
+          "question": "40",
+          "url": "https://gateoverflow.in/2341/gate-cse-2010-question-40"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Let $w$ be any string of length $n$ in $\\{0, 1\\}^*$. Let L be the set of all substrings of $w$. What is the minimum number of states in a non-deterministic finite automaton that accepts L?",
+      "code": "",
+      "optA": "$n - 1$",
+      "optB": "$n$",
+      "optC": "$n + 1$",
+      "optD": "$2^{n-1}$",
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "41",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A path through n+1 states labeled by w, with every state initial-eligible via epsilon transitions from its first state and every state accepting, recognizes all substrings (epsilon included); one can instead add nondeterministic restart transitions from the initial state along matching positions, without adding states. For the lower bound, any accepting path for length-n w must visit n+1 distinct states: a repeated state would permit pumping to accept strings longer than n, impossible for this finite language. Hence n+1.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2342/gate-cse-2010-question-41",
+      "verificationStatus": "independent-authored-review",
+      "number": 41,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.11.13",
+          "page": 374,
+          "answerKeyPage": 402,
+          "answer": "C",
+          "question": "41",
+          "url": "https://gateoverflow.in/2342/gate-cse-2010-question-41"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Consider the following schedule for transactions T1, T2 and T3:\n$$\\begin{array}{lll}\\text{T1}&\\text{T2}&\\text{T3}\\\\\\text{Read (X)}&&\\\\&\\text{Read (Y)}&\\\\&&\\text{Read (Y)}\\\\&\\text{Write (Y)}&\\\\\\text{Write (X)}&&\\\\&&\\text{Write (X)}\\\\&\\text{Read (X)}&\\\\&\\text{Write (X)}&\\\\\\end{array}$$\nWhich one of the schedules below is the correct serialization of the above?",
+      "code": "",
+      "optA": "$T1\\to T3\\to T2$",
+      "optB": "$T2\\to T1\\to T3$",
+      "optC": "$T2\\to T3\\to T1$",
+      "optD": "$T3\\to T1\\to T2$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "42",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Conflicts on X give $T_1\\to T_3$, $T_1\\to T_2$, and $T_3\\to T_2$. On Y, T3's read precedes T2's write, also giving $T_3\\to T_2$. The only topological order is $T_1,T_3,T_2$.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2343/gate-cse-2010-question-42",
+      "verificationStatus": "independent-authored-review",
+      "number": 42,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.25.7",
+          "page": 264,
+          "answerKeyPage": 274,
+          "answer": "A",
+          "question": "42",
+          "url": "https://gateoverflow.in/2343/gate-cse-2010-question-42"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The following functional dependencies hold for relations $R(A,B,C)$ and $S(B,D,E)$:\n$B\\to A$\n$A\\to C$\nThe relation R contains 200 tuples and the relation S contains 100 tuples. What is the maximum number of tuples possible in the natural join $R\\bowtie S$?",
+      "code": "",
+      "optA": "100",
+      "optB": "200",
+      "optC": "300",
+      "optD": "2000",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "43",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "In R, $B\\to A\\to C$ makes B a key. Each tuple of S can therefore join to at most one R tuple. With all 100 S tuples matching, the maximum is 100, regardless of the 200 tuples in R.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2344/gate-cse-2010-question-43",
+      "verificationStatus": "independent-authored-review",
+      "number": 43,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.14.2",
+          "page": 219,
+          "answerKeyPage": 273,
+          "answer": "A",
+          "question": "43",
+          "url": "https://gateoverflow.in/2344/gate-cse-2010-question-43"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The following program is to be tested for statement coverage: [CODE]\nThe test cases T1, T2, T3 and T4 given below are expressed in terms of the properties satisfied by the values of variables a, b, c and d. The exact values are not given.\nT1 : a, b, c and d are all equal \nT2 : a, b, c and d are all distinct \nT3 : a = b and c != d \nT4 : a !=b and c = d \nWhich of the test suites given below ensures coverage of statements S1, S2, S3 and S4?",
+      "code": "begin\nif (a == b) {S1; exit;}\nelse if (c == d) {S2;}\nelse {S3; exit;}\nS4;\nend",
+      "optA": "T1, T2, T3",
+      "optB": "T2, T4",
+      "optC": "T3, T4",
+      "optD": "T1, T2, T4",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "44",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "T1 takes S1 and exits; T2 takes S3 and exits; T4 takes S2 and then S4. These together cover all four statements. T3 also takes S1, so the other suites each omit at least one branch.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2345/gate-cse-2010-question-44",
+      "verificationStatus": "independent-authored-review",
+      "number": 44,
+      "answer": "(D)",
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The following program consists of 3 concurrent processes and 3 binary semaphores. The semaphores are initialized as S0 = 1, S1 = 0, S2 = 0.\n[CODE]\nHow many times will process P0 print '0'?",
+      "code": "Process P0           Process P1       Process P2\nwhile (true) {       wait(S1);         wait(S2);\n    wait(S0);        release(S0);      release(S0);\n    print '0'\n    release(S1);\n    release(S2);\n}",
+      "optA": "At least twice",
+      "optB": "Exactly twice",
+      "optC": "Exactly thrice",
+      "optD": "Exactly once",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "45",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The first print releases S1 and S2. P1 and P2 can each release S0 once, but S0 is binary: if both releases occur before the next wait, they coalesce and the program prints twice total; if P0 consumes between releases, it prints three times. Under the usual eventual-scheduling assumption, at least twice is the guaranteed choice.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2347/gate-cse-2010-question-45",
+      "verificationStatus": "independent-authored-review",
+      "number": 45,
+      "answer": "(A)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.24.33",
+          "page": 434,
+          "answerKeyPage": 469,
+          "answer": "A",
+          "question": "45",
+          "url": "https://gateoverflow.in/2347/gate-cse-2010-question-45"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "A system has n resources $R_0,R_1,\\ldots,R_{n-1}$, and k processes $P_0,P_1,\\ldots,P_{k-1}$. The implementation of the resource request logic of each process $P_i$, is as follows:\n[CODE]\nIn which one of the following situations is a deadlock possible?",
+      "code": "if (i % 2 == 0) {\n    if (i < n) request R[i];\n    if (i + 2 < n) request R[i+2];\n}\nelse {\n    if (i < n) request R[n-i];\n    if (i + 2 < n) request R[n-i-2];\n}",
+      "optA": "$n=40,\\ k=26$",
+      "optB": "$n=21,\\ k=12$",
+      "optC": "$n=20,\\ k=10$",
+      "optD": "$n=41,\\ k=19$",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "46",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "At n=21,k=12, process P10 requests R10 then R12, whereas P9 requests R12 then R10. Each can hold its first resource and wait for the other, forming a deadlock. For even n the even and odd process chains use different resource parity and have no opposing cycle. For n=41,k=19 the increasing even requests and decreasing odd-index-process requests do not overlap to form a cycle.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2348/gate-cse-2010-question-46",
+      "verificationStatus": "independent-authored-review",
+      "number": 46,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.25.17",
+          "page": 448,
+          "answerKeyPage": 469,
+          "answer": "B",
+          "question": "46",
+          "url": "https://gateoverflow.in/2348/gate-cse-2010-question-46"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Suppose computers A and B have IP addresses 10.105.1.113 and 10.105.1.91 respectively and they both use the same netmask N. Which of the values of N given below should not be used if A and B should belong to the same network?",
+      "code": "",
+      "optA": "255.255.255.0",
+      "optB": "255.255.255.128",
+      "optC": "255.255.255.192",
+      "optD": "255.255.255.224",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "47",
+      "sectionName": "Two-mark questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The final octets are 113=01110001 and 91=01011011. They share their first two bits, so /24, /25 and /26 place them together. With /27 (255.255.255.224), their network octets are 96 and 64, respectively, so they differ.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2349/gate-cse-2010-question-47",
+      "verificationStatus": "independent-authored-review",
+      "number": 47,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.34.7",
+          "page": 155,
+          "answerKeyPage": 165,
+          "answer": "D",
+          "question": "47",
+          "url": "https://gateoverflow.in/2349/gate-cse-2010-question-47"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Common Data for Questions 48 and 49:\nA computer system has an L1 cache, an L2 cache, and a main memory unit connected as shown below. The block size in L1 cache is 4 words. The block size in L2 cache is 16 words. The memory access times are 2 nanoseconds, 20 nanoseconds and 200 nanoseconds for L1 cache, L2 cache and main memory unit respectively.\n[IMG_1]\nWhen there is a miss in L1 cache and a hit in L2 cache, a block is transferred from L2 cache to L1 cache. What is the time taken for this transfer?",
+      "code": "",
+      "optA": "2 nanoseconds",
+      "optB": "20 nanoseconds",
+      "optC": "22 nanoseconds",
+      "optD": "88 nanoseconds",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-005",
+      "originalLabel": "48",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The bus width is four words, exactly one L1 block. Under the read-source then write-destination transfer convention, one L2 read takes 20 ns and one L1 write takes 2 ns: 22 ns. Access-time definitions and overlap are not explicitly specified in the source; related discussion disputes the timing convention. This item is self-assessed rather than silently forcing that convention.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/2352/gate-cse-2010-question-48",
+      "verificationStatus": "disputed-key-or-interpretation; post-submission-self-assessment",
+      "number": 48,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.5.27",
+          "page": 41,
+          "answerKeyPage": 93,
+          "answer": "C",
+          "question": "48",
+          "url": "https://gateoverflow.in/2352/gate-cse-2010-question-48"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Common Data for Questions 48 and 49:\nA computer system has an L1 cache, an L2 cache, and a main memory unit connected as shown below. The block size in L1 cache is 4 words. The block size in L2 cache is 16 words. The memory access times are 2 nanoseconds, 20 nanoseconds and 200 nanoseconds for L1 cache, L2 cache and main memory unit respectively.\n[IMG_1]\nWhen there is a miss in both L1 cache and L2 cache, first a block is transferred from main memory to L2 cache, and then a block is transferred from L2 cache to L1 cache. What is the total time taken for these transfers?",
+      "code": "",
+      "optA": "222 nanoseconds",
+      "optB": "888 nanoseconds",
+      "optC": "902 nanoseconds",
+      "optD": "968 nanoseconds",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-005",
+      "originalLabel": "49",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "An L2 block has 16 words and the bus carries four words, requiring four memory-to-L2 transfers. Counting both the source read and destination write gives $4(200+20)=880$ ns. The requested four-word L1 block then costs $20+2=22$ ns, totaling 902 ns, option C. GATE Overflow's worked answer uses this model, but its discussion also notes differing access-time/overlap assumptions and the 968-ns convention. The source does not resolve these assumptions; retain C as a reference and self-assess.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/43329/gate-cse-2010-question-49",
+      "verificationStatus": "disputed-key-or-interpretation; post-submission-self-assessment",
+      "number": 49,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.5.28",
+          "page": 41,
+          "answerKeyPage": 93,
+          "answer": "C",
+          "question": "49",
+          "url": "https://gateoverflow.in/43329/gate-cse-2010-question-49"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "Common Data for Questions 50 and 51:\nConsider a complete undirected graph with vertex set $\\{0,1,2,3,4\\}$. Entry $W_{ij}$ in the matrix $W$ below is the weight of the edge $\\{i,j\\}$.\n$$W=\\begin{pmatrix}0&1&8&1&4\\\\1&0&12&4&9\\\\8&12&0&7&3\\\\1&4&7&0&2\\\\4&9&3&2&0\\end{pmatrix}$$\nWhat is the minimum possible weight of a spanning tree $T$ in this graph such that vertex 0 is a leaf node in the tree $T$?",
+      "code": "",
+      "optA": "7",
+      "optB": "8",
+      "optC": "9",
+      "optD": "10",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "50",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Remove leaf vertex 0 and find an MST on {1,2,3,4}. Edges 3-4 (2), 4-2 (3), and 1-3 (4) cost 9. Attach 0 using either minimum incident edge of weight 1, giving 10. Exhaustive spanning-tree enumeration confirms the constrained minimum.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2355/gate-cse-2010-question-50",
+      "verificationStatus": "independent-authored-review",
+      "number": 50,
+      "answer": "(D)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.31.14",
+          "page": 75,
+          "answerKeyPage": 115,
+          "answer": "D",
+          "question": "50",
+          "url": "https://gateoverflow.in/2355/gate-cse-2010-question-50"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Common Data for Questions 50 and 51:\nConsider a complete undirected graph with vertex set $\\{0,1,2,3,4\\}$. Entry $W_{ij}$ in the matrix $W$ below is the weight of the edge $\\{i,j\\}$.\n$$W=\\begin{pmatrix}0&1&8&1&4\\\\1&0&12&4&9\\\\8&12&0&7&3\\\\1&4&7&0&2\\\\4&9&3&2&0\\end{pmatrix}$$\nWhat is the minimum possible weight of a path $P$ from vertex 1 to vertex 2 in this graph such that $P$ contains at most 3 edges?",
+      "code": "",
+      "optA": "7",
+      "optB": "8",
+      "optC": "9",
+      "optD": "10",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "51",
+      "sectionName": "Common data questions",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The three-edge path 1-0-4-2 has weight 1+4+3=8. The lower-weight four-edge path 1-0-3-4-2 is not permitted. Enumerating all simple paths of at most three edges gives minimum 8.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/43328/gate-cse-2010-question-51",
+      "verificationStatus": "independent-authored-review",
+      "number": 51,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.31.15",
+          "page": 75,
+          "answerKeyPage": 115,
+          "answer": "B",
+          "question": "51",
+          "url": "https://gateoverflow.in/43328/gate-cse-2010-question-51"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 52 and 53:\nA hash table of length 10 uses open addressing with hash function $h(k)=k\\bmod 10$, and linear probing. After inserting 6 values into an empty hash table, the table is as shown below.\n$\\begin{array}{|c|l|}\\hline 0 &  \\\\ \\hline 1 &  \\\\ \\hline 2 & 42 \\\\ \\hline 3 & 23 \\\\ \\hline 4 & 34 \\\\ \\hline 5 & 52 \\\\ \\hline 6 & 46 \\\\ \\hline 7 & 33 \\\\ \\hline 8 &  \\\\ \\hline 9 &  \\\\ \\hline\\end{array}$\nWhich one of the following choices gives a possible order in which the key values could have been inserted in the table?",
+      "code": "",
+      "optA": "46, 42, 34, 52, 23, 33",
+      "optB": "34, 42, 23, 52, 33, 46",
+      "optC": "46, 34, 42, 23, 52, 33",
+      "optD": "42, 46, 33, 23, 34, 52",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "52",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Insert option C in order: 46 goes to 6, 34 to 4, 42 to 2, 23 to 3, 52 probes 2,3,4 and goes to 5, and 33 probes 3,4,5,6 and goes to 7. This is the displayed table; the other three orders produce different placements.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2360/gate-cse-2010-question-52",
+      "verificationStatus": "independent-authored-review",
+      "number": 52,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.8.7",
+          "page": 229,
+          "answerKeyPage": 254,
+          "answer": "C",
+          "question": "52",
+          "url": "https://gateoverflow.in/2360/gate-cse-2010-question-52"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 52 and 53:\nA hash table of length 10 uses open addressing with hash function $h(k)=k\\bmod 10$, and linear probing. After inserting 6 values into an empty hash table, the table is as shown below.\n$\\begin{array}{|c|l|}\\hline 0 &  \\\\ \\hline 1 &  \\\\ \\hline 2 & 42 \\\\ \\hline 3 & 23 \\\\ \\hline 4 & 34 \\\\ \\hline 5 & 52 \\\\ \\hline 6 & 46 \\\\ \\hline 7 & 33 \\\\ \\hline 8 &  \\\\ \\hline 9 &  \\\\ \\hline\\end{array}$\nHow many different insertion sequences of the key values using the same hash function and linear probing will result in the hash table shown above?",
+      "code": "",
+      "optA": "10",
+      "optB": "20",
+      "optC": "30",
+      "optD": "40",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "",
+      "originalLabel": "53",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "42 must precede 52; 23 and 34 must also precede 52, and 33 must follow 52 and 46. Among the first five insertions, 52 must come after 42,23,34; these four have 3!=6 valid relative orders. Insert 46 in any of five positions, then 33 last, giving 30 sequences. Enumeration of all 720 permutations confirms 30. Credit depends on a correct Q52, as specified on source page 1; no penalty applies to Q53.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/43327/gate-cse-2010-question-53",
+      "verificationStatus": "independent-authored-review",
+      "number": 53,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.8.8",
+          "page": 230,
+          "answerKeyPage": 254,
+          "answer": "C",
+          "question": "53",
+          "url": "https://gateoverflow.in/43327/gate-cse-2010-question-53"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 54 and 55:\nConsider a network with 6 routers R1 to R6 connected with links having weights as shown in the following diagram.\n[IMG_1]\nAll the routers use the distance vector based routing algorithm to update their routing tables. Each router starts with its routing table initialized to contain an entry for each neighbour with the weight of the respective connecting link.\nAfter all the routing tables stabilize, how many links in the network will never be used for carrying any data?",
+      "code": "",
+      "optA": "4",
+      "optB": "3",
+      "optC": "2",
+      "optD": "1",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-006",
+      "originalLabel": "54",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A link is unused if a strictly cheaper alternate path connects its endpoints. R1-R2 costs 6 but R1-R3-R2 costs 3+2=5. R4-R6 costs 8 but R4-R5-R6 costs 1+4=5. All remaining links are themselves shortest endpoint paths. Thus two links are unused.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2362/gate-cse-2010-question-54",
+      "verificationStatus": "independent-authored-review",
+      "number": 54,
+      "answer": "(C)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.11.1",
+          "page": 121,
+          "answerKeyPage": 165,
+          "answer": "C",
+          "question": "54",
+          "url": "https://gateoverflow.in/2362/gate-cse-2010-question-54"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Statement for Linked Answer Questions 54 and 55:\nConsider a network with 6 routers R1 to R6 connected with links having weights as shown in the following diagram.\n[IMG_1]\nAll the routers use the distance vector based routing algorithm to update their routing tables. Each router starts with its routing table initialized to contain an entry for each neighbour with the weight of the respective connecting link.\nSuppose the weights of all unused links in the previous question are changed to 2 and the distance vector algorithm is used again until all routing tables stabilize. How many links will now remain unused?",
+      "code": "",
+      "optA": "0",
+      "optB": "1",
+      "optC": "2",
+      "optD": "3",
+      "isCodeOptions": false,
+      "ext": ".png",
+      "diagram": "figure-006",
+      "originalLabel": "55",
+      "sectionName": "Linked answer pairs",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Change R1-R2 and R4-R6 to weight 2. R5-R6 now has alternate route R5-R4-R6 of cost 1+2=3, less than its direct cost 4. Every other direct link remains a shortest endpoint path, so exactly one link is unused. All-pairs shortest-path recomputation confirms this. Credit depends on a correct Q54; no penalty applies to Q55.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/43326/gate-cse-2010-question-55",
+      "verificationStatus": "independent-authored-review",
+      "number": 55,
+      "answer": "(B)",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "2.11.2",
+          "page": 122,
+          "answerKeyPage": 165,
+          "answer": "B",
+          "question": "55",
+          "url": "https://gateoverflow.in/43326/gate-cse-2010-question-55"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Choose the most appropriate word from the options given below to complete the following sentence:\nHis rather casual remarks on politics __________ his lack of seriousness about the subject.",
+      "code": "",
+      "optA": "masked",
+      "optB": "belied",
+      "optC": "betrayed",
+      "optD": "suppressed",
+      "originalLabel": "56",
+      "sectionName": "General Aptitude",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "To betray a quality can mean to reveal it unintentionally. Casual remarks revealed his lack of seriousness. 'Belied' would mean contradicted rather than revealed.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2364/gate-cse-2010-question-56",
+      "verificationStatus": "independent-authored-review",
+      "number": 56,
+      "answer": "(C)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "11.7.1",
+          "page": 346,
+          "answerKeyPage": 374,
+          "answer": "C",
+          "question": "56",
+          "url": "https://gateoverflow.in/2364/gate-cse-2010-question-56"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Which of the following options is the closest in meaning to the word below:\nCircuitous",
+      "code": "",
+      "optA": "cyclic",
+      "optB": "indirect",
+      "optC": "confusing",
+      "optD": "crooked",
+      "originalLabel": "57",
+      "sectionName": "General Aptitude",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "Circuitous describes a route or argument that is roundabout rather than direct. The closest offered meaning is indirect.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2365/gate-cse-2010-question-57",
+      "verificationStatus": "independent-authored-review",
+      "number": 57,
+      "answer": "(B)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "11.15.1",
+          "page": 364,
+          "answerKeyPage": 375,
+          "answer": "B",
+          "question": "57",
+          "url": "https://gateoverflow.in/2365/gate-cse-2010-question-57"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Choose the most appropriate word from the options given below to complete the following sentence:\nIf we manage to __________ our natural resources, we would leave a better planet for our children.",
+      "code": "",
+      "optA": "uphold",
+      "optB": "restrain",
+      "optC": "cherish",
+      "optD": "conserve",
+      "originalLabel": "58",
+      "sectionName": "General Aptitude",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "To conserve resources is to preserve them and avoid waste, matching the intended benefit to future generations.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2366/gate-cse-2010-question-58",
+      "verificationStatus": "independent-authored-review",
+      "number": 58,
+      "answer": "(D)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "11.7.2",
+          "page": 346,
+          "answerKeyPage": 374,
+          "answer": "D",
+          "question": "58",
+          "url": "https://gateoverflow.in/2366/gate-cse-2010-question-58"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play both hockey and football. Then the number of persons playing neither hockey nor football is:",
+      "code": "",
+      "optA": "2",
+      "optB": "17",
+      "optC": "13",
+      "optD": "3",
+      "originalLabel": "59",
+      "sectionName": "General Aptitude",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "By inclusion-exclusion, $|H\\cup F|=15+17-10=22$. Therefore $25-22=3$ people play neither sport.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2367/gate-cse-2010-question-59",
+      "verificationStatus": "independent-authored-review",
+      "number": 59,
+      "answer": "(D)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "9.57.1",
+          "page": 310,
+          "answerKeyPage": 313,
+          "answer": "D",
+          "question": "59",
+          "url": "https://gateoverflow.in/2367/gate-cse-2010-question-59"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original pair:\nUnemployed : Worker",
+      "code": "",
+      "optA": "fallow : land",
+      "optB": "unaware : sleeper",
+      "optC": "wit : jester",
+      "optD": "renovated : house",
+      "originalLabel": "60",
+      "sectionName": "General Aptitude",
+      "marks": "1",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "A"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "An unemployed worker is available for work but presently unused; fallow land is cultivable land presently left uncultivated. This is the closest parallel.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2368/gate-cse-2010-question-60",
+      "verificationStatus": "independent-authored-review",
+      "number": 60,
+      "answer": "(A)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "11.19.1",
+          "page": 372,
+          "answerKeyPage": 375,
+          "answer": "A",
+          "question": "60",
+          "url": "https://gateoverflow.in/2368/gate-cse-2010-question-60"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "If 137 + 276 = 435 how much is 731 + 672?",
+      "code": "",
+      "optA": "1534",
+      "optB": "1403",
+      "optC": "1623",
+      "optD": "1513",
+      "originalLabel": "61",
+      "sectionName": "General Aptitude",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "C"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The given equality uses base 8: $137_8+276_8=435_8$. In $731_8+672_8$, the units give 3; the next column gives $3+7=10$ decimal, digit 2 with carry 1; the hundreds give $7+6+1=14$ decimal, digit 6 with carry 1. Thus the result is $1623_8$, option C.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2369/gate-cse-2010-question-61",
+      "verificationStatus": "independent-authored-review",
+      "number": 61,
+      "answer": "(C)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "8.8.1",
+          "page": 240,
+          "answerKeyPage": 249,
+          "answer": "C",
+          "question": "61",
+          "url": "https://gateoverflow.in/2369/gate-cse-2010-question-61"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Hari (H), Gita (G), Irfan (I) and Saira (S) are siblings (i.e., brothers and sisters). All were born on $1^{\\mathrm{st}}$ January. The age difference between any two successive siblings (that is born one after another) is less than 3 years. Given the following facts:\ni. Hari's age + Gita's age > Irfan's age + Saira's age.\nii. The age difference between Gita and Saira is 1 year. However, Gita is not the oldest and Saira is not the youngest.\niii. There are no twins.\nIn what order were they born (oldest first)?",
+      "code": "",
+      "optA": "HSIG",
+      "optB": "SGHI",
+      "optC": "IGSH",
+      "optD": "IHSG",
+      "originalLabel": "62",
+      "sectionName": "General Aptitude",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "All birthdays are the same date and there are no twins, so a one-year difference means G and S are adjacent in birth order. A puts I between S and G and fails. In C and D, I>H and S>G, contradicting H+G>I+S. B is feasible: ages S=4,G=3,H=2,I=0 have successive gaps 1,1,2 and H+G=5>I+S=4. Thus SGHI.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2370/gate-cse-2010-question-62",
+      "verificationStatus": "independent-authored-review",
+      "number": 62,
+      "answer": "(B)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "8.1.1",
+          "page": 237,
+          "answerKeyPage": 249,
+          "answer": "B",
+          "question": "62",
+          "url": "https://gateoverflow.in/2370/gate-cse-2010-question-62"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Modern warfare has changed from large scale clashes of armies to suppression of civilian populations. Chemical agents that do their work silently appear to be suited to such warfare; and regretfully, there exist people in military establishments who think that chemical agents are useful tools for their cause.\n\nWhich of the following statements best sums up the meaning of the above passage:",
+      "code": "",
+      "optA": "Modern warfare has resulted in civil strife.",
+      "optB": "Chemical agents are useful in modern warfare.",
+      "optC": "Use of chemical agents in warfare would be undesirable.",
+      "optD": "People in military establishments like to use chemical agents in war.",
+      "originalLabel": "63",
+      "sectionName": "General Aptitude",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "The accepted GATE Overflow reference chooses D because the passage reports that people in military establishments regard chemical agents as useful. However, 'regretfully' also supports the author's disapproval in C, and D's broad 'like to use' is stronger than 'there exist people ... who think ... useful'. The discussion explicitly contests C versus D (and mentions B). Preserve the literal passage and all choices; use D only as the conventional reference and self-assess this disputed reading item.",
+      "manualReview": true,
+      "gateOverflowUrl": "https://gateoverflow.in/2371/gate-cse-2010-question-63",
+      "verificationStatus": "disputed-key-or-interpretation; post-submission-self-assessment",
+      "number": 63,
+      "answer": "(D)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "11.9.1",
+          "page": 355,
+          "answerKeyPage": 375,
+          "answer": "D",
+          "question": "63",
+          "url": "https://gateoverflow.in/2371/gate-cse-2010-question-63"
+        }
+      ],
+      "answerStatus": "disputed"
+    },
+    {
+      "text": "5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days; 10 unskilled workers can build a wall in 30 days. If a team has 2 skilled, 6 semi-skilled and 5 unskilled workers, how long will it take to build the wall?",
+      "code": "",
+      "optA": "20 days",
+      "optB": "18 days",
+      "optC": "16 days",
+      "optD": "15 days",
+      "originalLabel": "64",
+      "sectionName": "General Aptitude",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "D"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A skilled worker builds $1/(5\\cdot20)=1/100$ wall per day; a semi-skilled worker 1/200; an unskilled worker 1/300. The team's rate is $2/100+6/200+5/300=1/15$. Therefore it needs 15 days.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2372/gate-cse-2010-question-64",
+      "verificationStatus": "independent-authored-review",
+      "number": 64,
+      "answer": "(D)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "9.59.1",
+          "page": 311,
+          "answerKeyPage": 313,
+          "answer": "D",
+          "question": "64",
+          "url": "https://gateoverflow.in/2372/gate-cse-2010-question-64"
+        }
+      ],
+      "answerStatus": "keyed"
+    },
+    {
+      "text": "Given digits 2, 2, 3, 3, 3, 4, 4, 4, 4 how many distinct 4 digit numbers greater than 3000 can be formed?",
+      "code": "",
+      "optA": "50",
+      "optB": "51",
+      "optC": "52",
+      "optD": "54",
+      "originalLabel": "65",
+      "sectionName": "General Aptitude",
+      "marks": "2",
+      "questionType": "MCQ",
+      "correctOptions": [
+        "B"
+      ],
+      "natAnswer": "",
+      "referenceAnswer": "A four-digit number above 3000 starts with 3 or 4. If it starts with 3, the remaining three places have 27 strings over {2,3,4}, but 222 exceeds the two available 2s and 333 would need four 3s overall: 25 valid. If it starts with 4, only 222 is invalid: 26 valid. Total 25+26=51.",
+      "manualReview": false,
+      "gateOverflowUrl": "https://gateoverflow.in/2373/gate-cse-2010-question-65",
+      "verificationStatus": "independent-authored-review",
+      "number": 65,
+      "answer": "(B)",
+      "diagram": "",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "9.13.1",
+          "page": 272,
+          "answerKeyPage": 312,
+          "answer": "B",
+          "question": "65",
+          "url": "https://gateoverflow.in/2373/gate-cse-2010-question-65"
+        }
+      ],
+      "answerStatus": "keyed"
+    }
+  ],
+  "sourceFile": "2010.pdf",
+  "sourcePageCount": 24
+}

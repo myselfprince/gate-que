@@ -2,8 +2,8 @@ import { PDFName, PDFHexString } from 'pdf-lib';
 
 export function addQuestionBookmarks(document, questions) {
   const entries = questions.map((question, index) => {
-    const number = String(index + 1);
-    const title = `Q${number}${question.year ? ` - GATE ${question.year}` : ''}${question.questionType ? ` - ${question.questionType}` : ''}`;
+    const label = question.printedLabel || 'Q' + (index + 1);
+    const title = `${label}${question.year ? ` - GATE ${question.year}` : ''}${question.questionType ? ` - ${question.questionType}` : ''}`;
     return { title, page: index };
   });
   addPdfBookmarks(document, entries);

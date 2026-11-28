@@ -9,7 +9,7 @@ import { DEFAULT_PDF_SETTINGS, PDF_PAGE_SIZES } from '@/lib/pdf-settings.mjs';
 import styles from './PdfExportPanel.module.css';
 
 const active = job => job && ['queued', 'running'].includes(job.status);
-export default function PdfExportPanel({ payload, settingsValid = true, active: panelActive = true, settingsControls }) {
+export default function PdfExportPanel({ payload, settingsValid = true, active: panelActive = true, settingsControls, initialQuestionId = '' }) {
   const [jobs, setJobs] = useState([]);
   const [selected, setSelected] = useState('');
   const [busy, setBusy] = useState(false);
@@ -18,10 +18,10 @@ export default function PdfExportPanel({ payload, settingsValid = true, active: 
   const removedIds = useRef(new Set());
   const historyRequest = useRef(0);
   const [snapshot, setSnapshot] = useState('');
-  const [scope, setScope] = useState('all');
+  const [scope, setScope] = useState(initialQuestionId ? 'selected' : 'all');
   const [year, setYear] = useState('');
   const [range, setRange] = useState('');
-  const [selectedIds, setSelectedIds] = useState([]);
+  const [selectedIds, setSelectedIds] = useState(initialQuestionId ? [initialQuestionId] : []);
   const [includeBlanks, setIncludeBlanks] = useState(true);
   const [sourceMode, setSourceMode] = useState('editable');
   const [bookIds, setBookIds] = useState([]);
@@ -163,9 +163,10 @@ export default function PdfExportPanel({ payload, settingsValid = true, active: 
       {payload.questions.some(q => q.source?.verifiedQuestion) && <label>Question version<select aria-label="Export question version" value={sourceMode} onChange={e => setSourceMode(e.target.value)}><option value="editable">Current editable questions</option><option value="verified">Reviewed source version where available</option></select></label>}
         </details>
     {sourceMode === 'verified' && <p style={{ color: '#f9e2af', fontSize: 13 }}>Reviewed source text is used where available; other questions use current edits. This choice does not change your database.</p>}
-    {scope === 'selected' && <div style={{ maxHeight: 180, overflowY: 'auto', border: '1px solid #45475a', padding: 10, marginBottom: 12 }}>{payload.questions.map((question, index) => <label key={question.id} style={{ display: 'block', margin: '5px 0' }}><input type="checkbox" checked={selectedIds.includes(question.id)} onChange={e => setSelectedIds(ids => e.target.checked ? [...ids, question.id] : ids.filter(id => id !== question.id))} /> Q{index + 1} · {question.year} · {question.isBlank ? 'Blank placeholder' : question.text?.slice(0, 100)}</label>)}</div>}
+    {scope === 'selected' && <div style={{ maxHeight: 180, overflowY: 'auto', border: '1px solid #45475a', padding: 10, marginBottom: 12 }}>{payload.questions.map((question, index) => <label key={question.id} style={{ display: 'block', margin: '5px 0' }}><input type="checkbox" checked={selectedIds.includes(question.id)} onChange={e => setSelectedIds(ids => e.target.checked ? [...ids, question.id] : ids.filter(id => id !== question.id))} /> {question.printedLabel || 'Q' + (index + 1)} · {question.year} · {question.isBlank ? 'Blank placeholder' : question.text?.slice(0, 100)}</label>)}</div>}
     {selectionError && <p role="alert" style={{ color: '#f38ba8' }}>{selectionError}</p>}
-        <p className={styles.selectionHint}>Numbered 1, 2, 3… in the exported PDF.</p>
+        <p className={styles.selectionHint}>{payload.questions.some(question => question.printedLabel)
+          ? 'Uses the printed question labels.' : 'Numbered 1, 2, 3… in the exported PDF.'}</p>
       </section>
       {settingsControls}
     </div>

@@ -32,6 +32,9 @@ test('manifests require every referenced diagram exactly once and reject travers
   }
   for (const files of [[], [file(), file()]]) assert.throws(() => paperAssetFiles({ ...paper(), assetManifest: { version: 1, files } }));
   assert.throws(() => questionAssetPaths({ ...question(), chapter: '../other' }));
+  const networks = { ...question(), subject: '3. Computer Networks', chapter: '3. TCP, UDP and IP' };
+  assert.deepEqual(questionAssetPaths(networks), ['3. Computer Networks/3. TCP, UDP and IP/diagram.png']);
+  assert.equal(questionDiagramUrl(networks, 'diagram'), '/3.%20Computer%20Networks/3.%20TCP%2C%20UDP%20and%20IP/diagram.png');
 });
 
 test('uploaded versions never fall back to a stale bundled diagram; legacy papers still work', () => {

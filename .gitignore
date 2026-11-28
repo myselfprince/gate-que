@@ -45,12 +45,13 @@ next-env.d.ts
 
 #images
 
-/public/*
-!/public/13. General Aptitude/
-/public/13. General Aptitude/*
-!/public/13. General Aptitude/1. General Aptitude/
-/public/13. General Aptitude/1. General Aptitude/*
+/public/**
+!/public/[0-9]*. */
+!/public/[0-9]*. */[0-9]*. */
 !/public/13. General Aptitude/1. General Aptitude/ga-*.png
+!/public/[0-9]*. */[0-9]*. */gate-cs-202[56]-s[12]-q*-fig*.png
+!/public/yearwise/
+!/public/yearwise/**
 
 # Local export artifacts and database snapshots
 /tmp/

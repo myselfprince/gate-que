@@ -1,0 +1,2177 @@
+{
+  "slug": "gate-cs-1999",
+  "title": "GATE CS 1999",
+  "year": "1999",
+  "examPaper": "CS",
+  "setNum": "",
+  "questionCount": 70,
+  "questions": [
+    {
+      "number": 1,
+      "page": 1,
+      "originalLabel": "1",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "7.8.1",
+          "page": 208,
+          "answerKeyPage": 227,
+          "answer": "C",
+          "question": "1.1",
+          "url": "https://gateoverflow.in/1455/gate-cse-1999-question-1-1"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1455/gate-cse-1999-question-1-1",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "text": "Suppose that the expectation of a random variable X is 5. Which of the following statements is true?",
+      "optA": "There is a sample point at which X has the value 5.",
+      "optB": "There is a sample point at which X has value greater than 5.",
+      "optC": "There is a sample point at which X has a value greater than equal to 5.",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "originalLabel": "2",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.12.17",
+          "page": 116,
+          "answerKeyPage": 126,
+          "answer": "C",
+          "question": "1.2",
+          "url": "https://gateoverflow.in/1456/gate-cse-1999-question-1-2"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1456/gate-cse-1999-question-1-2",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "text": "The number of binary relations on a set with n elements is:",
+      "optA": "$n^2$",
+      "optB": "$2^n$",
+      "optC": "$2^{n^2}$",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "originalLabel": "3",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "1.1.1",
+          "page": 20,
+          "answerKeyPage": 30,
+          "answer": "D",
+          "question": "1.3",
+          "url": "https://gateoverflow.in/1457/gate-cse-1999-question-1-3"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1457/gate-cse-1999-question-1-3",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "The number of binary strings of n zeros and k ones in which no two ones are adjacent is",
+      "optA": "$^{n-1}C_k$",
+      "optB": "$^nC_k$",
+      "optC": "$^nC_{k+1}$",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "originalLabel": "4",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.11.6",
+          "page": 372,
+          "answerKeyPage": 402,
+          "answer": "B",
+          "question": "1.4",
+          "url": "https://gateoverflow.in/1458/gate-cse-1999-question-1-4"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1458/gate-cse-1999-question-1-4",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Consider the regular expression (0 + 1) (0+1) ... n times. The minimum state finite automaton that recognizes the language represented by this regular expression contains",
+      "optA": "n states",
+      "optB": "n+1 states",
+      "optC": "n+2 states",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "originalLabel": "5",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.3.6",
+          "page": 333,
+          "answerKeyPage": 402,
+          "answer": "B",
+          "question": "1.5",
+          "url": "https://gateoverflow.in/1459/gate-cse-1999-question-1-5"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1459/gate-cse-1999-question-1-5",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Context-free languages are closed under:",
+      "optA": "Union, intersection",
+      "optB": "Union, Kleene closure",
+      "optC": "Intersection, complement",
+      "optD": "Complement, Kleene closure",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "originalLabel": "6",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.15.4",
+          "page": 379,
+          "answerKeyPage": 403,
+          "answer": "A",
+          "question": "1.6",
+          "url": "https://gateoverflow.in/377/gate-cse-1999-question-1-6"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/377/gate-cse-1999-question-1-6",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A)",
+      "answerStatus": "keyed",
+      "text": "Let $L_1$ be the set of all languages accepted by a PDA by final state and $L_2$ the set of all languages accepted by empty stack. Which of the following is true?",
+      "optA": "$L_1 = L_2$",
+      "optB": "$L_1 \\supset L_2$",
+      "optC": "$L_1 \\subset L_2$",
+      "optD": "None",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "originalLabel": "7",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.4.12",
+          "page": 292,
+          "answerKeyPage": 361,
+          "answer": "D",
+          "question": "1.7",
+          "url": "https://gateoverflow.in/1460/gate-cse-1999-question-1-7"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1460/gate-cse-1999-question-1-7",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "Which of the following expressions is not equivalent to $\\bar{x}$?",
+      "optA": "x NAND x",
+      "optB": "x NOR x",
+      "optC": "x NAND 1",
+      "optD": "x NOR 1",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "originalLabel": "8",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.21.7",
+          "page": 335,
+          "answerKeyPage": 362,
+          "answer": "B",
+          "question": "1.8",
+          "url": "https://gateoverflow.in/1461/gate-cse-1999-question-1-8"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1461/gate-cse-1999-question-1-8",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Which function implements the Karnaugh map?\n[IMG_1]",
+      "code": "",
+      "diagram": "q08-002",
+      "ext": ".png",
+      "transcriptionSource": "Printed question, reviewed transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A",
+      "optA": "$\\bar{A}B+CD$",
+      "optB": "$D(C+A)$",
+      "optC": "$AD+\\bar{A}B$",
+      "optD": "$(C+D)(\\bar{C}+D)+(A+B)$"
+    },
+    {
+      "number": 9,
+      "page": 1,
+      "originalLabel": "9",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.14.4",
+          "page": 397,
+          "answerKeyPage": 468,
+          "answer": "C",
+          "question": "1.9",
+          "url": "https://gateoverflow.in/1462/gate-cse-1999-question-1-9"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1462/gate-cse-1999-question-1-9",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "text": "Listed below are some operating system abstractions (in the left column) and the hardware components (in the right column)\n$\\small \\begin{array}{cl|cl}\\hline \\text{(A)}& \\text{Thread} & \\text{1.}& \\text{Interrupt} \\\\\\hline \\text{(B)}& \\text{Virtual address space} & \\text{2.}& \\text{Memory} \\\\\\hline \\text{(C)} &\\text{File system} & \\text{3.} &\\text{CPU} \\\\\\hline \\text{(D)} &\\text{Signal} & \\text{4.}& \\text{Disk} \\\\\\hline \\end{array}$",
+      "optA": "- 2 (B) - 4 (C) - 3 (D) - 1",
+      "optB": "- 1 (B) - 2 (C) - 3 (D) - 4",
+      "optC": "- 3 (B) - 2 (C) - 4 (D) - 1",
+      "optD": "- 4 (B) - 1 (C) - 2 (D) - 3",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 10,
+      "page": 2,
+      "originalLabel": "10",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.8.5",
+          "page": 388,
+          "answerKeyPage": 468,
+          "answer": "B",
+          "question": "1.10",
+          "url": "https://gateoverflow.in/1463/gate-cse-1999-question-1-10"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1463/gate-cse-1999-question-1-10",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Which of the following disk scheduling strategies is likely to give the best throughput?",
+      "optA": "Farthest cylinder next",
+      "optB": "Nearest cylinder next",
+      "optC": "First come first served",
+      "optD": "Elevator algorithm",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 11,
+      "page": 2,
+      "originalLabel": "11",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.19.1",
+          "page": 400,
+          "answerKeyPage": 468,
+          "answer": "A",
+          "question": "1.11, UGCNET-Dec2015-II: 44",
+          "url": "https://gateoverflow.in/1464/gate-cse-1999-question-1-11-ugcnet-dec2015-ii-44"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1464/gate-cse-1999-question-1-11-ugcnet-dec2015-ii-44",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A)",
+      "answerStatus": "keyed",
+      "text": "System calls are usually invoked by using",
+      "optA": "a software interrupt",
+      "optB": "polling",
+      "optC": "an indirect jump",
+      "optD": "a privileged instruction",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 12,
+      "page": 2,
+      "originalLabel": "12",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.40.8",
+          "page": 100,
+          "answerKeyPage": 115,
+          "answer": "B",
+          "question": "1.12",
+          "url": "https://gateoverflow.in/1465/gate-cse-1999-question-1-12"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1465/gate-cse-1999-question-1-12",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "A sorting technique is called stable if",
+      "optA": "it takes $O (n \\log n)$ time",
+      "optB": "it maintains the relative order of occurrence of non-distinct elements",
+      "optC": "it uses divide and conquer paradigm",
+      "optD": "it takes O(n) space",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 13,
+      "page": 2,
+      "originalLabel": "13",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.43.4",
+          "page": 105,
+          "answerKeyPage": 115,
+          "answer": "D",
+          "question": "1.13",
+          "url": "https://gateoverflow.in/1466/gate-cse-1999-question-1-13"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1466/gate-cse-1999-question-1-13",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "Suppose we want to arrange the n numbers stored in any array such that all negative values occur before all positive ones. Minimum number of exchanges required in the worst case is",
+      "optA": "n-1",
+      "optB": "n",
+      "optC": "n+1",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 14,
+      "page": 2,
+      "originalLabel": "14",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.29.1",
+          "page": 70,
+          "answerKeyPage": 115,
+          "answer": "B",
+          "question": "1.14, ISRO2015-42",
+          "url": "https://gateoverflow.in/1467/gate-cse-1999-question-1-14-isro2015-42"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1467/gate-cse-1999-question-1-14-isro2015-42",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "If one uses straight two-way merge sort algorithm to sort the following elements in ascending order:\n\n     20, 47, 15, 8, 9, 4, 40, 30, 12, 17\n\nthen the order of these elements after second pass of the algorithm is:",
+      "optA": "8, 9, 15, 20, 47, 4, 12, 17, 30, 40",
+      "optB": "8, 15, 20, 47, 4, 9, 30, 40, 12, 17",
+      "optC": "15, 20, 47, 4, 8, 9, 12, 30, 40, 17",
+      "optD": "4, 8, 9, 15, 20, 47, 12, 17, 30, 40",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 15,
+      "page": 2,
+      "originalLabel": "15",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.5.11",
+          "page": 45,
+          "answerKeyPage": 55,
+          "answer": "D",
+          "question": "1.15",
+          "url": "https://gateoverflow.in/1468/gate-cse-1999-question-1-15"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1468/gate-cse-1999-question-1-15",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "The number of articulation points of the following graph is\n[IMG_1]",
+      "code": "",
+      "optA": "[MATH_2]",
+      "optB": "[MATH_3]",
+      "optC": "[MATH_4]",
+      "optD": "[MATH_5]",
+      "diagram": "r15-001,r15-002,r15-003,r15-004,r15-005",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 16,
+      "page": 2,
+      "originalLabel": "16",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.43.5",
+          "page": 105,
+          "answerKeyPage": 115,
+          "answer": "A",
+          "question": "1.16",
+          "url": "https://gateoverflow.in/1469/gate-cse-1999-question-1-16"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1469/gate-cse-1999-question-1-16",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A)",
+      "answerStatus": "keyed",
+      "text": "If n is a power of 2, then the minimum number of multiplications needed to compute $a^n$ is",
+      "optA": "$\\log_2 n$",
+      "optB": "$\\sqrt n$",
+      "optC": "n-1",
+      "optD": "n",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 17,
+      "page": 2,
+      "originalLabel": "17",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.22.7",
+          "page": 167,
+          "answerKeyPage": 188,
+          "answer": "B",
+          "question": "1.17",
+          "url": "https://gateoverflow.in/1470/gate-cse-1999-question-1-17"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1470/gate-cse-1999-question-1-17",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Which of the following is the most powerful parsing method?",
+      "optA": "LL (1)",
+      "optB": "Canonical LR",
+      "optC": "SLR",
+      "optD": "LALR",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 18,
+      "page": 2,
+      "originalLabel": "18",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.18.9",
+          "page": 225,
+          "answerKeyPage": 273,
+          "answer": "B",
+          "question": "1.18, ISRO2016-53",
+          "url": "https://gateoverflow.in/1471/gate-cse-1999-question-1-18-isro2016-53"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1471/gate-cse-1999-question-1-18-isro2016-53",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Consider the join of a relation R with a relation S. If R has m tuples and S has n tuples then the maximum and minimum sizes of the join respectively are",
+      "optA": "m+n and 0",
+      "optB": "mn and 0",
+      "optC": "m+n and |m-n|",
+      "optD": "mn and m+n",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 19,
+      "page": 2,
+      "originalLabel": "19",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.19.3",
+          "page": 234,
+          "answerKeyPage": 273,
+          "answer": "C",
+          "question": "1.19",
+          "url": "https://gateoverflow.in/1472/gate-cse-1999-question-1-19"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1472/gate-cse-1999-question-1-19",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "text": "The relational algebra expression equivalent to the following tuple calculus expression: \n\r\n$\\left\\{t \\mid t \\in r \\land \\left(t[A] = 10 \\land t[B]=20\\right)\\right\\}$ is",
+      "optA": "$\\sigma_{(A=10 \\lor B=20)} (r)$",
+      "optB": "$\\sigma_{(A=10)} (r) \\cup \\sigma_{(B=20)} (r)$",
+      "optC": "$\\sigma_{(A=10)} (r) \\cap \\sigma_{(B=20)} (r)$",
+      "optD": "$\\sigma_{(A=10)} (r) - \\sigma_{(B=20)} (r)$",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 20,
+      "page": 2,
+      "originalLabel": "20",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.5.3",
+          "page": 296,
+          "answerKeyPage": 361,
+          "answer": "B",
+          "question": "1.20",
+          "url": "https://gateoverflow.in/1473/gate-cse-1999-question-1-20"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1473/gate-cse-1999-question-1-20",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Booth's coding in 8 bits for the decimal number -57 is:",
+      "optA": "0-100+1000",
+      "optB": "0-100+100-1",
+      "optC": "0-1+100-10+1",
+      "optD": "00-10+100-1",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 21,
+      "page": 3,
+      "originalLabel": "21",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.2.1",
+          "page": 289,
+          "answerKeyPage": 361,
+          "answer": "B",
+          "question": "1.21",
+          "url": "https://gateoverflow.in/1474/gate-cse-1999-question-1-21"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1474/gate-cse-1999-question-1-21",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "The maximum gate delay for any output to appear in an array multiplier for multiplying two [MATH_1] bit numbers is",
+      "code": "",
+      "optA": "[MATH_2]",
+      "optB": "[MATH_3]",
+      "optC": "[MATH_4]",
+      "optD": "[MATH_5]",
+      "diagram": "r21-001,r21-002,r21-003,r21-004,r21-005",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 22,
+      "page": 3,
+      "originalLabel": "22",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.5.9",
+          "page": 36,
+          "answerKeyPage": 93,
+          "answer": "B",
+          "question": "1.22",
+          "url": "https://gateoverflow.in/1475/gate-cse-1999-question-1-22"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1475/gate-cse-1999-question-1-22",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "The maximum gate delay for any output to appear in an array multiplier for multiplying two n bit numbers is",
+      "optA": "$O(n^2)$",
+      "optB": "O(n)",
+      "optC": "$O(\\log n)$",
+      "optD": "O(1)",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 23,
+      "page": 3,
+      "originalLabel": "23",
+      "questionType": "MCQ",
+      "gateOverflowUrl": "https://gateoverflow.in/1476/gate-cse-1999-question-1-23",
+      "answerBasis": "GATE Overflow discussion key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "The Newton-Raphson method is to be used to find the root of the equation $f(x)=0$ where $x_o$ is the initial approximation and $f'$ is the derivative of $f$. The method converges",
+      "optA": "always",
+      "optB": "only if $f$ is a polynomial",
+      "optC": "only if $f(x_o) \\lt 0$",
+      "optD": "none of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 24,
+      "page": 3,
+      "originalLabel": "24",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.6.13",
+          "page": 197,
+          "answerKeyPage": 273,
+          "answer": "B",
+          "question": "1.24",
+          "url": "https://gateoverflow.in/1477/gate-cse-1999-question-1-24"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1477/gate-cse-1999-question-1-24",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Let R = (A, B, C, D, E, F) be a relation scheme with the following dependencies $C \\rightarrow F, E \\rightarrow A, EC \\rightarrow D, A \\rightarrow B$. Which one of the following is a key for R?",
+      "optA": "CD",
+      "optB": "EC",
+      "optC": "AE",
+      "optD": "AC",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 25,
+      "page": 3,
+      "originalLabel": "25",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.2.5",
+          "page": 183,
+          "answerKeyPage": 272,
+          "answer": "B",
+          "question": "1.25",
+          "url": "https://gateoverflow.in/1478/gate-cse-1999-question-1-25"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1478/gate-cse-1999-question-1-25",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Which of the following is correct?",
+      "optA": "B-trees are for storing data on disk and $B^+$ trees are for main memory.",
+      "optB": "Range queries are faster on $B^+$ trees.",
+      "optC": "B-trees are for primary indexes and $B^+$ trees are for secondary indexes.",
+      "optD": "The height of a $B^+$ tree is independent of the number of records.",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "1",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 26,
+      "page": 3,
+      "originalLabel": "26",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "7.10.2",
+          "page": 212,
+          "answerKeyPage": 227,
+          "answer": "C",
+          "question": "2.1",
+          "url": "https://gateoverflow.in/1479/gate-cse-1999-question-2-1"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1479/gate-cse-1999-question-2-1",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "text": "Consider two events $E_1$ and $E_0$ such that probability of $E_1, P_r[E_1]=\\frac{1}{2}$, probability of $E_2, P_r[E_{2}]=\\frac{1}{3}$, and probability of $E_1$, and $E_2, P_r[E_1 \\:\\text{and}\\: E_2] = \\frac{1}{5}$. Which of the following statements is/are true?",
+      "optA": "$P_r[E_1\\: \\text{or} \\:E_2] \\text{ is } \\frac{2}{3}$",
+      "optB": "Events $E_1$ and $E_2$ are independent",
+      "optC": "Events $E_1$ and $E_2$ are not independent",
+      "optD": "$P_r \\left[{E_1}\\mid{E_2} \\right] = \\frac{4}{5}$",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 27,
+      "page": 3,
+      "originalLabel": "27",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "1.2.4",
+          "page": 22,
+          "answerKeyPage": 30,
+          "answer": "D",
+          "question": "2.2",
+          "url": "https://gateoverflow.in/1480/gate-cse-1999-question-2-2"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1480/gate-cse-1999-question-2-2",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "Two girls have picked 10 roses, 15 sunflowers and 15 daffodils. What is the number of ways they can divide the flowers among themselves?",
+      "optA": "1638",
+      "optB": "2100",
+      "optC": "2640",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 28,
+      "page": 3,
+      "originalLabel": "28",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.12.18",
+          "page": 116,
+          "answerKeyPage": 126,
+          "answer": "A;C",
+          "question": "2.3",
+          "url": "https://gateoverflow.in/1481/gate-cse-1999-question-2-3"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1481/gate-cse-1999-question-2-3",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A) / (C)",
+      "answerStatus": "keyed",
+      "text": "Let L be a set with a relation R which is transitive, anti-symmetric and reflexive and for any two elements  $a, b \\in L$, let the least upper bound $lub (a, b)$ and the greatest lower bound $glb (a, b)$ exist. Which of the following is/are true?",
+      "optA": "L is a poset",
+      "optB": "L is a Boolean algebra",
+      "optC": "L is a lattice",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A",
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 29,
+      "page": 3,
+      "originalLabel": "29",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.9.5",
+          "page": 365,
+          "answerKeyPage": 402,
+          "answer": "A;C",
+          "question": "2.4",
+          "url": "https://gateoverflow.in/1482/gate-cse-1999-question-2-4"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1482/gate-cse-1999-question-2-4",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A) / (C)",
+      "answerStatus": "keyed",
+      "text": "If L1 is context free language and L2 is a regular language which of the following is/are false?",
+      "optA": "L1-L2 is not context free",
+      "optB": "$L1 \\cap L2$ is context free",
+      "optC": "$\\sim L1$ is context free",
+      "optD": "$\\sim L2$ is regular",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A",
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 30,
+      "page": 3,
+      "originalLabel": "30",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "5.10.1",
+          "page": 298,
+          "answerKeyPage": 319,
+          "answer": "B",
+          "question": "2.5",
+          "url": "https://gateoverflow.in/1483/gate-cse-1999-question-2-5"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1483/gate-cse-1999-question-2-5",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Given the programming constructs\n\r\nI. assignment\n\r\nII. for loops where the loop parameter cannot be changed within the loop\n\r\nIII. if-then-else\n\r\nIV. forward go to\n\r\nV. arbitrary go to\n\r\nVI. non-recursive procedure call\n\r\nVII. recursive procedure/function call\n\r\nVIII. repeat loop,\n\r\nwhich constructs will you not include in a programming language such that it should be possible to program the terminates (i.e., halting) function in the same programming language",
+      "optA": "(II), (III), (IV)",
+      "optB": "(V), (VII), (VIII)",
+      "optC": "(VI), (VII), (VIII)",
+      "optD": "(III), (VII), (VIII)",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 31,
+      "page": 4,
+      "originalLabel": "31",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.25.2",
+          "page": 262,
+          "answerKeyPage": 274,
+          "answer": "D",
+          "question": "2.6",
+          "url": "https://gateoverflow.in/1484/gate-cse-1999-question-2-6"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1484/gate-cse-1999-question-2-6",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "For the schedule given below, which of the following is correct:\n$\\begin{array}{lll} \\text{1} & \\text{Read A} & \\text{} \\\\ \\text{2} & \\text{} & \\text{Read B} \\\\ \\text{3} & \\text{Write A} & \\text{} \\\\ \\text{4} & \\text{} & \\text{Read A} \\\\ \\text{5} & \\text{} & \\text{Write A} \\\\ \\text{6} & \\text{} & \\text{Write B} \\\\ \\text{7} & \\text{Read B} & \\text{} \\\\ \\text{8} & \\text{Write B} & \\text{} \\\\\\end{array}$",
+      "optA": "This schedule is serializable and can occur in a scheme using 2PL protocol",
+      "optB": "This schedule is serializable but cannot occur in a scheme using 2PL protocol",
+      "optC": "This schedule is not serializable but can occur in a scheme using 2PL protocol",
+      "optD": "This schedule is not serializable and cannot occur in a scheme using 2PL protocol",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 32,
+      "page": 4,
+      "originalLabel": "32",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.6.14",
+          "page": 198,
+          "answerKeyPage": 273,
+          "answer": "D",
+          "question": "2.7, UGCNET-June2014-III: 25",
+          "url": "https://gateoverflow.in/1485/gate-cse-1999-question-2-7-ugcnet-june2014-iii-25"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1485/gate-cse-1999-question-2-7-ugcnet-june2014-iii-25",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "Consider the schema $R=(S,T, U, V)$ and the dependencies $S \\rightarrow T, T \\rightarrow U, U \\rightarrow V$ and $V \\rightarrow S$. Let $R = (R1\\text{ and } R2)$ be a decomposition such that $R1 \\cap R2 \\neq \\phi$. The decomposition is",
+      "optA": "not in 2NF",
+      "optB": "in 2NF but not 3NF",
+      "optC": "in 3NF but not in 2NF",
+      "optD": "in both 2NF and 3NF",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 33,
+      "page": 4,
+      "originalLabel": "33",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.8.16",
+          "page": 306,
+          "answerKeyPage": 362,
+          "answer": "B",
+          "question": "2.8",
+          "url": "https://gateoverflow.in/1486/gate-cse-1999-question-2-8"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1486/gate-cse-1999-question-2-8",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Consider the circuit shown below. In a certain steady state, the line [MATH_4] is at [MATH_5]. What are the possible values\nof [MATH_1] and [MATH_2] in this state?\n[IMG_3]",
+      "code": "",
+      "optA": "[MATH_6] [MATH_7] [MATH_8] [MATH_9]",
+      "optB": "[MATH_10] [MATH_11] [MATH_12] [MATH_13]",
+      "optC": "[MATH_14] [MATH_15] [MATH_16] [MATH_17]",
+      "optD": "[MATH_18] [MATH_19] [MATH_20] [MATH_21]",
+      "diagram": "r33-001,r33-002,r33-003,r33-004,r33-005,r33-006,r33-007,r33-008,r33-009,r33-010,r33-011,r33-012,r33-013,r33-014,r33-015,r33-016,r33-017,r33-018,r33-019,r33-020,r33-021",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 34,
+      "page": 4,
+      "originalLabel": "34",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.19.5",
+          "page": 329,
+          "answerKeyPage": 362,
+          "answer": "B;C",
+          "question": "2.9",
+          "url": "https://gateoverflow.in/1487/gate-cse-1999-question-2-9"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1487/gate-cse-1999-question-2-9",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B) / (C)",
+      "answerStatus": "keyed",
+      "text": "Which of the following sets of component(s) is/are sufficient to implement any arbitrary Boolean function?",
+      "optA": "XOR gates, NOT gates",
+      "optB": "2 to 1 multiplexers",
+      "optC": "AND gates, XOR gates",
+      "optD": "Three-input gates that output (A.B)+C for the inputs A,B and C.",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B",
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 35,
+      "page": 4,
+      "originalLabel": "35",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.33.11",
+          "page": 461,
+          "answerKeyPage": 469,
+          "answer": "A;C",
+          "question": "2.10",
+          "url": "https://gateoverflow.in/1488/gate-cse-1999-question-2-10"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1488/gate-cse-1999-question-2-10",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A) / (C)",
+      "answerStatus": "keyed",
+      "text": "A multi-user, multi-processing operating system cannot be implemented on hardware that does not support",
+      "optA": "Address translation",
+      "optB": "DMA for disk transfer",
+      "optC": "At least two modes of CPU execution (privileged and non-privileged)",
+      "optD": "Demand paging",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A",
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 36,
+      "page": 4,
+      "originalLabel": "36",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.33.12",
+          "page": 461,
+          "answerKeyPage": 469,
+          "answer": "B;D",
+          "question": "2.11",
+          "url": "https://gateoverflow.in/1489/gate-cse-1999-question-2-11"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1489/gate-cse-1999-question-2-11",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B) / (D)",
+      "answerStatus": "keyed",
+      "text": "Which of the following is/are advantage(s) of virtual memory?",
+      "optA": "Faster access to memory on an average.",
+      "optB": "Processes can be given protected address spaces.",
+      "optC": "Linker can assign addresses independent of where the program will be loaded in physical memory.",
+      "optD": "Program larger than the physical memory size can be run.",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B",
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 37,
+      "page": 4,
+      "originalLabel": "37",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.3.1",
+          "page": 378,
+          "answerKeyPage": 467,
+          "answer": "C",
+          "question": "2.12",
+          "url": "https://gateoverflow.in/1490/gate-cse-1999-question-2-12"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1490/gate-cse-1999-question-2-12",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "text": "Which of the following actions is/are typically not performed by the operating system when switching context from process A to process B?",
+      "optA": "Saving current register values and restoring saved register values for process B.",
+      "optB": "Changing address translation tables.",
+      "optC": "Swapping out the memory image of process A to the disk.",
+      "optD": "Invalidating the translation look-aside buffer.",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 38,
+      "page": 4,
+      "originalLabel": "38",
+      "questionType": "MCQ",
+      "gateOverflowUrl": "https://gateoverflow.in/1491/gate-cse-1999-question-2-13",
+      "answerBasis": "Worked against the printed question",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "referenceAnswer": "With dynamic scope, the first call to show reads the outer x (0.25). The call inside small resolves x to its active local variable (0.125).",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A",
+      "text": "The language uses dynamic scoping. What does the following program print?",
+      "code": "var x: real;\nprocedure show;\nbegin print(x) end;\nprocedure small;\nvar x: real;\nbegin x := 0.125; show end;\nbegin\n  x := 0.25;\n  show;\n  small\nend.",
+      "diagram": "",
+      "optA": "0.125 0.125",
+      "optB": "0.25 0.25",
+      "optC": "0.25 0.125",
+      "optD": "0.125 0.25",
+      "transcriptionSource": "Printed question, reviewed transcription"
+    },
+    {
+      "number": 39,
+      "page": 5,
+      "originalLabel": "39",
+      "questionType": "MCQ",
+      "gateOverflowUrl": "https://gateoverflow.in/1492/gate-cse-1999-question-2-14",
+      "answerBasis": "Worked against the printed question",
+      "answer": "(A)",
+      "answerStatus": "keyed",
+      "referenceAnswer": "In the fixed-format Fortran of the question, blanks have no significance here. The period gives an assignment, with three tokens: DO10I, =, and 1.25.",
+      "text": "The number of tokens in the FORTRAN statement DO 10 I = 1.25 is",
+      "optA": "3",
+      "optB": "4",
+      "optC": "5",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 40,
+      "page": 5,
+      "originalLabel": "40",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.12.17",
+          "page": 137,
+          "answerKeyPage": 187,
+          "answer": "C",
+          "question": "2.15",
+          "url": "https://gateoverflow.in/1493/gate-cse-1999-question-2-15"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1493/gate-cse-1999-question-2-15",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(C)",
+      "answerStatus": "keyed",
+      "text": "A grammar that is both left and right recursive for a non-terminal, is",
+      "optA": "Ambiguous",
+      "optB": "Unambiguous",
+      "optC": "Information is not sufficient to decide whether it is ambiguous or unambiguous",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 41,
+      "page": 5,
+      "originalLabel": "41",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.1.4",
+          "page": 288,
+          "answerKeyPage": 361,
+          "answer": "B",
+          "question": "2.16",
+          "url": "https://gateoverflow.in/1494/gate-cse-1999-question-2-16"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1494/gate-cse-1999-question-2-16",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "The number of full and half-adders required to add 16-bit numbers is",
+      "optA": "8 half-adders, 8 full-adders",
+      "optB": "1 half-adder, 15 full-adders",
+      "optC": "16 half-adders, 0 full-adders",
+      "optD": "4 half-adders, 12 full-adders",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 42,
+      "page": 5,
+      "originalLabel": "42",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "4.28.13",
+          "page": 350,
+          "answerKeyPage": 363,
+          "answer": "A;C",
+          "question": "2.17",
+          "url": "https://gateoverflow.in/1495/gate-cse-1999-question-2-17"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1495/gate-cse-1999-question-2-17",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A) / (C)",
+      "answerStatus": "keyed",
+      "text": "Zero has two representations in:",
+      "optA": "Sign-magnitude",
+      "optB": "2's  complement",
+      "optC": "1's  complement",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A",
+        "C"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 43,
+      "page": 5,
+      "originalLabel": "43",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.7.10",
+          "page": 383,
+          "answerKeyPage": 468,
+          "answer": "D",
+          "question": "2-18, ISRO2008-46",
+          "url": "https://gateoverflow.in/1496/gate-cse-1999-question-2-18-isro2008-46"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1496/gate-cse-1999-question-2-18-isro2008-46",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "Raid configurations of the disks are used to provide",
+      "optA": "Fault-tolerance",
+      "optB": "High speed",
+      "optC": "High data density",
+      "optD": "& (B)",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 44,
+      "page": 5,
+      "originalLabel": "44",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.23.4",
+          "page": 77,
+          "answerKeyPage": 94,
+          "answer": "B",
+          "question": "2.19",
+          "url": "https://gateoverflow.in/1497/gate-cse-1999-question-2-19"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1497/gate-cse-1999-question-2-19",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(B)",
+      "answerStatus": "keyed",
+      "text": "Arrange the following configuration for CPU in decreasing order of operating speeds:\n\nHard wired control, Vertical microprogramming, Horizontal microprogramming.",
+      "optA": "Hard wired control, Vertical microprogramming, Horizontal microprogramming.",
+      "optB": "Hard wired control, Horizontal microprogramming, Vertical microprogramming.",
+      "optC": "Horizontal microprogramming, Vertical microprogramming, Hard wired control.",
+      "optD": "Vertical microprogramming, Horizontal microprogramming, Hard wired control.",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "B"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 45,
+      "page": 5,
+      "originalLabel": "45",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.19.1",
+          "page": 51,
+          "answerKeyPage": 114,
+          "answer": "A",
+          "question": "2.20",
+          "url": "https://gateoverflow.in/466/gate-cse-1999-question-2-20"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/466/gate-cse-1999-question-2-20",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A)",
+      "answerStatus": "keyed",
+      "text": "The minimum number of record movements required to merge five files A (with 10 records), B (with 20 records), C (with 15 records), D (with 5 records) and E (with 25 records) is:",
+      "optA": "165",
+      "optB": "90",
+      "optC": "75",
+      "optD": "65",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 46,
+      "page": 5,
+      "originalLabel": "46",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.3.3",
+          "page": 27,
+          "answerKeyPage": 114,
+          "answer": "X",
+          "question": "2.21",
+          "url": "https://gateoverflow.in/1498/gate-cse-1999-question-2-21"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1498/gate-cse-1999-question-2-21",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "No keyed option",
+      "answerStatus": "disputed",
+      "sourceNote": "GATE Overflow records X for this question.",
+      "text": "If $T_1 = O(1)$, give the correct matching for the following pairs:\n\n$\\begin{array}{l|l}\\hline \\text{(M) }T_n = T_{n-1} + n & \\text{(U) }T_n = O(n) \\\\\\hline \\text{(N) }T_n = T_{n/2} + n & \\text{(V) }T_n = O(n \\log n) \\\\\\hline \\text{(O) }T_n = T_{n/2} + n \\log n & \\text{(W) }T_n = O(n^2) \\\\\\hline \\text{(P) }T_n = T_{n-1} + \\log n & \\text{(X) }T_n = O(\\log^2 n) \\\\\\hline \\end{array}$",
+      "optA": "$\\text{M-W, N-V, O-U, P-X}$",
+      "optB": "$\\text{M-W, N-U, O-X, P-V}$",
+      "optC": "$\\text{M-V, N-W, O-X, P-U}$",
+      "optD": "$\\text{M-W, N-U, O-V, P-V}$",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [],
+      "manualReview": true,
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 47,
+      "page": 5,
+      "originalLabel": "47",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.4.1",
+          "page": 34,
+          "answerKeyPage": 93,
+          "answer": "A;B;C;D",
+          "question": "2.22",
+          "url": "https://gateoverflow.in/1499/gate-cse-1999-question-2-22"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1499/gate-cse-1999-question-2-22",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A) / (B) / (C) / (D)",
+      "answerStatus": "keyed",
+      "text": "The main difference(s) between a CISC and a RISC processor is/are that a RISC processor typically:\n\r\na) has fewer instructions\n\r\nb) has fewer addressing modes\n\r\nc) has more registers\n\r\nd) is easier to implement using hardwired control logic",
+      "optA": "a and b",
+      "optB": "b and c",
+      "optC": "a and d",
+      "optD": "a, b, c and d",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 48,
+      "page": 5,
+      "originalLabel": "48",
+      "questionType": "MSQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.1.7",
+          "page": 29,
+          "answerKeyPage": 93,
+          "answer": "A;B;C;D",
+          "question": "2.23",
+          "url": "https://gateoverflow.in/1500/gate-cse-1999-question-2-23"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1500/gate-cse-1999-question-2-23",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(A) / (B) / (C) / (D)",
+      "answerStatus": "keyed",
+      "text": "A certain processor supports only the immediate and the direct addressing modes. Which of the following programming language features cannot be implemented on this processor?\n\na) Pointers\n\nb) Arrays\n\nc) Records\n\nd) Recursive procedures with local variables",
+      "optA": "Only a",
+      "optB": "a and b",
+      "optC": "c and d",
+      "optD": "a, b, c and d",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 49,
+      "page": 5,
+      "originalLabel": "49",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.23.10",
+          "page": 59,
+          "answerKeyPage": 115,
+          "answer": "D",
+          "question": "2.24",
+          "url": "https://gateoverflow.in/1501/gate-cse-1999-question-2-24"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1501/gate-cse-1999-question-2-24",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "Consider the following [MATH_1] function definition\n[CODE]\nThe functional Trial:",
+      "code": "int Trial (int a, int b, int c)\n{\nif ((a>=b) && (c<b)) return b;\nelse if (a>=b) return Trial(a, c, b);\nelse return Trial(b, a, c);\n}",
+      "optA": "Finds the maximum of [MATH_2], [MATH_3], and [MATH_4]",
+      "optB": "Finds the minimum of [MATH_5], [MATH_6], and [MATH_7]",
+      "optC": "Finds the middle number of [MATH_8], [MATH_9], [MATH_10]",
+      "optD": "None of the above",
+      "diagram": "r49-001,r49-002,r49-003,r49-004,r49-005,r49-006,r49-007,r49-008,r49-009,r49-010",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 50,
+      "page": 6,
+      "originalLabel": "50",
+      "questionType": "MCQ",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.8",
+          "page": 240,
+          "answerKeyPage": 273,
+          "answer": "D",
+          "question": "2.25",
+          "url": "https://gateoverflow.in/1502/gate-cse-1999-question-2-25"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1502/gate-cse-1999-question-2-25",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "(D)",
+      "answerStatus": "keyed",
+      "text": "Which of the following is/are correct?",
+      "optA": "An SQL query automatically eliminates duplicates",
+      "optB": "An SQL query will not work if there are no indexes on the relations",
+      "optC": "SQL permits attribute names to be repeated in the same relation",
+      "optD": "None of the above",
+      "code": "",
+      "transcriptionSource": "Structured transcription",
+      "correctOptions": [
+        "D"
+      ],
+      "marks": "2",
+      "sectionName": "Section A"
+    },
+    {
+      "number": 51,
+      "page": 6,
+      "originalLabel": "51",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.12.19",
+          "page": 117,
+          "answerKeyPage": 126,
+          "answer": "N/A",
+          "question": "3",
+          "url": "https://gateoverflow.in/1522/gate-cse-1999-question-3"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1522/gate-cse-1999-question-3",
+      "answerStatus": "reference",
+      "text": "a. Mr. X claims the following:\nIf a relation R is both symmetric and transitive, then R is reflexive. For this, Mr. X offers the following proof:\n\"From xRy, using symmetry we get yRx. Now because R is transitive xRy and yRx together imply xRx.\nTherefore, R is reflexive\".\nb. Give an example of a relation R which is symmetric and transitive but not reflexive.",
+      "code": "",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5",
+      "diagram": ""
+    },
+    {
+      "number": 52,
+      "page": 6,
+      "originalLabel": "52",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "4.4.12",
+          "page": 102,
+          "answerKeyPage": 126,
+          "answer": "N/A",
+          "question": "4",
+          "url": "https://gateoverflow.in/1503/gate-cse-1999-question-4"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1503/gate-cse-1999-question-4",
+      "answerStatus": "reference",
+      "text": "Let [MATH_1] be a finite group and [MATH_4] be a subgroup of [MATH_10]. For [MATH_11] [MATH_12] [MATH_14], define [MATH_17] [MATH_20] [MATH_21] [MATH_23] [MATH_24] [MATH_25] [MATH_26].\na. Show that [MATH_2] [MATH_3] [MATH_5]\nb. Show that for every pair of elements [MATH_6] [MATH_8] [MATH_9], either [MATH_13] [MATH_15] [MATH_16] or [MATH_18] and [MATH_22] are disjoint.\nc. Use the above to argue that the order of [MATH_7] must divide the order of [MATH_19]",
+      "code": "",
+      "diagram": "r52-001,r52-002,r52-003,r52-004,r52-005,r52-006,r52-007,r52-008,r52-009,r52-010,r52-011,r52-012,r52-013,r52-014,r52-015,r52-016,r52-017,r52-018,r52-019,r52-020,r52-021,r52-022,r52-023,r52-024,r52-025,r52-026",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 53,
+      "page": 6,
+      "originalLabel": "53",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "2.5.12",
+          "page": 46,
+          "answerKeyPage": 55,
+          "answer": "N/A",
+          "question": "5",
+          "url": "https://gateoverflow.in/1504/gate-cse-1999-question-5"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1504/gate-cse-1999-question-5",
+      "answerStatus": "reference",
+      "text": "Let [MATH_1] be a connected, undirected graph. A cut in [MATH_9] is a set of edges whose removal results in [MATH_12] being\nbroken into two or more components, which are not connected with each other. The size of a cut is called its\ncardinality. A min-cut of [MATH_3] is a cut in [MATH_5] of minimum cardinality. Consider the following graph:\n[IMG_6]\na. Which of the following sets of edges is a cut?\ni. [MATH_8]\nii. [MATH_4]\nb. What is cardinality of min-cut in this graph?\nc. Prove that if a connected undirected graph [MATH_7] with [MATH_10] vertices has a min-cut of cardinality [MATH_11], then [MATH_13] has at least\n[MATH_2] edges.",
+      "code": "",
+      "diagram": "t53-001,t53-002,t53-003,t53-004,t53-005,t53-006,t53-007,t53-008,t53-009,t53-010,t53-011,t53-012,t53-013",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 54,
+      "page": 6,
+      "originalLabel": "54",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.20.8",
+          "page": 395,
+          "answerKeyPage": 403,
+          "answer": "N/A",
+          "question": "6",
+          "url": "https://gateoverflow.in/1505/gate-cse-1999-question-6"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1505/gate-cse-1999-question-6",
+      "answerStatus": "reference",
+      "text": "A. Given that [MATH_1] is regular and [MATH_3] is regular, does it follow that [MATH_4] is necessarily regular? Justify your answer.\nB. Given two finite automata [MATH_2], outline an algorithm to decide if [MATH_5] [MATH_6] [MATH_7]. (note: strict subset)",
+      "code": "",
+      "diagram": "r54-001,r54-002,r54-003,r54-004,r54-005,r54-006,r54-007",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 55,
+      "page": 6,
+      "originalLabel": "55",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.3.7",
+          "page": 334,
+          "answerKeyPage": 402,
+          "answer": "N/A",
+          "question": "7",
+          "url": "https://gateoverflow.in/1506/gate-cse-1999-question-7"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1506/gate-cse-1999-question-7",
+      "answerStatus": "reference",
+      "text": "Show that the language\n[IMG_4]\nis not context free. [MATH_1] is not [MATH_2] or [MATH_3].",
+      "code": "",
+      "diagram": "r55-001,r55-002,r55-003,r55-004",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 56,
+      "page": 7,
+      "originalLabel": "56",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.40.9",
+          "page": 100,
+          "answerKeyPage": 115,
+          "answer": "N/A",
+          "question": "8",
+          "url": "https://gateoverflow.in/1507/gate-cse-1999-question-8"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1507/gate-cse-1999-question-8",
+      "answerStatus": "reference",
+      "text": "Let [MATH_1] be an [MATH_2] [MATH_3] matrix such that the elements in each row and each column are arranged in ascending\nst nd rd\norder. Draw a decision tree, which finds [MATH_4] , [MATH_5]  and [MATH_6]  smallest elements in minimum number of\ncomparisons.",
+      "code": "",
+      "diagram": "r56-001,r56-002,r56-003,r56-004,r56-005,r56-006",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 57,
+      "page": 7,
+      "originalLabel": "57",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowUrl": "https://gateoverflow.in/1508/gate-cse-1999-question-9",
+      "answerStatus": "worked",
+      "marks": "5",
+      "text": "Let the synthesized attribute val give the value of the binary number produced by S. For example, input 101.101 has S.val = 5.625. Write an S-attributed definition for the productions below.",
+      "code": "S -> L . L | L\nL -> L B | B\nB -> 0 | 1",
+      "diagram": "",
+      "referenceAnswer": "For B, set val to the bit. A one-bit L gets val=B.val and len=1. For L -> L1 B, set val=2*L1.val+B.val and len=L1.len+1. For S -> L1 . L2, set val=L1.val+L2.val/2^L2.len. For S -> L, copy L.val.",
+      "transcriptionSource": "Printed question, reviewed transcription"
+    },
+    {
+      "number": 58,
+      "page": 7,
+      "originalLabel": "58",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "6.5.9",
+          "page": 343,
+          "answerKeyPage": 402,
+          "answer": "N/A",
+          "question": "10",
+          "url": "https://gateoverflow.in/1509/gate-cse-1999-question-10"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1509/gate-cse-1999-question-10",
+      "answerStatus": "reference",
+      "text": "Suppose we have a function HALTS which when applied to any arbitrary function [MATH_3] and its arguments will\nsay TRUE if function [MATH_1] terminates for those arguments and FALSE otherwise. Example: Given the following\nfunction definition.\nFACTORIAL (N) = IF (N=0) THEN 1 ELSE N*FACTORIAL (N-1)\nThen HALTS (FACTORIAL, 4) = TRUE and HALTS (FACTORIAL, -5) = FALSE\nLet us define the function FUNNY (f) = IF HALTS (f) THEN not (f) ELSE TRUE\na. Show that FUNNY terminates for all functions [MATH_2].\nb. use (a) to prove (by contradiction) that it is not possible to have a function like HALTS which for arbitrary\nfunctions and inputs says whether it will terminate on that input or not.",
+      "code": "",
+      "diagram": "r58-001,r58-002,r58-003",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 59,
+      "page": 7,
+      "originalLabel": "59",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "1.43.6",
+          "page": 106,
+          "answerKeyPage": 115,
+          "answer": "N/A",
+          "question": "11a",
+          "url": "https://gateoverflow.in/1510/gate-cse-1999-question-11a"
+        },
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.10.9",
+          "page": 234,
+          "answerKeyPage": 254,
+          "answer": "N/A",
+          "question": "11b",
+          "url": "https://gateoverflow.in/93575/gate-cse-1999-question-11b"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1510/gate-cse-1999-question-11a",
+      "referenceLinks": [
+        "https://gateoverflow.in/93575/gate-cse-1999-question-11b"
+      ],
+      "answerStatus": "reference",
+      "text": "(a) Consider the following algorithms. Assume, procedure [MATH_1] and procedure [MATH_3] take [MATH_4] and [MATH_5] unit of\ntime respectively. Derive the time complexity of the algorithm in [MATH_2]-notation.\nalgorithm what (n)\nbegin\nif n = 1 then call A\nelse\nbegin\nwhat (n-1);\ncall B(n)\nend\nend.\n\n(b) Write a constant time algorithm to insert a node with data [MATH_6] just before the node with address [MATH_7] of a singly\nlinked list.",
+      "code": "",
+      "diagram": "r59-001,r59-002,r59-003,r59-004,r59-005,r59-006,r59-007",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 60,
+      "page": 7,
+      "originalLabel": "60",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "3.4.3",
+          "page": 203,
+          "answerKeyPage": 253,
+          "answer": "N/A",
+          "question": "12",
+          "url": "https://gateoverflow.in/1511/gate-cse-1999-question-12"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1511/gate-cse-1999-question-12",
+      "answerStatus": "reference",
+      "text": "A. In binary tree, a full node is defined to be a node with [MATH_2] children. Use induction on the height of the binary tree to\nprove that the number of full nodes plus one is equal to the number of leaves.\nB. Draw the min-heap that results from insertion of the following elements in order into an initially empty min-heap:\n[MATH_1]. Show the result after the deletion of the root of this heap.",
+      "code": "",
+      "diagram": "r60-001,r60-002",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 61,
+      "page": 7,
+      "originalLabel": "61",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.24.1",
+          "page": 80,
+          "answerKeyPage": 94,
+          "answer": "15",
+          "question": "13",
+          "url": "https://gateoverflow.in/1512/gate-cse-1999-question-13"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1512/gate-cse-1999-question-13",
+      "answerBasis": "GATE Overflow PDF key",
+      "answer": "15",
+      "answerStatus": "worked",
+      "text": "An instruction pipeline consists of [MATH_3] stages - Fetch [MATH_4], Decode field [MATH_5], Execute [MATH_6] and Result Write\n[MATH_1]. The [MATH_2] instructions in a certain instruction sequence need these stages for the different number of clock\ncycles as shown by the table below\n[IMG_7]\nFind the number of clock cycles needed to perform the [MATH_8] instructions.",
+      "code": "",
+      "diagram": "r61-001,r61-002,r61-003,r61-004,r61-005,r61-006,r61-007,r61-008",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 62,
+      "page": 7,
+      "originalLabel": "62",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume1.pdf",
+          "id": "3.3.16",
+          "page": 75,
+          "answerKeyPage": 81,
+          "answer": "N/A",
+          "question": "14",
+          "url": "https://gateoverflow.in/1513/gate-cse-1999-question-14"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1513/gate-cse-1999-question-14",
+      "answerStatus": "reference",
+      "text": "Show that the formula [MATH_2] [MATH_4] [MATH_5] [MATH_6] [MATH_7] [MATH_8] is not a tautology.\nLet [MATH_1] be a tautology and [MATH_3] any other formula. Prove that [MATH_9] is a tautology.",
+      "code": "",
+      "diagram": "r62-001,r62-002,r62-003,r62-004,r62-005,r62-006,r62-007,r62-008,r62-009",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 63,
+      "page": 8,
+      "originalLabel": "63",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume2.pdf",
+          "id": "2.21.10",
+          "page": 164,
+          "answerKeyPage": 188,
+          "answer": "N/A",
+          "question": "15",
+          "url": "https://gateoverflow.in/1514/gate-cse-1999-question-15"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1514/gate-cse-1999-question-15",
+      "answerStatus": "reference",
+      "text": "What will be the output of the following program assuming that parameter passing is\ni. call by value\nii. call by reference\niii. call by copy restore\nprocedure P{x, y, z};\nbegin\ny:y+1;\nz: x+x;\nend;\nbegin\na:= b:= 3;\nP(a+b, a, a);\nPrint(a);\nend",
+      "code": "",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5",
+      "diagram": ""
+    },
+    {
+      "number": 64,
+      "page": 8,
+      "originalLabel": "64",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowUrl": "https://gateoverflow.in/1515/gate-cse-1999-question-16",
+      "answerStatus": "worked",
+      "marks": "5",
+      "text": "During execution of this Pascal program skeleton, the active calls are sort, qsort(1,9), qsort(1,3), partition(1,3), and exchange(1,3). Show the run-time stack with access links after each activation.",
+      "code": "program sort(...);\n  var a, x, ...;\n  procedure readarray;\n    var i, ...;\n    begin ... end;\n  procedure exchange(...);\n    begin ... end;\n  procedure qsort(...);\n    var k, v, ...;\n    function partition(...): ...;\n      var i, j, ...;\n      begin ... end;\n    begin ... end;\n  begin ... end.",
+      "diagram": "",
+      "referenceAnswer": "Push the records in the given call order. Both qsort records and exchange have access links to sort, their lexical parent. Partition links to the second qsort record, the particular enclosing activation that called it.",
+      "transcriptionSource": "Printed question, reviewed transcription"
+    },
+    {
+      "number": 65,
+      "page": 8,
+      "originalLabel": "65",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "1.21.3",
+          "page": 68,
+          "answerKeyPage": 94,
+          "answer": "N/A",
+          "question": "17",
+          "url": "https://gateoverflow.in/1516/gate-cse-1999-question-17"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1516/gate-cse-1999-question-17",
+      "answerStatus": "reference",
+      "text": "Consider the following program fragment in the assembly language of a certain hypothetical processor. The\nprocessor has three general purpose registers [MATH_8] and [MATH_10]. The meanings of the instructions are shown\nby comments (starting with ;) after the instructions.\nX:  CMP R1, 0;  Compare R1 and 0, set flags appropriately in status register\nJZ  Z;   Jump if zero to target Z\nMOV R2, R1; Copy contents of R1 to R2\nSHR R1; Shift right R1 by 1 bit\nSHL R1; Shift left R1 by 1 bit\nCMP R2, R1; Compare R2 and R1 and set flag in status register\nJZ  Y;    Jump if zero to target Y\nINC R3; Increment R3 by 1;\nY:  SHR R1; Shift right R1 by 1 bit\nJMP X;  Jump to target X\nZ:...\nA. Initially [MATH_1] and [MATH_4] contain the values [MATH_6],[MATH_7]  and [MATH_9] respectively, what are the final values of [MATH_11] and [MATH_12] when\ncontrol reaches Z?\nB. In general, if [MATH_2] and [MATH_5] initially contain the values n, 0, and 0 respectively. What is the final value of [MATH_13]\nwhen control reaches [MATH_3]?",
+      "code": "",
+      "diagram": "r65-001,r65-002,r65-003,r65-004,r65-005,r65-006,r65-007,r65-008,r65-009,r65-010,r65-011,r65-012,r65-013",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 66,
+      "page": 8,
+      "originalLabel": "66",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowUrl": "https://gateoverflow.in/1517/gate-cse-1999-question-18",
+      "answerStatus": "worked",
+      "marks": "5",
+      "text": "Design a 2K by 8 memory for the 8085, occupying addresses 1000H through 17FFH. Use four 1K by 4 chips. Each chip has active-low chip select CS, read RD, and write WR. The data lines are high impedance when CS is high. The address pins are A0 through A9, and the bidirectional data pins are D0 through D3.",
+      "code": "",
+      "diagram": "",
+      "referenceAnswer": "Use two banks of two chips. Share A0–A9 and the read/write controls within both banks. The two chips in a bank drive the low and high four bits respectively. Decode A15–A11 = 00010 for the 2K block and use A10 to select which bank receives active-low CS.",
+      "transcriptionSource": "Printed question, reviewed transcription"
+    },
+    {
+      "number": 67,
+      "page": 8,
+      "originalLabel": "67",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.33.10",
+          "page": 460,
+          "answerKeyPage": 469,
+          "answer": "N/A",
+          "question": "19",
+          "url": "https://gateoverflow.in/1518/gate-cse-1999-question-19"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1518/gate-cse-1999-question-19",
+      "answerStatus": "reference",
+      "text": "A certain computer system has the segmented paging architecture for virtual memory. The memory is byte\naddressable. Both virtual and physical address spaces contain [MATH_5] bytes each. The virtual address space is\ndivided into [MATH_1] non-overlapping equal size segments. The memory management unit (MMU) has a hardware\nsegment table, each entry of which contains the physical address of the page table for the segment. Page tables\nare stored in the main memory and consists of [MATH_3] byte page table entries.\na. What is the minimum page size in bytes so that the page table for a segment requires at most one page to store\nit? Assume that the page size can only be a power of [MATH_4].\nb. Now suppose that the pages size is [MATH_2] bytes. It is proposed to provide a TLB (Transaction look-aside buffer)\nfor speeding up address translation. The proposed TLB will be capable of storing page table entries for [MATH_6]\nrecently referenced virtual pages, in a fast cache that will use the direct mapping scheme. What is the number\nof tag bits that will need to be associated with each cache entry?\nc. Assume that each page table entry contains (besides other information) [MATH_9] valid bit, [MATH_10] bits for page protection\nand [MATH_7] dirty bit. How many bits are available in page table entry for storing the aging information for the page?\nAssume that the page size is [MATH_8] bytes.",
+      "code": "",
+      "diagram": "r67-001,r67-002,r67-003,r67-004,r67-005,r67-006,r67-007,r67-008,r67-009,r67-010",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 68,
+      "page": 9,
+      "originalLabel": "68",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.24.16",
+          "page": 427,
+          "answerKeyPage": 468,
+          "answer": "N/A",
+          "question": "20-a",
+          "url": "https://gateoverflow.in/1519/gate-cse-1999-question-20-a"
+        },
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "5.24.17",
+          "page": 427,
+          "answerKeyPage": 469,
+          "answer": "N/A",
+          "question": "20-b",
+          "url": "https://gateoverflow.in/205817/gate-cse-1999-question-20-b"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1519/gate-cse-1999-question-20-a",
+      "referenceLinks": [
+        "https://gateoverflow.in/205817/gate-cse-1999-question-20-b"
+      ],
+      "answerStatus": "reference",
+      "text": "(a) A certain processor provides a 'test and set' instruction that is used as follows:\nTSET register, flag\nThis instruction atomically copies flag to register and sets flag to [MATH_1]. Give pseudo-code for implementing the entry\nand exit code to a critical region using this instruction.\n\n(b) Consider the following solution to the producer-consumer problem using a buffer of size 1. Assume that the\ninitial value of count is 0. Also assume that the testing of count and assignment to count are atomic\noperations.\nProducer:\nRepeat\nProduce an item;\nif count = 1 then sleep;\nplace item in buffer.\ncount = 1;\nWakeup(Consumer);\nForever\nConsumer:\nRepeat\nif count = 0 then sleep;\nRemove item from buffer;\ncount = 0;\nWakeup(Producer);\nConsume item;\nForever;\nShow that in this solution it is possible that both the processes are sleeping at the same time.",
+      "code": "",
+      "diagram": "r68-001",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 69,
+      "page": 9,
+      "originalLabel": "69",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.2.6",
+          "page": 183,
+          "answerKeyPage": 272,
+          "answer": "N/A",
+          "question": "21",
+          "url": "https://gateoverflow.in/1520/gate-cse-1999-question-21"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1520/gate-cse-1999-question-21",
+      "answerStatus": "reference",
+      "text": "Consider a B-tree with degree [MATH_9], that is, the number of children, [MATH_11], of any internal node (except the root) is\nsuch that [MATH_1] [MATH_2] [MATH_3] [MATH_4] [MATH_5] [MATH_6]. Derive the maximum and minimum number of records in the leaf nodes for\nsuch a B-tree with height [MATH_7] [MATH_8] [MATH_10]Assume that the root of a tree is at height [MATH_12]",
+      "code": "",
+      "diagram": "r69-001,r69-002,r69-003,r69-004,r69-005,r69-006,r69-007,r69-008,r69-009,r69-010,r69-011,r69-012",
+      "ext": ".png",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5"
+    },
+    {
+      "number": 70,
+      "page": 9,
+      "originalLabel": "70",
+      "questionType": "SUBJECTIVE",
+      "sectionName": "Written questions",
+      "gateOverflowKey": [
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.9",
+          "page": 240,
+          "answerKeyPage": 273,
+          "answer": "N/A",
+          "question": "22-a",
+          "url": "https://gateoverflow.in/1521/gate-cse-1999-question-22-a"
+        },
+        {
+          "volume": "filter1_volume3.pdf",
+          "id": "3.21.10",
+          "page": 240,
+          "answerKeyPage": 273,
+          "answer": "N/A",
+          "question": "22-b",
+          "url": "https://gateoverflow.in/203572/gate-cse-1999-question-22-b"
+        }
+      ],
+      "gateOverflowUrl": "https://gateoverflow.in/1521/gate-cse-1999-question-22-a",
+      "referenceLinks": [
+        "https://gateoverflow.in/203572/gate-cse-1999-question-22-b"
+      ],
+      "answerStatus": "reference",
+      "text": "(a) Consider the set of relations\nEMP (Employee-no. Dept-no, Employee-name, Salary)\nDEPT (Dept-no. Dept-name, Location)\nWrite an SQL query to:\na. Find all employees names who work in departments located at 'Calcutta' and whose salary is greater than\nRs.50,000.\nb. Calculate, for each department number, the number of employees with a salary greater than Rs. 1,00,000.\n\n(b) Consider the set of relations\nEMP (Employee-no. Dept-no, Employee-name, Salary)\nDEPT (Dept-no. Dept-name, Location)\nWrite an SQL query to:\nCalculate, for each department number, the number of employees with a salary greater than Rs. 1,00,000",
+      "code": "",
+      "transcriptionSource": "GATE Overflow PDF text",
+      "marks": "5",
+      "diagram": ""
+    }
+  ],
+  "sourceFile": "1999.pdf",
+  "sourceSha256": "3e96cc35d279eb23b69a4d923d0bc1017b67c6a5281c97fee282810b5feb8be3",
+  "sourcePageCount": 9
+}

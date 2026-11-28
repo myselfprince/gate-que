@@ -1,5 +1,26 @@
 # Reviewed chapter imports
 
+## GATE CS 2025 and 2026
+
+The chapter import covers CS1 and CS2 in both years. The 220 technical
+questions are in [gate-cs-2025-2026.json](gate-cs-2025-2026.json). The 40
+General Aptitude questions come from [general-aptitude.json](general-aptitude.json).
+Each answer was checked against the official key and the GATE Overflow
+volume, item, and PDF pages recorded in the import data. For 2025 CS1 Q65,
+the official key accepts 10 to 11 and GATE Overflow lists 10. The import
+uses the official range.
+
+The importer keeps existing question IDs and orders the four papers by
+year, set, and original question number within each chapter. It backs up
+affected chapters before applying the update and reads the entries back
+from MongoDB to verify coverage.
+
+```powershell
+node scripts/import-gate-cs-2025-2026.mjs --validate
+node scripts/import-gate-cs-2025-2026.mjs
+node scripts/import-gate-cs-2025-2026.mjs --apply
+```
+
 ## Dynamic Programming (14 source questions)
 
 `algorithms-dynamic.mjs` covers Q4.1-Q4.14 from

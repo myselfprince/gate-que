@@ -18,6 +18,9 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig = {
+  outputFileTracingIncludes: {
+    '/yearwise': ['./data/yearwise/catalog.json', './data/yearwise/papers/*.json'],
+  },
   async headers() {
     return [
       {

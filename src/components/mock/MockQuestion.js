@@ -18,13 +18,19 @@ export function loadMath() {
 
 export function MockOption({ question, text }) {
   if (/^IMG:/i.test(text)) return <Diagram question={question} name={text.slice(4).trim()} />;
+  if (/\[MATH_\d+\]/.test(text)) return <span className={styles.prose}>{text.split(/(\[MATH_\d+\])/g).map((part, index) => {
+    const match = part.match(/^\[MATH_(\d+)\]$/);
+    return match ? <Diagram key={index} question={question} name={imageNames(question)[Number(match[1]) - 1]} inline /> : part;
+  })}</span>;
   return question.isCodeOptions ? <code className={styles.prose}>{text}</code> : <span className={styles.prose}>{text}</span>;
 }
-function Diagram({ question, name }) {
+const imageNames = question => (question.diagram || '').split(',').map(name => name.trim()).filter(Boolean);
+function Diagram({ question, name, inline = false }) {
   const [failed, setFailed] = useState(false);
   const src = questionDiagramUrl(question,name);
   if (!src || failed) return <span role="alert">[Diagram unavailable — report this question]</span>;
-  return <img className={styles.diagram} src={src} alt={`Question diagram ${name}`} onError={() => setFailed(true)} />;
+  return <img className={inline ? styles.inlineMathImage : styles.diagram} src={src}
+    alt={inline ? 'Mathematical expression' : 'Question diagram ' + name} onError={() => setFailed(true)} />;
 }
 export default function MockQuestion({ question, children }) {
   const ref = useRef(null);
@@ -35,15 +41,16 @@ export default function MockQuestion({ question, children }) {
     loadMath().then(async math => { if (!disposed && node) { await math.typesetPromise([node]); if (!disposed) node.dataset.mathReady = 'true'; } }).catch(() => { if (!disposed) setMathError('Math renderer could not load; formula source is shown.'); });
     return () => { disposed = true; if (node && window.MathJax?.typesetClear) window.MathJax.typesetClear([node]); };
   }, [question.key]);
-  const names = (question.diagram || '').split(',').map(name => name.trim()).filter(Boolean);
-  const used = new Set();
-  const pieces = question.text.split(/(\[CODE\]|\[IMG_\d+\]|\[DIAGRAM_PLACEHOLDER\])/g);
+  const names = imageNames(question);
+  const used = new Set(['A', 'B', 'C', 'D', 'E'].flatMap(letter =>
+    Array.from((question['opt' + letter] || '').matchAll(/\[MATH_(\d+)\]/g), match => Number(match[1]) - 1)));
+  const pieces = question.text.split(/(\[CODE\]|\[(?:IMG|MATH)_\d+\]|\[DIAGRAM_PLACEHOLDER\])/g);
   return <div ref={ref} className={styles.questionContent}>
     <div className={styles.prose}>{pieces.map((piece, index) => {
       if (piece === '[CODE]') return <pre key={index}>{question.code || '[Code unavailable]'}</pre>;
-      if (/^\[(?:IMG_\d+|DIAGRAM_PLACEHOLDER)\]$/.test(piece)) {
+      if (/^\[(?:(?:IMG|MATH)_\d+|DIAGRAM_PLACEHOLDER)\]$/.test(piece)) {
         const number = piece === '[DIAGRAM_PLACEHOLDER]' ? 0 : Number(piece.match(/\d+/)[0]) - 1;
-        used.add(number); return <Diagram key={index} question={question} name={names[number]} />;
+        used.add(number); return <Diagram key={index} question={question} name={names[number]} inline={piece.startsWith('[MATH_')} />;
       }
       return <span key={index}>{piece}</span>;
     })}</div>

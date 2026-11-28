@@ -40,7 +40,12 @@ export function storedAnswerText(question) {
   if (awardsMarksToAll(question)) return 'Marks to All';
   if (reviewAnswerText(question)) return reviewAnswerText(question);
   const type = questionType(question);
-  if (type === 'MCQ' || type === 'MSQ') return (question.correctOptions || []).map(option => `(${option})`).join(', ');
+  if (type === 'MCQ' || type === 'MSQ') {
+    const sets = question.acceptedOptionSets ?? [question.correctOptions || []];
+    return sets.map(set => set.map(option => '(' + option + ')').join(', ')).join(' or ');
+  }
+  if (question.acceptedNatRanges?.length) return question.acceptedNatRanges
+    .map(({ min, max }) => min === max ? String(min) : min + ' to ' + max).join(' or ');
   if (question.natRange) return `${question.natRange.min} to ${question.natRange.max}`;
   const answer = question.natAnswer?.trim() || '';
   return /^(?:NAT|_+|answer not available)$/i.test(answer) ? '' : answer;
