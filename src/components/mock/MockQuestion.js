@@ -29,18 +29,43 @@ function Diagram({ question, name, inline = false }) {
   const [failed, setFailed] = useState(false);
   const src = questionDiagramUrl(question,name);
   if (!src || failed) return <span role="alert">[Diagram unavailable — report this question]</span>;
-  return <img className={inline ? styles.inlineMathImage : styles.diagram} src={src}
+  return <img className={inline ? styles.inlineMathImage : styles.diagram} src={src} loading={question.lazyImages ? 'lazy' : undefined}
     alt={inline ? 'Mathematical expression' : 'Question diagram ' + name} onError={() => setFailed(true)} />;
 }
-export default function MockQuestion({ question, children }) {
+const pendingMath = new Map();
+let mathObserver;
+
+export function observeMath(node, typeset) {
+  mathObserver ||= new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const ready = pendingMath.get(entry.target);
+      pendingMath.delete(entry.target);
+      mathObserver.unobserve(entry.target);
+      ready?.();
+    }
+  }, { rootMargin: '420px' });
+  pendingMath.set(node, typeset);
+  mathObserver.observe(node);
+  return () => { pendingMath.delete(node); mathObserver.unobserve(node); };
+}
+
+export default function MockQuestion({ question, children, lazyMath = false }) {
   const ref = useRef(null);
   const [mathError, setMathError] = useState('');
   useEffect(() => {
     let disposed = false;
     const node = ref.current;
-    loadMath().then(async math => { if (!disposed && node) { await math.typesetPromise([node]); if (!disposed) node.dataset.mathReady = 'true'; } }).catch(() => { if (!disposed) setMathError('Math renderer could not load; formula source is shown.'); });
-    return () => { disposed = true; if (node && window.MathJax?.typesetClear) window.MathJax.typesetClear([node]); };
-  }, [question.key]);
+    let requested = false;
+    const typeset = () => {
+      requested = true;
+      loadMath().then(async math => { if (!disposed && node) { await math.typesetPromise([node]); if (!disposed) node.dataset.mathReady = 'true'; } }).catch(() => { if (!disposed) setMathError('Math renderer could not load; formula source is shown.'); });
+    };
+    let disconnect;
+    if (lazyMath && node && typeof IntersectionObserver !== 'undefined') disconnect = observeMath(node, typeset);
+    else typeset();
+    return () => { disposed = true; disconnect?.(); if (requested && node && window.MathJax?.typesetClear) window.MathJax.typesetClear([node]); };
+  }, [question.key, lazyMath]);
   const names = imageNames(question);
   const used = new Set(['A', 'B', 'C', 'D', 'E'].flatMap(letter =>
     Array.from((question['opt' + letter] || '').matchAll(/\[MATH_(\d+)\]/g), match => Number(match[1]) - 1)));

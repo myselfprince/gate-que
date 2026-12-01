@@ -13,8 +13,8 @@ export class ChapterSyncConflict extends Error {}
 export const isLargeRemoval = (plan, baselineLength) => plan.removed > 0 && (plan.removed >= LARGE_REMOVAL || plan.removed === baselineLength);
 
 // Fields that exist only in the browser and are never stored.
-const clientOnly = question => {
-  const { _justFilled, ...stored } = question;
+export const storedChapterQuestion = question => {
+  const { _justFilled, paperReference, ...stored } = question;
   return stored;
 };
 
@@ -32,7 +32,7 @@ function cyrb53(text) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
-export const questionFingerprint = question => cyrb53(JSON.stringify(clientOnly(question)));
+export const questionFingerprint = question => cyrb53(JSON.stringify(storedChapterQuestion(question)));
 
 export const syncBaseline = questions => questions.map(question => [question.id, questionFingerprint(question)]);
 
@@ -50,7 +50,7 @@ export function planChapterSync({ baseline, lockCount: savedLockCount = 0 }, que
   }
   const saved = new Map(baseline);
   const current = new Set(ids);
-  const upserts = questions.filter((question, index) => saved.get(question.id) !== fingerprints[index]).map(clientOnly);
+  const upserts = questions.filter((question, index) => saved.get(question.id) !== fingerprints[index]).map(storedChapterQuestion);
   const orderChanged = ids.length !== baseIds.length || ids.some((id, index) => id !== baseIds[index]);
   const removed = baseIds.filter(id => !current.has(id)).length;
   const lockChanged = lockCount !== savedLockCount;

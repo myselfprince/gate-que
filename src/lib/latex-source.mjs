@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto';
 import { latexSegments } from './latex-segments.mjs';
 import { LATEX_CHOICE_PREAMBLE, renderChoiceLayout } from './latex-choice-layout.mjs';
+import { questionExamLabel, questionPaperNumberLabel } from './paper-reference.mjs';
 
 const escapes = {
   '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '#': '\\#', '$': '\\$',
@@ -60,17 +62,29 @@ const imageNames = (question) => (question.diagram || '').split(',').map((name) 
 const optionLetters = ['A', 'B', 'C', 'D', 'E'];
 const imageChoice = option => /^IMG:/i.test(option || '') ? option.slice(4).trim() : null;
 
-export function collectLatexImages(questions) {
-  const files = new Set();
+function questionImageFile(question, name) {
+  const extension = question.ext || '.png';
+  if (!question.assetChapter) return name + extension;
+  const chapterKey = createHash('sha256').update(question.assetChapter).digest('hex').slice(0, 16);
+  return `${chapterKey}-${extension.slice(1)}-${name}${/\.(png|jpe?g)$/i.test(extension) ? extension : '.png'}`;
+}
+
+export function collectLatexImageEntries(questions) {
+  const files = new Map();
   for (const q of questions) {
     const names = [...imageNames(q), ...optionLetters.map(letter => imageChoice(q['opt' + letter])).filter(name => name !== null)];
     for (const name of names) {
       if (!safeImage(name)) throw new Error('An image reference is invalid.');
-      files.add(`${name}${q.ext || '.png'}`);
+      const source = name + (q.ext || '.png');
+      if (!/\.(png|jpe?g|gif|webp)$/i.test(source)) throw new Error('An image extension is invalid.');
+      const file = questionImageFile(q, name);
+      files.set(file, { file, source, chapter: q.assetChapter });
     }
   }
-  return [...files];
+  return [...files.values()];
 }
+
+export const collectLatexImages = questions => collectLatexImageEntries(questions).map(asset => asset.file);
 
 export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, codeRenderer } = {}) {
   if (q.isBlank) return '\\textit{Blank placeholder.}';
@@ -82,7 +96,7 @@ export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, 
   });
   const shared = choices.filter(choice => choice.image).length > 1;
   const stemFigures = new Set();
-  const imageFile = name => `\\detokenize{${imageRoot}/${name}${q.ext || '.png'}}`;
+  const imageFile = name => `\\detokenize{${imageRoot}/${questionImageFile(q, name)}}`;
   const image = name => {
     stemFigures.add(name);
     const file = imageFile(name);
@@ -144,7 +158,7 @@ ${LATEX_CHOICE_PREAMBLE}
 `;
   for (const q of questions) {
     const number = q.source?.questionNumber;
-    const meta = `GATE ${q.examPaper || 'CS'} ${q.year}${q.setNum ? ` (Set-${q.setNum})` : ''} | ${q.marks} Mark${q.questionType ? ` | ${q.questionType}` : ''}`;
+    const meta = [questionExamLabel(q), `${q.marks} Mark`, q.questionType, questionPaperNumberLabel(q)].filter(Boolean).join(' | ');
     source += `\n\\item${number ? `[\\textbf{${escapeLatex(number)}}]` : ''} \\begin{minipage}[t]{\\linewidth}\n\\textbf{[${escapeLatex(meta)}]}\\par\\smallskip\n`;
     source += `${renderSourceQuestion(q)}\n\\end{minipage}\n\\par\\bigskip\n`;
   }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { DEFAULT_YOUTUBE_SETTINGS, buildYouTubeExport, normalizeTags, tagCost, youtubeCopyText, youtubeCsv } from '@/lib/youtube-metadata.mjs';
 import { loadWorkspaceSetting, workspaceSettingSaver } from '@/lib/workspace-settings-client';
 import styles from './YouTubeStudio.module.css';
@@ -60,7 +60,8 @@ export default function YouTubeStudio({ ref, subject, chapter, questions, notify
     try { localStorage.setItem(storageKey, JSON.stringify(updated)); }
     catch { setNotice('Changes are active, but this browser could not save them.'); }
   }
-  const entries = buildYouTubeExport(questions, { subject, chapter, settings }, drafts);
+  const entries = useMemo(() => buildYouTubeExport(questions, { subject, chapter, settings }, drafts),
+    [questions, subject, chapter, settings, drafts]);
   const entry = entries.find(item => item.question_id === selectedId) || entries[0];
   const draft = drafts[entry?.question_id] || {};
   async function copy(text, message = 'Copied for YouTube.') {

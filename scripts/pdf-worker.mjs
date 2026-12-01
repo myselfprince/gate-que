@@ -1,24 +1,57 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import AdmZip from 'adm-zip';
 import { exportQuestionPdf } from '../src/lib/pdf-export.mjs';
 import { exportPdfBook } from '../src/lib/pdf-book.mjs';
 import { jobDirectory, jobsRoot, writeJobStatus, isProcessAlive } from '../src/lib/pdf-jobs.mjs';
 import { snapshotPageSize } from '../src/lib/pdf-settings.mjs';
+import { exportSubjectPdfBundle, SUBJECT_BUNDLE_WORK } from '../src/lib/pdf-subject-bundle.mjs';
+import { pdfPageImageName, renderPdfPageImages } from '../src/lib/pdf-page-images.mjs';
+import { SUBJECT_PDF_BUNDLE } from '../src/lib/subject-questions.mjs';
 
 const id = process.argv[2];
 const root = jobsRoot();
 const directory = jobDirectory(id, root);
 const lockPath = path.join(root, '.compile.lock');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const run = promisify(execFile);
 const cancelled = async () => { try { await fs.access(path.join(directory, 'cancel')); return true; } catch { return false; } };
+
+async function exportSinglePdf(payload, options) {
+  const isBook = payload.kind === 'book';
+  const { directory, signal, onProgress } = options;
+  const result = await (isBook ? exportPdfBook : exportQuestionPdf)(payload, options);
+  signal.throwIfAborted();
+  const pdfFile = path.join(directory, 'complete.pdf');
+  await fs.writeFile(pdfFile, result.pdf);
+  if (result.answerKey) await fs.writeFile(path.join(directory, 'answer-key.pdf'), result.answerKey);
+  if (payload.pdfSettings?.includePageImages) {
+    await onProgress({ phase: 'images' });
+    const imageDirectory = path.join(directory, 'page-images');
+    const files = await renderPdfPageImages(pdfFile, imageDirectory, result.report.pages, signal);
+    const images = new AdmZip();
+    for (const [index, file] of files.entries()) {
+      const question = payload.questions?.[index];
+      const number = question?.assetChapter ? question.exportNumber : index + 1;
+      images.addFile(pdfPageImageName(number), await fs.readFile(file));
+    }
+    await fs.writeFile(path.join(directory, 'images.zip'), images.toBuffer());
+    result.report.imagesAvailable = true;
+    await fs.rm(imageDirectory, { recursive: true, force: true });
+  }
+  const zip = new AdmZip();
+  for (const part of result.parts) zip.addFile(`${isBook ? 'Chapter' : 'PYQs_Part'}${part.number}.pdf`, part.bytes);
+  if (result.answerKey) zip.addFile('Answer-Key.pdf', result.answerKey);
+  zip.addFile('export-qa.json', Buffer.from(JSON.stringify(result.report, null, 2)));
+  await fs.writeFile(path.join(directory, 'parts.zip'), zip.toBuffer());
+  await fs.writeFile(path.join(directory, 'report.json'), JSON.stringify(result.report, null, 2));
+  return result.report;
+}
+
 let status;
 let lock;
 const controller = new AbortController();
 let poll;
+let completedBundle = false;
 try {
   for (let attempt = 0; ; attempt++) {
     try { await fs.access(path.join(directory, 'ready')); break; }
@@ -48,50 +81,31 @@ try {
   await writeJobStatus(directory, status);
   poll = setInterval(async () => { if (await cancelled()) controller.abort(); }, 500);
   const payload = JSON.parse(await fs.readFile(path.join(directory, 'request.json'), 'utf8'));
-  const isBook = payload.kind === 'book';
   // A retried pre-page-size snapshot keeps the A4 layout it was requested with.
-  if (!isBook) payload.pdfSettings = { ...payload.pdfSettings, pageSize: snapshotPageSize(payload.pdfSettings) };
-  const result = await (isBook ? exportPdfBook : exportQuestionPdf)(payload, {
+  if (payload.kind !== 'book') payload.pdfSettings = { ...payload.pdfSettings, pageSize: snapshotPageSize(payload.pdfSettings) };
+  const options = {
     directory,
     assetDirectory: path.join(directory, 'images'), checkpointDirectory: path.join(directory, 'parts'), signal: controller.signal,
     onProgress: async progress => { status = { ...status, ...progress, phase: progress.phase || 'compiling' }; await writeJobStatus(directory, status); },
-  });
+  };
+  const isBundle = payload.kind === SUBJECT_PDF_BUNDLE;
+  const report = await (isBundle ? exportSubjectPdfBundle : exportSinglePdf)(payload, options);
   controller.signal.throwIfAborted();
-  await fs.writeFile(path.join(directory, 'complete.pdf'), result.pdf);
-  if (result.answerKey) await fs.writeFile(path.join(directory, 'answer-key.pdf'), result.answerKey);
-  if (payload.pdfSettings?.includePageImages) {
-    status = { ...status, phase: 'images' };
-    await writeJobStatus(directory, status);
-    const imageDirectory = path.join(directory, 'page-images');
-    await fs.mkdir(imageDirectory, { recursive: true });
-    try {
-      await run(process.env.PDFTOPPM_BIN || 'pdftoppm', ['-scale-to', '1920', '-png', path.join(directory, 'complete.pdf'), path.join(imageDirectory, 'page')], { windowsHide: true, timeout: 180_000, signal: controller.signal, maxBuffer: 5 * 1024 * 1024 });
-    } catch (error) {
-      if (controller.signal.aborted) throw error;
-      throw new Error('Page image export failed. Install Poppler pdftoppm or set PDFTOPPM_BIN, then retry the saved export.');
-    }
-    const files = (await fs.readdir(imageDirectory)).filter(file => /^page-\d+\.png$/.test(file)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
-    if (files.length !== result.report.pages) throw new Error('The page image count does not match the PDF.');
-    const images = new AdmZip();
-    for (const [index, file] of files.entries()) images.addFile(`Question_${String(index + 1).padStart(3, '0')}.png`, await fs.readFile(path.join(imageDirectory, file)));
-    await fs.writeFile(path.join(directory, 'images.zip'), images.toBuffer());
-    result.report.imagesAvailable = true;
-    await fs.rm(imageDirectory, { recursive: true, force: true });
-  }
-  const zip = new AdmZip();
-  for (const part of result.parts) zip.addFile(`${payload.kind === 'book' ? 'Chapter' : 'PYQs_Part'}${part.number}.pdf`, part.bytes);
-  if (result.answerKey) zip.addFile('Answer-Key.pdf', result.answerKey);
-  zip.addFile('export-qa.json', Buffer.from(JSON.stringify(result.report, null, 2)));
-  await fs.writeFile(path.join(directory, 'parts.zip'), zip.toBuffer());
-  await fs.writeFile(path.join(directory, 'report.json'), JSON.stringify(result.report, null, 2));
-  controller.signal.throwIfAborted();
-  status = { ...status, status: 'completed', completed: status.total, report: result.report, finishedAt: new Date().toISOString() };
+  if (await cancelled()) throw new Error('Export cancelled.');
+  status = { ...status, status: 'completed', completed: status.total, report, finishedAt: new Date().toISOString() };
   await writeJobStatus(directory, status);
+  completedBundle = isBundle;
 } catch (error) {
-  if (status) await writeJobStatus(directory, { ...status, status: await cancelled() ? 'cancelled' : 'failed', error: error.message, details: error.details, finishedAt: new Date().toISOString() });
+  if (status) {
+    await writeJobStatus(directory, { ...status, status: await cancelled() ? 'cancelled' : 'failed',
+      error: error.message, details: error.details, finishedAt: new Date().toISOString() })
+      .catch(writeError => console.error('Could not save PDF export status:', writeError));
+  }
   console.error(error);
   process.exitCode = 1;
 } finally {
   clearInterval(poll);
   if (lock) { await lock.close(); await fs.rm(lockPath, { force: true }); }
+  if (completedBundle) await fs.rm(path.join(directory, SUBJECT_BUNDLE_WORK), { recursive: true, force: true })
+    .catch(error => console.error('Could not remove completed PDF bundle checkpoints:', error));
 }

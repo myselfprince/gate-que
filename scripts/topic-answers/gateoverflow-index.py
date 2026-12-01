@@ -114,6 +114,7 @@ def index_volume(path):
                     current = {
                         'volume': os.path.basename(path), 'id': go_id, 'chapter': chapter['title'],
                         'topic': header['topic'], 'exam': header['exam'], 'year': header['year'], 'set': header['set'] or '',
+                        'section': header['section'] or '',
                         'question': header['question'].strip(), 'title': line['text'], 'page': number,
                         'url': link['uri'] if link else '', 'answer': key.get('answer', ''), 'answerKeyPage': key.get('page'),
                         'text': '',

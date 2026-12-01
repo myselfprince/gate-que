@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { exportQuestionPdf, PdfExportError } from '@/lib/pdf-export.mjs';
+import { withExportPaperReferences } from '@/lib/paper-reference-server.mjs';
 import { jsonError, parseJson, rateLimit, requireMutationAccess, validateExportPayload, ValidationError } from '@/lib/api-utils';
 
 export const runtime = 'nodejs';
@@ -14,7 +15,7 @@ export async function POST(request) {
     const payload = validateExportPayload(data);
     payload.pdfSettings = { ...payload.pdfSettings, includeAnswerKey: false, includePageImages: false };
     // Temporary compiler files are cleaned by exportQuestionPdf. Live previews never create jobs.
-    const result = await exportQuestionPdf(payload, { signal: request.signal });
+    const result = await exportQuestionPdf(await withExportPaperReferences(payload), { signal: request.signal });
     return new NextResponse(new Uint8Array(result.pdf), { headers: { 'Content-Type': 'application/pdf', 'Cache-Control': 'no-store', 'X-PDF-Pages': String(result.report.pages), 'X-PDF-Warnings': encodeURIComponent(JSON.stringify(result.report.warnings)) } });
   } catch (error) {
     if (request.signal.aborted) return jsonError('Preview cancelled.', 499);

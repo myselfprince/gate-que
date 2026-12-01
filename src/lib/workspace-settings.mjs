@@ -49,6 +49,7 @@ function normalizeScraperPrompt(value) {
 
 export const WORKSPACE_SETTINGS = Object.freeze({
   pdf: normalizePdfWorkspace,
+  'subject-pdf': normalizePdfWorkspace,
   youtube: normalizeYouTubeSettings,
   'scraper-group-prompt': normalizeScraperPrompt,
 });

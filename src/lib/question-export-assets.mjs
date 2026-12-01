@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+
+export async function readQuestionExportImage({ subject, chapter }, asset, { projectRoot = process.cwd(), assetDirectory } = {}) {
+  if (assetDirectory) return fs.readFile(path.join(assetDirectory, asset.file));
+  const folders = [subject, asset.chapter || chapter];
+  if (folders.some(folder => typeof folder !== 'string' || !folder.trim()
+    || /[\\/\x00-\x1f]/.test(folder) || ['.', '..'].includes(folder))) throw new Error('An image chapter is invalid.');
+  const bytes = await fs.readFile(path.join(projectRoot, 'public', ...folders, asset.source));
+  return asset.chapter && /\.(gif|webp)$/i.test(asset.source) ? sharp(bytes).png().toBuffer() : bytes;
+}

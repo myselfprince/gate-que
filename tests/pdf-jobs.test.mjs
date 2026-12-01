@@ -6,6 +6,21 @@ import path from 'node:path';
 import { createJob, createBookJob, readJob, listJobs, cancelJob, jobDirectory, writeJobStatus } from '../src/lib/pdf-jobs.mjs';
 import { snapshotPageSize } from '../src/lib/pdf-settings.mjs';
 
+test('Windows file locks do not interrupt atomic PDF progress updates', { skip: process.platform !== 'win32' }, async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'gate-job-status-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const rename = fs.rename.bind(fs);
+  let attempts = 0;
+  t.mock.method(fs, 'rename', async (from, to) => {
+    if (++attempts === 1) throw Object.assign(new Error('File temporarily locked'), { code: 'EPERM' });
+    return rename(from, to);
+  });
+  await writeJobStatus(root, { status: 'running', completed: 50 });
+  assert.equal(attempts, 2);
+  assert.equal(JSON.parse(await fs.readFile(path.join(root, 'status.json'), 'utf8')).completed, 50);
+  assert.deepEqual(await fs.readdir(root), ['status.json']);
+});
+
 test('subject books refuse chapter exports with different page sizes', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'gate-job-book-size-'));
   try {

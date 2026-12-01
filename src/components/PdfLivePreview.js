@@ -6,7 +6,7 @@ import { pdfPreviewExamples, pdfPreviewPayload } from '@/lib/pdf-live-preview.mj
 import { DEFAULT_PDF_SETTINGS, PDF_PAGE_SIZES } from '@/lib/pdf-settings.mjs';
 import styles from './PdfExportPanel.module.css';
 
-export default function PdfLivePreview({ payload, sourceMode, settingsValid, active }) {
+export default function PdfLivePreview({ payload, sourceMode, settingsValid, active, subjectRevision }) {
   const [exampleId, setExampleId] = useState('');
   const [display, setDisplay] = useState(null);
   const [attempt, setAttempt] = useState({ key: '', error: '' });
@@ -14,7 +14,12 @@ export default function PdfLivePreview({ payload, sourceMode, settingsValid, act
   const cache = useRef(new Map());
   const examples = pdfPreviewExamples(payload.questions, sourceMode);
   const sample = pdfPreviewPayload(payload, exampleId, sourceMode);
-  const request = sample ? JSON.stringify(sample) : '';
+  const exampleNumber = Number(sample?.questions[0].exportNumber);
+  const request = sample ? JSON.stringify(subjectRevision ? {
+    format: 'preview', subject: payload.subject, revision: subjectRevision, first: exampleNumber, last: exampleNumber,
+    sourceMode, pdfSettings: sample.pdfSettings,
+  } : sample) : '';
+  const endpoint = subjectRevision ? '/api/subject-questions/export' : '/api/pdf-preview';
   const current = display?.key === request;
   const page = PDF_PAGE_SIZES[payload.pdfSettings?.pageSize] || PDF_PAGE_SIZES[DEFAULT_PDF_SETTINGS.pageSize];
   const error = attempt.key === request ? attempt.error : '';
@@ -27,7 +32,7 @@ export default function PdfLivePreview({ payload, sourceMode, settingsValid, act
       if (cached) { setDisplay(cached); setAttempt({ key: request, error: '' }); return; }
       setAttempt({ key: request, error: '', pending: true });
       try {
-        const response = await fetch('/api/pdf-preview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: request, signal: controller.signal });
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: request, signal: controller.signal });
         if (!response.ok) throw Error((await response.json()).error || 'The sample PDF could not be generated.');
         const data = await response.arrayBuffer();
         if (controller.signal.aborted) return;
@@ -43,7 +48,7 @@ export default function PdfLivePreview({ payload, sourceMode, settingsValid, act
       } catch (error) { if (!controller.signal.aborted) setAttempt({ key: request, error: error.message }); }
     }, cache.current.has(request) ? 0 : 450);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [active, settingsValid, request, retry]);
+  }, [active, settingsValid, request, retry, endpoint]);
   function downloadSample() {
     if (!display) return;
     const url = URL.createObjectURL(new Blob([display.data], { type: 'application/pdf' }));

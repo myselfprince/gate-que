@@ -1,12 +1,13 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Question diagrams use runtime file names and explicit missing-image feedback. */
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { v4 as uuidv4 } from 'uuid';
 import { GATE_SYLLABUS } from '@/lib/syllabus';
 import { safeSolutionUrl, safeGateOverflowUrl } from '@/lib/solution-links.mjs';
 import { DEFAULT_PDF_SETTINGS } from '@/lib/pdf-settings.mjs';
-import { QUESTION_LOAD_OPTIONS } from '@/lib/chapter-loading.mjs';
+import { CHAPTER_LOAD_BATCH, QUESTION_LOAD_OPTIONS, chapterQuestionOrder, chapterQuestionYear, loadChapterPages } from '@/lib/chapter-loading.mjs';
+import { questionHeaderLabel, questionPaperNumberLabel } from '@/lib/paper-reference.mjs';
 import { reconcileQuestionExamMetadata } from '@/lib/question-exam-metadata.mjs';
 import PdfSettingsPanel from '@/components/PdfSettingsPanel';
 import PdfExportPanel from '@/components/PdfExportPanel';
@@ -14,8 +15,9 @@ import styles from './workspace.module.css';
 import YouTubeStudio from '@/components/YouTubeStudio';
 import QuestionAnswerFields from '@/components/QuestionAnswerFields';
 import PreviewAnswerKey from '@/components/PreviewAnswerKey';
+import ChapterMath from '@/components/ChapterMath';
 import { answerKeyComplete } from '@/lib/question-answers.mjs';
-import { isLargeRemoval, planChapterSync, syncBaseline } from '@/lib/chapter-sync.mjs';
+import { isLargeRemoval, planChapterSync, storedChapterQuestion, syncBaseline } from '@/lib/chapter-sync.mjs';
 import { useChapterAutosave } from '@/lib/use-chapter-autosave';
 
 const WORKSPACE_TABS = [['editor', 'Question editor'], ['pdf', 'PDF & LaTeX'], ['youtube', 'YouTube studio']];
@@ -96,10 +98,11 @@ export default function Home() {
   const [toast, setToast] = useState(null);
   const [isReviving, setIsReviving] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [questionLimit, setQuestionLimit] = useState('all');
+  const [questionLimit, setQuestionLimit] = useState(String(CHAPTER_LOAD_BATCH));
   const [databaseState, setDatabaseState] = useState(null);
   const [draftReady, setDraftReady] = useState(false);
   const databaseRequestRef = useRef(0);
+  const databaseAbortRef = useRef(null);
   const selectionChangedRef = useRef(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -110,6 +113,8 @@ export default function Home() {
   const [blankBulkText, setBlankBulkText] = useState("");
   // VIEW FILTERS
   const [filterYear, setFilterYear] = useState('All');
+  const [questionOrder, setQuestionOrder] = useState('chapter');
+  const orderedQuestions = useMemo(() => chapterQuestionOrder(questions, questionOrder), [questions, questionOrder]);
   const [hideBulkLocked, setHideBulkLocked] = useState(false);
   const [hidePosLocked, setHidePosLocked] = useState(false);
   // REVIEW VIEW: compact preview-only cards for fast answer checking
@@ -200,37 +205,42 @@ export default function Home() {
     }
     selectionChangedRef.current = true;
     const requestId = ++databaseRequestRef.current;
+    databaseAbortRef.current?.abort();
+    const controller = new AbortController();
+    databaseAbortRef.current = controller;
     setDraftReady(true);
     setIsReviving(true);
     try {
-      const params = new URLSearchParams({ subject: sub, chapter: chap, limit: questionLimit });
-      if (append) params.set('offset', String(databaseState.loadedCount));
-      const res = await fetch(`/api/chapters?${params}`, { cache: 'no-store' });
-      const data = await res.json();
+      const loadedChapter = await loadChapterPages(async (offset, limit) => {
+        const params = new URLSearchParams({ subject: sub, chapter: chap, limit, offset, paperReferences: '1' });
+        const res = await fetch(`/api/chapters?${params}`, { cache: 'no-store', signal: controller.signal });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Could not load questions from the database.');
+        return data.data;
+      }, {
+        count: questionLimit === 'all' ? Infinity : Number(questionLimit),
+        ...(append && { offset: databaseState.loadedCount, expectedRevision: databaseState.updatedAt }),
+      });
       if (requestId !== databaseRequestRef.current) return;
-      if (!res.ok || !data.success) throw new Error(data.error || 'Could not load questions from the database.');
-      if (data.data && Array.isArray(data.data.questions)) {
-        if (append && data.data.updatedAt !== databaseState.updatedAt) {
-          throw new Error('This chapter changed in the database. Reload the chapter before loading more.');
-        }
-        const loaded = data.data.questions;
+      if (loadedChapter) {
+        const loaded = loadedChapter.questions;
         const loadedCount = (append ? databaseState.loadedCount : 0) + loaded.length;
-        const totalQuestions = data.data.totalQuestions ?? loadedCount;
+        const totalQuestions = loadedChapter.totalQuestions ?? loadedCount;
         setQuestions(prev => append ? [...prev, ...loaded] : loaded);
         setSyncedCount(prev => append ? prev + loaded.length : loaded.length);
         let nextLock = lockCount;
         if (!append) {
-          nextLock = Math.min(data.data.lockCount || 0, loaded.length);
+          nextLock = Math.min(loadedChapter.lockCount || 0, loaded.length);
           setIsDirty(false);
           setImageErrors(new Set());
-        } else if (data.data.lockCount > databaseState.loadedCount) {
-          nextLock = questions.length + Math.min(loaded.length, data.data.lockCount - databaseState.loadedCount);
+        } else if (loadedChapter.lockCount > databaseState.loadedCount) {
+          nextLock = questions.length + Math.min(loaded.length, loadedChapter.lockCount - databaseState.loadedCount);
         }
         setLockCount(nextLock);
         // Autosave compares against this snapshot of what the database holds. Appending to a
         // screen that was never linked (an old draft) cannot be compared, so it stays unlinked.
         const baseline = !append ? syncBaseline(loaded) : databaseState.baseline && [...databaseState.baseline, ...syncBaseline(loaded)];
-        setDatabaseState({ loadedCount, totalQuestions, updatedAt: data.data.updatedAt, ...(baseline && { baseline, savedLockCount: append ? (databaseState.savedLockCount ?? 0) + (nextLock - lockCount) : nextLock }) });
+        setDatabaseState({ loadedCount, totalQuestions, updatedAt: loadedChapter.updatedAt, ...(baseline && { baseline, savedLockCount: append ? (databaseState.savedLockCount ?? 0) + (nextLock - lockCount) : nextLock }) });
         autosave.resetStatus();
         setHistory([]);
         showToast(`✅ Loaded ${loadedCount} of ${totalQuestions} questions.`, 'success');
@@ -245,18 +255,22 @@ export default function Home() {
         autosave.resetStatus();
       }
     } catch (error) {
-      if (requestId === databaseRequestRef.current) showToast(`❌ ${error.message}`, 'error');
+      if (!controller.signal.aborted && requestId === databaseRequestRef.current) showToast(`❌ ${error.message}`, 'error');
     } finally {
       if (requestId === databaseRequestRef.current) {
+        databaseAbortRef.current = null;
         setIsReviving(false);
-        setSearchQuery("");
-        setHasJumped(false);
-        setFilterYear('All');
-        setHideBulkLocked(false);
-        setHidePosLocked(false);
+        if (!append) {
+          setSearchQuery("");
+          setHasJumped(false);
+          setFilterYear('All');
+          setHideBulkLocked(false);
+          setHidePosLocked(false);
+        }
       }
     }
   };
+  useEffect(() => () => databaseAbortRef.current?.abort(), []);
 
   useEffect(() => {
     let active = true;
@@ -291,7 +305,7 @@ export default function Home() {
       }
       const lowerQuery = searchQuery.toLowerCase();
       const matches = [];
-      questions.forEach((q, idx) => {
+      orderedQuestions.forEach(({ question: q, index: idx }) => {
         if (q.isBlank) return;
         const isLocked = idx < lockCount;
         if (!isLocked) {
@@ -301,7 +315,8 @@ export default function Home() {
             (q.optA && q.optA.toLowerCase().includes(lowerQuery)) ||
             (q.optB && q.optB.toLowerCase().includes(lowerQuery)) ||
             (q.optC && q.optC.toLowerCase().includes(lowerQuery)) ||
-            (q.optD && q.optD.toLowerCase().includes(lowerQuery));
+            (q.optD && q.optD.toLowerCase().includes(lowerQuery)) ||
+            questionPaperNumberLabel(q).toLowerCase().includes(lowerQuery);
           if (matchesSearch) matches.push(idx);
         }
       });
@@ -310,7 +325,7 @@ export default function Home() {
       setHasJumped(false);
     }, 100);
     return () => clearTimeout(timer);
-  }, [searchQuery, questions, lockCount]);
+  }, [searchQuery, orderedQuestions, lockCount]);
 
   const syncPreferences = async (newSubject, newChapter) => {
     try {
@@ -378,32 +393,6 @@ export default function Home() {
   }, [questions, syncedCount, isDirty, subject, chapter, lockCount, databaseState, draftReady, isReviving]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && !window.MathJax) {
-      window.MathJax = {
-        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
-        startup: { typeset: false }
-      };
-      const script = document.createElement("script");
-      script.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
-      script.async = true;
-      document.head.appendChild(script);
-    }
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (typeof window !== 'undefined' && window.MathJax && window.MathJax.typesetPromise) {
-        const container = document.getElementById('questions_container');
-        if (container) {
-          window.MathJax.typesetClear([container]);
-          window.MathJax.typesetPromise([container]).catch(err => console.error("MathJax Render Error:", err));
-        }
-      }
-    }, 800);
-    return () => clearTimeout(timer);
-  });
-
-  useEffect(() => {
     if (lockInputRef.current) {
       lockInputRef.current.value = lockCount > 0 ? lockCount : '';
     }
@@ -434,11 +423,7 @@ export default function Home() {
     try {
       if (!isSilent) showToast("Saving to DB...", "info");
 
-      // Strip the temporary _justFilled tags before sending to DB
-      const cleanQuestions = questions.map(q => {
-        const { _justFilled, ...rest } = q;
-        return rest;
-      });
+      const cleanQuestions = questions.map(storedChapterQuestion);
 
       const res = await fetch('/api/chapters', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -530,7 +515,7 @@ export default function Home() {
         const targetQ = questions[jumpIndex];
         if (targetQ) {
             let reasons = [];
-            if (filterYear !== 'All' && (targetQ.isBlank || targetQ.year !== filterYear)) reasons.push("Year Filter");
+            if (filterYear !== 'All' && (targetQ.isBlank || chapterQuestionYear(targetQ) !== filterYear)) reasons.push("Year Filter");
             if (hideBulkLocked && jumpIndex < lockCount) reasons.push("Hide Bulk Locked");
             if (hidePosLocked && targetQ.isPosLocked) reasons.push("Hide Pos Locked");
             if (answerFilter !== 'all') reasons.push("Answer filter");
@@ -860,7 +845,7 @@ export default function Home() {
   const generateId = () => uuidv4();
   const getYearOptions = () => { let opts = []; for (let y = Math.max(2026, new Date().getFullYear()); y >= 1983; y--) opts.push(y); return opts; };
 
-  const availableYears = ['All', ...Array.from(new Set(questions.filter(q => !q.isBlank && q.year).map(q => q.year))).sort((a, b) => parseInt(b) - parseInt(a))];
+  const availableYears = ['All', ...Array.from(new Set(questions.filter(q => !q.isBlank).map(chapterQuestionYear).filter(Boolean))).sort((a, b) => Number(b) - Number(a))];
 
   const processExtractedQuestions = (textStr, startIndexOffset = 0) => {
     if (!textStr || !textStr.trim()) return [];
@@ -990,7 +975,9 @@ if (letter) {
 finalValue = finalValue.replace(/IMG:opt[a-d]/i, `IMG:${expectedNum}${letter}`);
 }
 }
-return { ...q, [field]: finalValue };
+const updated = { ...q, [field]: finalValue };
+if (['year', 'examPaper', 'setNum', 'paperQuestionNumber', 'gateOverflowUrl'].includes(field)) delete updated.paperReference;
+return updated;
 }
 return q;
 }));
@@ -1195,7 +1182,7 @@ const handleExportAllImages = async () => {
   const renderPreviewImage = (imageName, ext, key, compact = false) => {
     const imagePath = buildImagePath(imageName, ext);
     const isMissing = imageErrors.has(imagePath);
-    const image = <img src={`${imagePath}?t=${imgCacheBuster}`} onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)} alt="Question diagram" style={{ maxWidth: '100%', maxHeight: compact ? '80px' : aptitudeChapter ? '360px' : '200px', verticalAlign: 'middle' }} />;
+    const image = <img loading="lazy" decoding="async" src={`${imagePath}?t=${imgCacheBuster}`} onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)} alt="Question diagram" style={{ maxWidth: '100%', maxHeight: compact ? '80px' : aptitudeChapter ? '360px' : '200px', verticalAlign: 'middle' }} />;
     return (
       <div key={key} style={{ border: `1px dashed ${isMissing ? '#f38ba8' : '#74c7ec'}`, padding: '10px', textAlign: 'center', margin: '10px 0' }}>
         {aptitudeChapter && !isMissing ? <a href={imagePath} target="_blank" rel="noopener noreferrer" aria-label="Open full-size question diagram" title="Open full-size question diagram">{image}</a> : image}
@@ -1238,11 +1225,11 @@ const handleExportAllImages = async () => {
 
   const renderOptionText = (optText, ext) => {
     if (!optText) return null;
-    if (!optText.startsWith('IMG:')) return optText;
+    if (!optText.startsWith('IMG:')) return <ChapterMath text={optText}>{optText}</ChapterMath>;
     const imageName = optText.slice(4).trim();
     const imagePath = buildImagePath(imageName, ext);
     const isMissing = imageErrors.has(imagePath);
-    const image = <img src={`${imagePath}?t=${imgCacheBuster}`} onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)} alt="Option diagram" style={{ maxWidth: 'calc(100% - 44px)', maxHeight: aptitudeChapter ? '160px' : '60px', height: 'auto', objectFit: 'contain', boxSizing: 'border-box', verticalAlign: 'middle', border: `2px solid ${isMissing ? '#f38ba8' : '#45475a'}`, borderRadius: '4px', marginLeft: '10px' }} />;
+    const image = <img loading="lazy" decoding="async" src={`${imagePath}?t=${imgCacheBuster}`} onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)} alt="Option diagram" style={{ maxWidth: 'calc(100% - 44px)', maxHeight: aptitudeChapter ? '160px' : '60px', height: 'auto', objectFit: 'contain', boxSizing: 'border-box', verticalAlign: 'middle', border: `2px solid ${isMissing ? '#f38ba8' : '#45475a'}`, borderRadius: '4px', marginLeft: '10px' }} />;
     if (!aptitudeChapter || isMissing) return image;
     return <a href={imagePath} target="_blank" rel="noopener noreferrer" aria-label="Open full-size option diagram" title="Open full-size option diagram" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>{image}</a>;
   };
@@ -1252,7 +1239,7 @@ const handleExportAllImages = async () => {
   let filterMinIdx = -1;
   let filterMaxIdx = -1;
   if (filterYear !== 'All') {
-      const yearIndices = questions.map((q, i) => (q.year === filterYear && !q.isBlank ? i : -1)).filter(i => i !== -1);
+      const yearIndices = questions.map((q, i) => (chapterQuestionYear(q) === filterYear && !q.isBlank ? i : -1)).filter(i => i !== -1);
       if (yearIndices.length > 0) {
           filterMinIdx = Math.min(...yearIndices);
           filterMaxIdx = Math.max(...yearIndices);
@@ -1281,19 +1268,16 @@ const handleExportAllImages = async () => {
     setAnswerFilterIds(new Set(questions.filter(q => !q.isBlank && (value === 'missing' ? !answerKeyComplete(q) : answerKeyComplete(q))).map(q => q.id)));
   };
   const jumpToNextMissingAnswer = () => {
-    const missing = questions.flatMap((q, idx) => (!q.isBlank && !answerKeyComplete(q)) ? [idx + 1] : []);
+    const missing = orderedQuestions.flatMap(({ question, index }) => (!question.isBlank && !answerKeyComplete(question)) ? [index + 1] : []);
     if (!missing.length) return showToast('Every question has an answer key.', 'info');
     const shown = missing.filter(qNum => document.getElementById(`question-${qNum}`));
     if (!shown.length) return showToast('Questions without an answer key are hidden by your filters.', 'error');
     const rect = qNum => document.getElementById(`question-${qNum}`)?.getBoundingClientRect();
     // Continue after the last jump while it is on screen; otherwise from the first card on screen.
-    let pivot = lastMissingJumpRef.current;
+    const pivot = lastMissingJumpRef.current;
     const pivotRect = pivot ? rect(pivot) : null;
-    if (!pivotRect || pivotRect.bottom <= 0 || pivotRect.top >= window.innerHeight) {
-      const firstOnScreen = questions.findIndex((q, idx) => (rect(idx + 1)?.bottom ?? 0) > 0);
-      pivot = Math.max(0, firstOnScreen);
-    }
-    const next = shown.find(qNum => qNum > pivot) ?? shown[0];
+    const next = pivotRect && pivotRect.bottom > 0 && pivotRect.top < window.innerHeight && shown.includes(pivot)
+      ? shown[(shown.indexOf(pivot) + 1) % shown.length] : shown.find(qNum => rect(qNum)?.bottom > 0) ?? shown[0];
     lastMissingJumpRef.current = next;
     jumpToSpecificQuestion(next, 'blank');
   };
@@ -1351,6 +1335,11 @@ const handleExportAllImages = async () => {
     <button onClick={scrollToTop} style={{ background: '#45475a', color: '#cdd6f4', border: 'none', padding: '8px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '16px' }} title="Scroll to top">⬆️</button>
     <button onClick={scrollToBottom} style={{ background: '#45475a', color: '#cdd6f4', border: 'none', padding: '8px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: '16px' }} title="Scroll to bottom">⬇️</button>
   </>;
+  const renderOrderSelect = () => <select aria-label="Sort by year" value={questionOrder} onChange={event => setQuestionOrder(event.target.value)}>
+    <option value="chapter">Chapter order</option>
+    <option value="year-asc">Year · Oldest first</option>
+    <option value="year-desc">Year · Newest first</option>
+  </select>;
   const renderReviewControls = (compact) => <>
     <div className={styles.segmented} role="group" aria-label="Layout">
       <button type="button" aria-pressed={!previewOnly} onClick={() => changeReviewView({ previewOnly: false })}>{compact ? 'Editor' : 'Editor + preview'}</button>
@@ -1392,7 +1381,19 @@ const handleExportAllImages = async () => {
 
       <header className={styles.heading}>
         <div><p className={styles.eyebrow}>G4Gate · Creator workspace</p><h1>From question to publication.</h1><p className={styles.subtitle}>Edit your PYQs, prepare PDFs, and create your next YouTube upload.</p></div>
-        <nav className={styles.links} aria-label="Workspace tools"><Link href="/yearwise" target="_blank">Year-wise practice ↗</Link><Link href="/gatemock" target="_blank">GATE Mock ↗</Link><Link href="/gatemock/admin" target="_blank">Paper coverage ↗</Link><Link href="/scraper" target="_blank">Scraper ↗</Link><Link href="/scraped-view" target="_blank">Scraped questions ↗</Link><Link href="/status" target="_blank">Chapter status ↗</Link><Link href="/pdf-tracker" target="_blank">PDF tracker ↗</Link><Link href="/gateyearpaperpdf" target="_blank">Year paper prompts ↗</Link><Link href="/gatetopicanswers" target="_blank">Topic answer prompts ↗</Link><Link href="/diagram-maker" target="_blank">Diagram studio ↗</Link><Link href="/kmap-maker" target="_blank">K-Map studio ↗</Link></nav>
+        <nav className={styles.practiceLinks} aria-label="PYQ practice">
+          <Link href="/yearwise" className={`${styles.practiceLink} ${styles.yearwiseLink}`} target="_blank">
+            <span className={styles.practiceIcon} aria-hidden="true">▦</span>
+            <span><strong>Year-wise practice</strong><small>Practice full GATE CS &amp; IT papers.</small></span>
+            <span className={styles.practiceArrow} aria-hidden="true">↗</span>
+          </Link>
+          <Link href="/subjectwiseallque" className={styles.practiceLink} target="_blank">
+            <span className={styles.practiceIcon} aria-hidden="true">▤</span>
+            <span><strong>All questions by subject</strong><small>Browse unique questions across chapters and export any range.</small></span>
+            <span className={styles.practiceArrow} aria-hidden="true">↗</span>
+          </Link>
+        </nav>
+        <nav className={styles.links} aria-label="Workspace tools"><Link href="/gatemock" target="_blank">GATE Mock ↗</Link><Link href="/gatemock/admin" target="_blank">Paper coverage ↗</Link><Link href="/scraper" target="_blank">Scraper ↗</Link><Link href="/scraped-view" target="_blank">Scraped questions ↗</Link><Link href="/status" target="_blank">Chapter status ↗</Link><Link href="/pdf-tracker" target="_blank">PDF tracker ↗</Link><Link href="/gateyearpaperpdf" target="_blank">Year paper prompts ↗</Link><Link href="/gatetopicanswers" target="_blank">Topic answer prompts ↗</Link><Link href="/diagram-maker" target="_blank">Diagram studio ↗</Link><Link href="/kmap-maker" target="_blank">K-Map studio ↗</Link></nav>
       </header>
       <section className={styles.chapterBar} aria-label="Current chapter">
         <div style={{ flex: '1 1 200px' }}>
@@ -1542,6 +1543,7 @@ const handleExportAllImages = async () => {
             <select aria-label="View year" value={filterYear} onChange={(e) => setFilterYear(e.target.value)}>
               {availableYears.map(y => <option key={y} value={y}>{y === 'All' ? 'All years' : y}</option>)}
             </select>
+            {questions.length > 0 && renderOrderSelect()}
             {renderSearchBox()}
             {renderJumpForm()}
             {renderScrollButtons()}
@@ -1562,6 +1564,7 @@ const handleExportAllImages = async () => {
             {availableYears.map(y => <option key={y} value={y}>{y}</option>)}
           </select>
         </div>
+        {questions.length > 0 && <label className={styles.yearOrder}>Sort by year{renderOrderSelect()}</label>}
 
         {/* --- NEW: LOCK VISIBILITY TOGGLES --- */}
         <div style={{ flex: '1 1 150px', display: 'flex', flexDirection: 'column', gap: '5px', background: '#181825', padding: '5px 10px', borderRadius: '6px', border: '1px solid #45475a' }}>
@@ -1594,7 +1597,7 @@ const handleExportAllImages = async () => {
         </div>
         {!questions.length && <div className={styles.empty}><h2>Your chapter starts here</h2><p>Choose a subject, chapter, and question count above, then click Load Database. You can also paste questions below to start editing.</p><a href="#paste_section" style={{ color: '#89b4fa' }}>Add questions ↓</a></div>}
       <div id="questions_container" className={previewOnly && previewColumns === 2 ? styles.reviewGrid : undefined}>
-        {questions.map((q, idx) => {
+        {orderedQuestions.map(({ question: q, index: idx }) => {
           const qNum = idx + 1;
           const isBulkLocked = idx < lockCount;
 
@@ -1606,7 +1609,7 @@ const handleExportAllImages = async () => {
               // Extending by +/- 1 so a blank right before the first or right after the last question is visible.
               const isNearYear = filterMinIdx !== -1 && (idx >= filterMinIdx - 1 && idx <= filterMaxIdx + 1);
               if (!isNearYear) return null;
-            } else if (q.year !== filterYear) {
+            } else if (chapterQuestionYear(q) !== filterYear) {
               return null;
             }
           }
@@ -1672,15 +1675,13 @@ const handleExportAllImages = async () => {
           const hasOptions = q.optA || q.optB || q.optC || q.optD;
           const preview = renderQuestionPreview(q, imageList);
           const updateAnswer = patch => { setQuestions(current => current.map(item => item.id === q.id ? { ...item, ...patch } : item)); setIsDirty(true); };
-          const paperNumber = q.paperQuestionNumber ? ` · Paper Q${q.paperQuestionNumber}` : '';
-          const bookNumber = q.source?.questionNumber && q.source.questionNumber !== q.paperQuestionNumber ? ` · Book Q${q.source.questionNumber}` : '';
-          const previewMeta = `[GATE ${q.examPaper || 'CS'} ${q.year}${q.setNum ? ` (Set-${q.setNum})` : ''} | ${q.marks} Mark${q.questionType ? ` | ${q.questionType}` : ''}]${paperNumber}${bookNumber}`;
+          const previewMeta = questionHeaderLabel(q);
           const previewLinks = <>
             {safeSolutionUrl(q.solutionUrl) && <a href={safeSolutionUrl(q.solutionUrl)} target="_blank" rel="noopener noreferrer" style={{ color: '#89dceb' }}>Watch video solution ↗</a>}
             {safeGateOverflowUrl(q.gateOverflowUrl) && <a href={safeGateOverflowUrl(q.gateOverflowUrl)} target="_blank" rel="noopener noreferrer" style={{ color: '#a6e3a1' }}>GateOverflow solution ↗</a>}
           </>;
           const previewMain = <>
-            <div>{preview.content}</div>
+            <ChapterMath text={q.text} as="div"><div>{preview.content}</div></ChapterMath>
 
             {q.code && !preview.containsCodeTag && <div style={{ background: '#181825', padding: '10px', border: '1px solid #45475a', fontFamily: 'monospace', whiteSpace: 'pre-wrap', margin: '10px 0' }}>{q.code}</div>}
 
@@ -1706,7 +1707,7 @@ const handleExportAllImages = async () => {
           if (!isEditing) {
             const insertLocked = isBulkLocked || q.isPosLocked;
             return (
-              <div key={q.id} id={`question-${qNum}`} className={styles.reviewItem} style={{ scrollMarginTop: '160px', gridColumn: activePasteIndex === idx ? '1 / -1' : undefined }}>
+              <div key={q.id} id={`question-${qNum}`} className={`${styles.reviewItem} ${styles.deferredCard}`} style={{ scrollMarginTop: '160px', gridColumn: activePasteIndex === idx ? '1 / -1' : undefined }}>
                 {activePasteIndex === idx && inlinePasteBox}
                 <article className={`${styles.reviewCard} ${answerKeyComplete(q) ? styles.reviewDone : styles.reviewMissing}`} style={{ opacity: isBulkLocked ? 0.85 : 1 }}>
                   <header className={styles.reviewHeader}>
@@ -1727,7 +1728,7 @@ const handleExportAllImages = async () => {
           }
 
           return (
-            <div key={q.id} id={`question-${qNum}`} style={{ scrollMarginTop: '160px', opacity: isBulkLocked ? 0.85 : 1, gridColumn: '1 / -1' }}>
+            <div key={q.id} id={`question-${qNum}`} className={styles.deferredEditor} style={{ scrollMarginTop: '160px', opacity: isBulkLocked ? 0.85 : 1, gridColumn: '1 / -1' }}>
               <div style={{ textAlign: 'center', margin: '5px 0 10px 0', display: 'flex', justifyContent: 'center', gap: '10px' }}>
                 {activePasteIndex === idx ? (
                   inlinePasteBox

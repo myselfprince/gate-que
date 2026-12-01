@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import AdmZip from 'adm-zip';
 import { exportQuestionPdf, PdfExportError } from '@/lib/pdf-export.mjs';
+import { withExportPaperReferences } from '@/lib/paper-reference-server.mjs';
 import { jsonError, parseJson, rateLimit, requireMutationAccess, validateExportPayload, ValidationError } from '@/lib/api-utils';
 
 export const runtime = 'nodejs';
@@ -15,7 +16,7 @@ export async function POST(request) {
     const payload = validateExportPayload(body);
     const format = body.format || 'zip';
     if (!['pdf', 'zip'].includes(format)) return jsonError('Choose PDF or ZIP export.');
-    const result = await exportQuestionPdf(payload, { signal: request.signal });
+    const result = await exportQuestionPdf(await withExportPaperReferences(payload), { signal: request.signal });
     const headers = { 'Cache-Control': 'no-store', 'X-PDF-Pages': String(result.report.pages), 'X-PDF-Warnings': String(result.report.warnings.length) };
     if (format === 'pdf') return new NextResponse(new Uint8Array(result.pdf), { headers: { ...headers, 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="gate-pyqs.pdf"' } });
     const zip = new AdmZip();

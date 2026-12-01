@@ -3,12 +3,13 @@ import { LATEX_CHOICE_PREAMBLE } from './latex-choice-layout.mjs';
 import { normalizePdfSettings, PDF_PAGE_SIZES, questionPdfSettings } from './pdf-settings.mjs';
 import { documentTitle, pageDecorations, watermarkTex, YOUTUBE_ICON_TEX } from './pdf-decorations.mjs';
 import { answerTogglePreamble, ANSWER_TOGGLE_CATALOG } from './pdf-answers.mjs';
+import { questionHeaderLabel } from './paper-reference.mjs';
 
 // Both PDF and editable-source exports use this layout. Each complete question
 // is measured first. Long prose is reflowed at a smaller font while the box
 // keeps its full width; shrinking the entire box also narrowed the text column.
 export function buildQuestionPages({ subject, chapter, questions, pdfSettings }, {
-  startIndex = 0, totalQuestions = questions.length, imageRoot = 'images',
+  startIndex = 0, pageOffset = 0, totalQuestions = questions.length, imageRoot = 'images',
 } = {}) {
   collectLatexImages(questions);
   const settings = normalizePdfSettings(pdfSettings);
@@ -55,14 +56,14 @@ ${settings.answerMode === 'toggle' ? answerTogglePreamble(foreground) : ''}
     const codeAndDiagramColumns = q.optLayout === '4col' && q.code && ['optA','optB','optC','optD'].every(k=>q[k]?.startsWith('IMG:'));
     const codeWidth = codeAndDiagramColumns ? '0.43\\textwidth' : style.fontSize > 18 ? `${(1 / Number((style.fontSize / 18).toFixed(3))).toFixed(6)}\\textwidth` : '\\textwidth';
     if (index) source += '\\clearpage\n';
-    const decorations = pageDecorations({ settings, question: q, page: startIndex + index + 1, total: totalQuestions, foreground });
+    const decorations = pageDecorations({ settings, question: q, page: pageOffset + startIndex + index + 1, total: totalQuestions, foreground });
     const showTitle = settings.titleMode === 'every' || (settings.titleMode === 'first' && startIndex + index === 0);
     const box = (name, content) => content ? `\\begin{lrbox}{\\${name}}\\begin{minipage}{\\textwidth}\n${content}\\par\\end{minipage}\\end{lrbox}\n` : `\\sbox{\\${name}}{}\n`;
     source += watermarkTex(settings, foreground);
     source += box('pageheaderbox', decorations.top) + box('pagefooterbox', decorations.bottom);
     source += `\\setlength{\\questionheight}{\\dimexpr\\textheight-32pt-\\ht\\pageheaderbox-\\dp\\pageheaderbox-\\ht\\pagefooterbox-\\dp\\pagefooterbox-${settings.workingLines ? (settings.workingLines + 1) * 14 : 0}pt\\relax}\n`;
     const number = String(startIndex + index + 1);
-    const meta = `GATE ${q.examPaper || 'CS'} ${q.year || ''}${q.setNum ? ` (Set-${q.setNum})` : ''} | ${q.marks || '1'} Mark${q.questionType ? ` | ${q.questionType}` : ''}`;
+    const meta = questionHeaderLabel(q);
     // Capture verbatim code once outside conditionals. The measured question
     // can then reflow at full width, independently scaling the saved listing.
     const codeReference = '\n\\par\\medskip\\noindent\\scalebox{\\questioncodescale}{\\usebox{\\questioncodebox}}\\par\\medskip\n';
@@ -83,7 +84,7 @@ ${settings.answerMode === 'toggle' ? answerTogglePreamble(foreground) : ''}
 \\begin{lrbox}{\\questionbox}
 \\begin{minipage}[t]{\\textwidth}
 ${showTitle ? `{\\${{ left: 'raggedright', center: 'centering', right: 'raggedleft' }[settings.titleAlignment]}\\fontsize{${settings.titleFontSize}}{${settings.titleFontSize + 4}}\\selectfont\\color{${foreground}!65} ${title}\\par}\n\\vspace{8pt}\n{\\color{${foreground}!30}\\hrule height 0.4pt}\n\\vspace{18pt}` : ''}
-${settings.showQuestionNumber || settings.showQuestionMeta ? `{\\fontsize{15}{21}\\selectfont\\bfseries ${settings.showQuestionNumber ? escapeLatex(q.printedLabel || number) : ''}${settings.showQuestionNumber && settings.showQuestionMeta ? '\\quad ' : ''}${settings.showQuestionMeta ? `[${escapeLatex(meta)}]` : ''}\\par}\n\\vspace{12pt}` : ''}
+${settings.showQuestionNumber || settings.showQuestionMeta ? `{\\fontsize{15}{21}\\selectfont\\bfseries ${settings.showQuestionNumber ? escapeLatex(q.printedLabel || number) : ''}${settings.showQuestionNumber && settings.showQuestionMeta ? '\\quad ' : ''}${settings.showQuestionMeta ? escapeLatex(meta) : ''}\\par}\n\\vspace{12pt}` : ''}
 \\fontsize{${fontSize}}{${(fontSize * style.lineSpacing).toFixed(2)}}\\selectfont
 \\questionbody
 \\par

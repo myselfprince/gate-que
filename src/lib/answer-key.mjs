@@ -3,6 +3,7 @@ import { normalizePdfSettings } from './pdf-settings.mjs';
 import { documentTitle, latexLink } from './pdf-decorations.mjs';
 import { storedAnswerText } from './question-answers.mjs';
 import { normalizeGateOverflowUrl } from './solution-links.mjs';
+import { questionExamLabel, questionPaperNumberLabel } from './paper-reference.mjs';
 
 export function buildAnswerKey({ subject, chapter, questions, pdfSettings }) {
   const settings = normalizePdfSettings(pdfSettings);
@@ -22,7 +23,9 @@ export function buildAnswerKey({ subject, chapter, questions, pdfSettings }) {
     const note = question.specialNote ? '\\par\\smallskip\\textbf{' + (paper ? 'Source note' : 'Admin special note') + ':} ' + latexText(question.specialNote) : '';
     const heading = '\\textbf{' + escapeLatex(label) + '}';
     const item = paper ? '\\item[] ' + heading + '\\enspace' : '\\item[' + heading + ']';
-    return [`\\typeout{GATEANSWER:${index + 1}}\n${item} ${display}${note}\n`];
+    const paperLabel = questionPaperNumberLabel(question);
+    const source = paperLabel ? `\\par {\\footnotesize ${escapeLatex(`${questionExamLabel(question)} | ${paperLabel}`)}}` : '';
+    return [`\\typeout{GATEANSWER:${index + 1}}\n${item} ${display}${source}${note}\n`];
   }).join('');
   return `\\documentclass[12pt,a4paper]{article}
 \\usepackage[utf8]{inputenc}

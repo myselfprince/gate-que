@@ -3,6 +3,7 @@ import dbConnect from '@/lib/mongodb';
 import Chapter from '@/models/Chapter';
 import { chapterQuestionWindow, mergeLoadedChapter } from '@/lib/chapter-loading.mjs';
 import { applyChapterPatch, ChapterSyncConflict } from '@/lib/chapter-sync.mjs';
+import { withPaperReferences } from '@/lib/paper-reference-server.mjs';
 import { jsonError, parseJson, requireMutationAccess, requireReadAccess, unexpectedError, validateChapterIdentity, validateChapterPatch, validateChapterPayload, ValidationError } from '@/lib/api-utils';
 
 export const runtime = 'nodejs';
@@ -143,6 +144,9 @@ export async function GET(request) {
             : { $slice: [allQuestions, window.offset, window.limit ?? { $max: [1, totalQuestions] }] },
         } },
       ]);
+      if (data && searchParams.get('paperReferences') === '1') {
+        data.questions = await withPaperReferences(data.questions, identity.subject, identity.chapter);
+      }
       return NextResponse.json({ success: true, data: data ?? null });
     } else {
       await dbConnect();

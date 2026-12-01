@@ -1,4 +1,37 @@
+import { questionPaperReference } from './paper-reference.mjs';
+
 export const QUESTION_LOAD_OPTIONS = [10, 25, 50, 100, 'all'];
+export const CHAPTER_LOAD_BATCH = 50;
+
+export const chapterQuestionYear = question => String(questionPaperReference(question)?.year || question.year || '');
+
+export function chapterQuestionOrder(questions, order) {
+  const numbered = questions.map((question, index) => ({ question, index }));
+  if (order === 'chapter') return numbered;
+  const year = q => !q.isBlank && /^(?:19|20)\d{2}$/.test(chapterQuestionYear(q)) ? Number(chapterQuestionYear(q)) : 0;
+  const direction = order === 'year-asc' ? 1 : -1;
+  return numbered.map(item => ({ ...item, year: year(item.question) }))
+    .sort((a, b) => a.year && b.year ? (a.year - b.year) * direction : Number(Boolean(b.year)) - Number(Boolean(a.year)));
+}
+
+export async function loadChapterPages(readPage, { offset = 0, count = Infinity, expectedRevision } = {}) {
+  let result = null;
+  do {
+    const received = result?.questions.length || 0;
+    const next = await readPage(offset + received, Math.min(CHAPTER_LOAD_BATCH, count - received));
+    if (!next && !result && expectedRevision === undefined) return null;
+    if (!next || (expectedRevision !== undefined && next.updatedAt !== expectedRevision)
+      || (result && (next.updatedAt !== result.updatedAt || next.totalQuestions !== result.totalQuestions))) {
+      throw new Error('This chapter changed in the database. Reload the chapter before loading more.');
+    }
+    if (!Array.isArray(next.questions) || (!next.questions.length && offset + received < next.totalQuestions)) {
+      throw new Error('Could not load the requested questions.');
+    }
+    result ||= { ...next, questions: [] };
+    result.questions.push(...next.questions);
+  } while (result.questions.length < count && offset + result.questions.length < result.totalQuestions);
+  return result;
+}
 
 export function chapterQuestionWindow(searchParams) {
   const rawLimit = searchParams.get('limit');

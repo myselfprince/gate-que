@@ -249,7 +249,7 @@ export default function ThumbnailStudio({ subject, chapter, questions, metadata,
   }
   const { template, theme, textSide, contentWidth, fontSize, accent, brand, showAnswer, backgroundColor, customBackground, showQuestion } = settings;
   const previewRequest = JSON.stringify({ subject, chapter, questions: question ? [question] : [], questionNumbers: [entry?.index], headlines: [entry?.topic || ''], questionIndex: 0, thumbnailSettings: { template, theme, textSide, contentWidth, fontSize, accent, brand, showAnswer, backgroundColor, customBackground, showQuestion } });
-  const previews = useThumbnailPreviews({ subject, chapter, questions, metadata, settings, ready, selectedId: entry?.question_id, revision });
+  const previews = useThumbnailPreviews({ subject, chapter, questions, metadata, settings, ready: ready && active, selectedId: entry?.question_id, revision });
   const rendered = previews.images.get(entry?.question_id);
   const preview = rendered?.dataUrl || '';
   const currentPreview = Boolean(preview);

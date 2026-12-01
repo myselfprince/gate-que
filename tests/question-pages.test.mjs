@@ -12,7 +12,7 @@ test('question-page layout uses full width, a dark theme and one page boundary p
   assert.equal((tex.match(/\\clearpage/g) || []).length, 34);
   assert.match(tex, /\\PackageError\{G4Gate\}/);
   assert.doesNotMatch(tex, /multicols|\\begin\{questions\}|Answer key|\\\\n\\end\{tabular\}/);
-  assert.match(tex, /GATE CS 2024 \(Set-2\)/);
+  assert.ok(tex.includes('[GATE CS 2024 | 1 Mark | MSQ] · Set 2'));
   assert.match(tex, /35 \/ 35/);
   assert.deepEqual([...tex.matchAll(/% Question page ([^\n]+)/g)].map(match => match[1]), Array.from({ length: 35 }, (_, index) => String(index + 1)));
   assert.doesNotMatch(tex, /\\bfseries 2\.1\\quad/);

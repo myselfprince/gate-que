@@ -7,7 +7,8 @@ import { createHash } from 'node:crypto';
 import { PDFDocument, PDFName } from 'pdf-lib';
 import { load } from 'cheerio';
 import { buildQuestionPages } from './question-pages.mjs';
-import { collectLatexImages } from './latex-source.mjs';
+import { collectLatexImageEntries } from './latex-source.mjs';
+import { readQuestionExportImage } from './question-export-assets.mjs';
 import { preparePdfArtwork } from './pdf-artwork.mjs';
 import { normalizePdfSettings, PDF_PAGE_SIZES } from './pdf-settings.mjs';
 import { expectedWebsiteLinks, visibleSolutionUrl, visibleGateOverflowUrl } from './pdf-decorations.mjs';
@@ -54,14 +55,16 @@ export async function mergeQuestionPdfs(parts, expectedPages, title = 'G4Gate qu
 }
 
 // HTTP and CLI share the same compiler. Combining PDF pages does not reflow text.
-export async function exportQuestionPdf(payload, { projectRoot = process.cwd(), assetDirectory, checkpointDirectory, onProgress = async () => {}, signal } = {}) {
+export async function exportQuestionPdf(payload, {
+  projectRoot = process.cwd(), assetDirectory, checkpointDirectory, onProgress = async () => {}, signal,
+  pageOffset = 0, pageTotal = payload.questions?.length,
+} = {}) {
   const { subject, chapter, questions } = payload;
   if (!Array.isArray(questions) || !questions.length) throw new PdfExportError('At least one question is required.');
   for (const segment of [subject, chapter]) {
     if (typeof segment !== 'string' || !segment.trim() || /[\\/\x00-\x1f]/.test(segment) || segment.includes('..')) throw new PdfExportError('Invalid chapter location.');
   }
-  const sourceImages = assetDirectory || path.resolve(projectRoot, 'public', subject, chapter);
-  const imageFiles = collectLatexImages(questions);
+  const imageFiles = collectLatexImageEntries(questions);
   const settings = normalizePdfSettings(payload.pdfSettings);
   if (checkpointDirectory) await fs.mkdir(checkpointDirectory, { recursive: true });
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gate-pyq-pdf-'));
@@ -72,13 +75,14 @@ export async function exportQuestionPdf(payload, { projectRoot = process.cwd(), 
     const preparedImages = path.join(directory, 'images');
     if (imageFiles.length) await fs.mkdir(preparedImages);
     const assetHashes = {};
-    for (const file of imageFiles) {
+    for (const asset of imageFiles) {
+      const { file } = asset;
       signal?.throwIfAborted();
       let bytes;
-      try { bytes = await fs.readFile(path.join(sourceImages, file)); }
+      try { bytes = await readQuestionExportImage(payload, asset, { projectRoot, assetDirectory }); }
       catch (error) {
         if (error.code !== 'ENOENT') throw error;
-        throw new PdfExportError(`An image is missing: ${file}`, { file });
+        throw new PdfExportError(`An image is missing: ${asset.chapter ? asset.chapter + ' / ' : ''}${asset.source}`, { file: asset.source });
       }
       if (!/\.(png|jpe?g)$/i.test(file)) throw new PdfExportError(`Convert ${file} to PNG or JPEG before PDF export.`, { file });
       const artwork = await preparePdfArtwork(file, bytes, settings.theme);
@@ -91,7 +95,9 @@ export async function exportQuestionPdf(payload, { projectRoot = process.cwd(), 
       const batch = questions.slice(index, index + PDF_BATCH_SIZE);
       const batchDirectory = path.join(directory, `part-${number}`);
       await fs.mkdir(batchDirectory);
-      const tex = buildQuestionPages({ ...payload, questions: batch }, { startIndex: index, totalQuestions: questions.length, imageRoot: '../images' });
+      const tex = buildQuestionPages({ ...payload, questions: batch }, {
+        startIndex: index, pageOffset, totalQuestions: pageTotal, imageRoot: '../images',
+      });
       const digest = createHash('sha256').update(tex).update(JSON.stringify(assetHashes)).digest('hex');
       const checkpoint = checkpointDirectory && path.join(checkpointDirectory, `part-${number}`);
       if (checkpoint) {
@@ -124,8 +130,8 @@ export async function exportQuestionPdf(payload, { projectRoot = process.cwd(), 
           : /does not fit at minimum font/.test(error.stdout || '') ? 'This question does not fit at the minimum font size. Reduce its text or diagram size in PDF settings.'
           : error.killed ? 'Compilation timed out.' : 'Check this question’s math, code and image references.';
         const question = questions[questionIndex - 1];
-        const label = String(questionIndex);
-        throw new PdfExportError(`PDF failed near export question ${questionIndex} (Q${label}). ${reason}`, { questionIndex, questionId: question?.id, questionNumber: label, part: number }, error);
+        const label = question?.assetChapter && question.printedLabel ? question.printedLabel : 'Q' + questionIndex;
+        throw new PdfExportError(`PDF failed near export question ${questionIndex} (${label}). ${reason}`, { questionIndex, questionId: question?.id, questionNumber: label.slice(1), part: number }, error);
       }
       const batchWarnings = output.split(/\r?\n/).filter(line => /Overfull|GATEFITWARNING/.test(line)).map(message => ({ part: number, message }));
       for (const match of output.matchAll(/GATEFIT:(\d+):FONT:(\d+)/g)) {
@@ -184,7 +190,10 @@ export async function exportQuestionPdf(payload, { projectRoot = process.cwd(), 
       } catch (error) {
         if (signal?.aborted) throw error;
         const markers = [...(error.stdout || '').matchAll(/GATEANSWER:(\d+)/g)];
-        throw new PdfExportError(`Answer key failed near question ${markers.at(-1)?.[1] || 1}. Check the stored answer’s math.`, {}, error);
+        const index = Number(markers.at(-1)?.[1] || 1);
+        const question = questions[index - 1];
+        const label = question?.assetChapter && question.printedLabel ? question.printedLabel : index;
+        throw new PdfExportError(`Answer key failed near question ${label}. Check the stored answer’s math.`, {}, error);
       }
       answerKey = await fs.readFile(path.join(directory, 'answer-key.pdf'));
       answerKeyPages = (await PDFDocument.load(answerKey)).getPageCount();

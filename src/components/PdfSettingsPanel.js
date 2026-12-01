@@ -6,8 +6,10 @@ import PdfDecorationSettings from './PdfDecorationSettings';
 import { loadWorkspaceSetting, workspaceSettingSaver } from '@/lib/workspace-settings-client';
 import styles from './PdfSettingsPanel.module.css';
 
-const storageKey = 'gate-pdf-settings-v2';
-export default function PdfSettingsPanel({ settings, onChange, onValidityChange }) {
+export default function PdfSettingsPanel({ settings, onChange, onValidityChange, settingKey = 'pdf' }) {
+  const subjectDesign = settingKey === 'subject-pdf';
+  const storageKey = subjectDesign ? 'gate-subject-pdf-settings-v1' : 'gate-pdf-settings-v2';
+  const designScope = subjectDesign ? 'subject-wide exports' : 'every subject, chapter and topic';
   const [templates, setTemplates] = useState({});
   const [name, setName] = useState('');
   const [notice, setNotice] = useState('');
@@ -26,7 +28,7 @@ export default function PdfSettingsPanel({ settings, onChange, onValidityChange 
   useEffect(() => {
     let cancelled = false;
     const messages = { pending: 'Saving to the database…', saving: 'Saving to the database…', saved: 'Settings saved to the database.' };
-    const saving = workspaceSettingSaver('pdf', { onStatus: (status, error) => {
+    const saving = workspaceSettingSaver(settingKey, { onStatus: (status, error) => {
       if (!cancelled) setNotice(status === 'error' ? `Not saved: ${error.message} Your changes stay active on this page; change a setting again to retry.` : messages[status]);
     } });
     saver.current = saving;
@@ -37,13 +39,13 @@ export default function PdfSettingsPanel({ settings, onChange, onValidityChange 
     let local = null;
     try {
       const current = localStorage.getItem(storageKey);
-      const saved = JSON.parse(current || localStorage.getItem('gate-pdf-settings-v1') || 'null');
+      const saved = JSON.parse(current || (!subjectDesign && localStorage.getItem('gate-pdf-settings-v1')) || 'null');
       const normalize = current ? normalizePdfSettings : migrateLegacyPdfSettings;
       if (saved?.settings) local = { settings: normalize(saved.settings), templates: Object.fromEntries(Object.entries(saved.templates || {}).map(([key, value]) => [key, normalize(value)])) };
     } catch { /* An unreadable browser copy is ignored; the database copy is authoritative. */ }
-    loadWorkspaceSetting('pdf').then(value => {
+    loadWorkspaceSetting(settingKey).then(value => {
       if (cancelled || edited.current) return;
-      if (value) { apply(value); setNotice('Settings loaded. One design is used for every subject, chapter and topic.'); }
+      if (value) { apply(value); setNotice(`Settings loaded. One design is used for ${designScope}.`); }
       else if (local) { apply(local); saving.save(local); setNotice('Settings from this browser are being copied to the database…'); }
     }, error => {
       if (cancelled || edited.current) return;
@@ -51,7 +53,7 @@ export default function PdfSettingsPanel({ settings, onChange, onValidityChange 
       setNotice(`${error.message} ${local ? 'Using the copy saved in this browser.' : 'Defaults are active.'}`);
     });
     return () => { cancelled = true; saving.dispose(); };
-  }, [onChange]);
+  }, [onChange, settingKey, storageKey, subjectDesign, designScope]);
   function save(next, nextTemplates = templates) {
     edited.current = true;
     onChange(next);
@@ -66,7 +68,7 @@ export default function PdfSettingsPanel({ settings, onChange, onValidityChange 
     try {
       await saver.current?.saveNow({ settings, templates });
       try { localStorage.setItem(storageKey, JSON.stringify({ settings, templates })); } catch { /* Database copy is saved. */ }
-      setNotice(`Saved at ${new Date().toLocaleTimeString()}. These settings now apply to every subject, chapter and topic.`);
+      setNotice(`Saved at ${new Date().toLocaleTimeString()}. These settings now apply to ${designScope}.`);
     } catch (error) {
       setNotice(`Not saved: ${error.message} Your changes stay active on this page; try again.`);
     } finally {
@@ -135,8 +137,8 @@ export default function PdfSettingsPanel({ settings, onChange, onValidityChange 
       </details>
     </div>
     <div className={styles.saveAll}>
-      <button type="button" className={styles.saveAllButton} disabled={invalid || savingAll} onClick={saveForAllTopics}>{savingAll ? 'Saving…' : 'Save settings for all topics'}</button>
-      <p className={styles.hint}>One PDF design is shared by every subject, chapter and topic, and changes also save automatically. Text and diagram sizes set on a single question in the editor still apply to that question.</p>
+      <button type="button" className={styles.saveAllButton} disabled={invalid || savingAll} onClick={saveForAllTopics}>{savingAll ? 'Saving…' : subjectDesign ? 'Save subject export design' : 'Save settings for all topics'}</button>
+      <p className={styles.hint}>One PDF design is shared by {designScope}, and changes also save automatically. Text and diagram sizes set on a single question in the editor still apply to that question.</p>
     </div>
     <p role="status" className={styles.notice}>{notice || 'Settings are saved automatically to the database.'}</p>
   </section>;

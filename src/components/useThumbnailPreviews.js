@@ -2,7 +2,10 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { ThumbnailPreviewCache, reviewPreviewSettings } from '@/lib/thumbnail-preview-cache.mjs';
 
 export default function useThumbnailPreviews({ subject, chapter, questions, metadata, settings, ready, selectedId, revision }) {
-  const manifest = JSON.stringify({ subject, chapter, questions, entries: metadata.map(({ question_id, index, topic }) => ({ question_id, index, topic })), thumbnailSettings: reviewPreviewSettings(settings), revision });
+  const manifest = useMemo(() => JSON.stringify({
+    subject, chapter, questions, entries: metadata.map(({ question_id, index, topic }) => ({ question_id, index, topic })),
+    thumbnailSettings: reviewPreviewSettings(settings), revision,
+  }), [subject, chapter, questions, metadata, settings, revision]);
   const cache = useMemo(() => {
     const source = JSON.parse(manifest);
     const questions = new Map(source.questions.map(question => [question.id, question]));

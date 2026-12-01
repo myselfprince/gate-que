@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chapterQuestionWindow, mergeLoadedChapter } from '../src/lib/chapter-loading.mjs';
+import { chapterQuestionOrder, chapterQuestionWindow, loadChapterPages, mergeLoadedChapter } from '../src/lib/chapter-loading.mjs';
 
 test('question loads accept finite batches and all, with a separate offset', () => {
   for (const count of [10, 25, 50, 100]) {
@@ -14,6 +14,29 @@ test('question loads accept finite batches and all, with a separate offset', () 
 });
 
 const existing = { questions: Array.from({ length: 50 }, (_, i) => ({ id: `q-${i + 1}`, text: `Question ${i + 1}` })), lockCount: 0 };
+
+test('large chapter loads use 50-question requests and reject a revision change before merging', async () => {
+  const questions = Array.from({ length: 125 }, (_, index) => index);
+  const seen = [];
+  const page = async (offset, limit) => {
+    seen.push([offset, limit]);
+    return { totalQuestions: questions.length, questions: questions.slice(offset, offset + limit), updatedAt: 'r1' };
+  };
+  assert.deepEqual((await loadChapterPages(page)).questions, questions);
+  assert.deepEqual(seen, [[0, 50], [50, 50], [100, 50]]);
+  assert.deepEqual((await loadChapterPages(page, { offset: 50, count: 60, expectedRevision: 'r1' })).questions, questions.slice(50, 110));
+  await assert.rejects(loadChapterPages(async (offset, limit) => ({
+    ...await page(offset, limit), updatedAt: offset ? 'r2' : 'r1',
+  })), /changed in the database/);
+});
+
+test('year order uses the verified year, keeps chapter positions and puts placeholders last', () => {
+  const questions = [{ year: '2021' }, { year: '1999', paperReference: { year: '2026' } }, { year: '2018', isBlank: true }, { year: '2004' }];
+  assert.deepEqual(chapterQuestionOrder(questions, 'year-asc').map(item => item.index), [3, 0, 1, 2]);
+  assert.deepEqual(chapterQuestionOrder(questions, 'year-desc').map(item => item.index), [1, 0, 3, 2]);
+  assert.deepEqual(chapterQuestionOrder(questions, 'chapter').map(item => item.index), [0, 1, 2, 3]);
+  assert.equal(questions[1].year, '1999');
+});
 
 test('saving ten edited questions preserves the other forty questions in order', () => {
   const questions = existing.questions.slice(0, 10).map(q => ({ ...q, text: 'Edited' }));
