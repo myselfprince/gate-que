@@ -29,10 +29,14 @@ async function exportSinglePdf(payload, options) {
     const imageDirectory = path.join(directory, 'page-images');
     const files = await renderPdfPageImages(pdfFile, imageDirectory, result.report.pages, signal);
     const images = new AdmZip();
-    for (const [index, file] of files.entries()) {
+    let page = 0;
+    const pageCounts = result.report.questionPageCounts || Array(files.length).fill(1);
+    for (const [index, count] of pageCounts.entries()) {
       const question = payload.questions?.[index];
       const number = question?.assetChapter ? question.exportNumber : index + 1;
-      images.addFile(pdfPageImageName(number), await fs.readFile(file));
+      for (let continuation = 0; continuation < count; continuation++) {
+        images.addFile(pdfPageImageName(number, continuation), await fs.readFile(files[page++]));
+      }
     }
     await fs.writeFile(path.join(directory, 'images.zip'), images.toBuffer());
     result.report.imagesAvailable = true;

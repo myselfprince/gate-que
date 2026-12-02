@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DEFAULT_PDF_SETTINGS, PDF_PAGE_SIZES, PDF_PRESETS, normalizePdfSettings, migrateLegacyPdfSettings } from '@/lib/pdf-settings.mjs';
+import { DEFAULT_PDF_SETTINGS, PDF_PAGE_SIZES, PDF_PRESETS, PDF_TEXT_FONTS, normalizePdfSettings, migrateLegacyPdfSettings } from '@/lib/pdf-settings.mjs';
 import PdfDecorationSettings from './PdfDecorationSettings';
 import { loadWorkspaceSetting, workspaceSettingSaver } from '@/lib/workspace-settings-client';
 import styles from './PdfSettingsPanel.module.css';
@@ -80,25 +80,28 @@ export default function PdfSettingsPanel({ settings, onChange, onValidityChange,
     if (key === 'fontSize') next.minFontSize = Math.min(next.minFontSize, value);
     save(normalizePdfSettings(next));
   }
-  // Presets change the look only; Reset and saved templates also restore a page size.
-  function applyPreset(value, { keepPageSize = false } = {}) {
-    save({ ...value, ...(keepPageSize && { pageSize: settings.pageSize }) }); invalidFields.current.clear(); setInvalid(false); onValidityChange?.(true); setRevision(value => value + 1);
+  // Layout presets retain the selected page size and text font.
+  function applyPreset(value, { keepFormat = false } = {}) {
+    save({ ...value, ...(keepFormat && { pageSize: settings.pageSize, fontFamily: settings.fontFamily }) }); invalidFields.current.clear(); setInvalid(false); onValidityChange?.(true); setRevision(value => value + 1);
   }
-  const matchesPreset = value => Object.keys(DEFAULT_PDF_SETTINGS).every(key => key === 'pageSize' || settings[key] === value[key]);
+  const matchesPreset = value => Object.keys(DEFAULT_PDF_SETTINGS).every(key => key === 'pageSize' || key === 'fontFamily' || settings[key] === value[key]);
   return <section className={styles.panel} aria-label="PDF design settings">
     <div className={styles.heading}>
       <div><h3>Choose a look</h3><p className={styles.hint}>Start with a preset, then adjust what you need.</p></div>
       <button className={styles.reset} type="button" onClick={() => applyPreset(DEFAULT_PDF_SETTINGS)}>Reset</button>
     </div>
     <div className={styles.presets}>
-      {Object.entries(PDF_PRESETS).map(([key, value]) => <button className={styles.preset} type="button" key={key} aria-pressed={matchesPreset(value)} onClick={() => applyPreset(value, { keepPageSize: true })}>{key}<small>{value.fontSize}pt · {value.theme === 'dark' ? 'Black' : 'White'}</small></button>)}
+      {Object.entries(PDF_PRESETS).map(([key, value]) => <button className={styles.preset} type="button" key={key} aria-pressed={matchesPreset(value)} onClick={() => applyPreset(value, { keepFormat: true })}>{key}<small>{value.fontSize}pt · {value.theme === 'dark' ? 'Black' : 'White'}</small></button>)}
     </div>
     <div className={styles.grid}>
       <label>Page size<select aria-label="Page size" value={settings.pageSize} onChange={e => update('pageSize', e.target.value)}>
         {Object.entries(PDF_PAGE_SIZES).map(([key, { label }]) => <option key={key} value={key}>{label}</option>)}
       </select></label>
       <label>Page theme<select aria-label="Page theme" value={settings.theme} onChange={e => update('theme', e.target.value)}><option value="dark">Black / white text</option><option value="light">White / black text</option></select></label>
-      <label className={styles.fullWidth}>Text size: {settings.fontSize}pt<input aria-label="Preferred text size" type="range" min={8} max={32} step={1} value={settings.fontSize} onChange={e => update('fontSize', Number(e.target.value))} /></label>
+      <label>Text font<select value={settings.fontFamily} onChange={e => update('fontFamily', e.target.value)}>
+        {Object.entries(PDF_TEXT_FONTS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select></label>
+      <label>Text size: {settings.fontSize}pt<input aria-label="Preferred text size" type="range" min={8} max={32} step={1} value={settings.fontSize} onChange={e => update('fontSize', Number(e.target.value))} /></label>
     </div>
     <div className={styles.answer}>
       <label>Answers in PDF<select aria-label="PDF answer display" value={settings.answerMode || 'none'} onChange={e => update('answerMode', e.target.value)}><option value="none">Hide answers</option><option value="toggle">Show / hide on click</option><option value="footer">Show in page footer</option></select></label>

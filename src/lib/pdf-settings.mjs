@@ -5,13 +5,17 @@ export const PDF_PAGE_SIZES = Object.freeze({
   widescreen: { label: 'Widescreen (16:9)', widthPt: 1056, heightPt: 594 },
   'a4-landscape': { label: 'A4 landscape', widthPt: 297 * pointsPerMm, heightPt: 210 * pointsPerMm },
 });
+export const PDF_TEXT_FONTS = Object.freeze({
+  'latin-modern': 'Latin Modern',
+  'nimbus-sans': 'Nimbus Sans (GateOverflow)',
+});
 // Export snapshots saved before page sizes were configurable have no pageSize
 // and were compiled as A4 landscape.
 export function snapshotPageSize(pdfSettings) {
   return pdfSettings?.pageSize ?? 'a4-landscape';
 }
 export const DEFAULT_PDF_SETTINGS = Object.freeze({
-  pageSize: 'widescreen', fontSize: 18, minFontSize: 8, lineSpacing: 26 / 18, marginMm: 14, imageScale: 1, workingLines: 0, theme: 'dark', overflow: 'error', answerMode: 'none',
+  pageSize: 'widescreen', fontFamily: 'latin-modern', fontSize: 18, minFontSize: 8, lineSpacing: 26 / 18, marginMm: 14, imageScale: 1, workingLines: 0, theme: 'dark', overflow: 'error', answerMode: 'none',
   showSolutions: true, solutionPosition: 'top-right', solutionLabel: 'Video sol.', solutionFontSize: 10, showSolutionIcon: true,
   showGateOverflow: true, gateOverflowPosition: 'top-right', gateOverflowLabel: 'GateOverflow sol.', gateOverflowFontSize: 10,
   showWatermark: true, watermarkText: 'g4gate.com', watermarkOpacity: 0.06, watermarkFontSize: 48, watermarkAngle: 0, watermarkPosition: 'center', watermarkClickable: false,
@@ -62,6 +66,10 @@ export function normalizePdfSettings(value = {}, { partial = false } = {}) {
     result[key] = value[key];
   }
   if (!partial) {
+    if (value.fontFamily !== undefined) {
+      if (typeof value.fontFamily !== 'string' || !Object.hasOwn(PDF_TEXT_FONTS, value.fontFamily)) throw new Error('PDF fontFamily is invalid.');
+      result.fontFamily = value.fontFamily;
+    }
     for (const [key, max] of Object.entries({ watermarkText: 80, websiteLabel: 80, solutionLabel: 40, gateOverflowLabel: 40, pageNumberTemplate: 80, titleText: 240 })) {
       if (value[key] === undefined) continue;
       if (typeof value[key] !== 'string' || value[key].length > max || /[\x00-\x1f]/.test(value[key])) throw new Error(`PDF ${key} must be a single line up to ${max} characters.`);

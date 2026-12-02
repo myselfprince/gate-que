@@ -41,8 +41,8 @@ function PdfJob({ job, error, acting, onAction }) {
       <strong>{bundle ? 'Entire subject · ' + job.partCount + (job.partCount === 1 ? ' PDF' : ' PDFs') : 'PDF'} · Q{job.subjectQuestionRange.first}–Q{job.subjectQuestionRange.last}</strong>
       <span role="status">{job.status === 'queued' ? 'Queued'
         : job.status === 'running' ? (bundle && job.currentPart && job.phase !== 'packaging' ? `Part ${job.currentPart} of ${job.partCount} · ` : '') +
-          (phase[job.phase] || `${job.completed} of ${job.total} pages compiled`)
-        : job.status === 'completed' ? `${job.total} pages ready` : job.error || job.status}
+          (phase[job.phase] || `${job.completed} of ${job.total} questions compiled`)
+        : job.status === 'completed' ? `${job.report?.pages ?? job.total} pages ready` : job.error || job.status}
         {running(job) && job.cancelRequested && ' · Cancelling…'}</span>
     </div>
     {error && <p role="alert" className={styles.error}>{error}</p>}
@@ -96,8 +96,8 @@ export default function SubjectExport({ subject, view, stale, onReload }) {
   catch (error) { splitError = error.message; }
   const lastSize = plan?.parts.at(-1).count;
   const bundleSummary = plan && (plan.parts.length === 1
-    ? `1 PDF · ${lastSize} pages`
-    : `${plan.parts.length} PDFs · ${plan.partSize} pages per PDF${lastSize === plan.partSize ? '' : ` · final PDF ${lastSize} pages`}`);
+    ? `1 PDF · ${lastSize} questions`
+    : `${plan.parts.length} PDFs · ${plan.partSize} questions per PDF${lastSize === plan.partSize ? '' : ` · final PDF ${lastSize} questions`}`);
   const canExport = format => {
     if (busy || stale || (isPdf(format) && active)) return false;
     if (format === 'pdf-bundle') return Boolean(plan && settingsValid);
@@ -230,10 +230,10 @@ export default function SubjectExport({ subject, view, stale, onReload }) {
       <div className={styles.bundleFields}>
         <label>Auto split multiple<input type="number" min="1" max={bundleLimit} step="1" value={multiple} disabled={customSize !== ''}
           onChange={event => setMultiple(event.target.value)} aria-describedby="subject-bundle-hint" /></label>
-        <label>Pages per PDF (custom)<input type="number" min="1" max={bundleLimit} step="1" placeholder="Auto" value={customSize}
+        <label>Questions per PDF (custom)<input type="number" min="1" max={bundleLimit} step="1" placeholder="Auto" value={customSize}
           onChange={event => setCustomSize(event.target.value)} aria-describedby="subject-bundle-hint" /></label>
       </div>
-      <p id="subject-bundle-hint" className={styles.selection}>Leave the custom field blank for Auto. Auto uses multiples of the chosen number and caps each PDF at {bundleLimit} pages.</p>
+      <p id="subject-bundle-hint" className={styles.selection}>Leave the custom field blank for Auto. Auto groups questions in multiples of the chosen number, up to {bundleLimit} questions per PDF.</p>
       {splitError ? <p role="alert" className={styles.error}>{splitError}</p> : <p role="status" className={styles.bundleSummary}>{bundleSummary}</p>}
     </fieldset>
     {notice && <p role="status" className={styles.selection}>{notice}</p>}

@@ -21,7 +21,7 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/yearwise': ['./data/yearwise/catalog.json', './data/yearwise/papers/*.json'],
     '/api/{chapters,export-*,pdf-jobs,pdf-preview,subject-questions,subject-questions/export}': [
-      './data/gate-paper-references.json', './data/yearwise/catalog.json', './data/yearwise/papers/*.json',
+      './data/gate-paper-references.json', './data/yearwise/catalog.json', './data/yearwise/papers/*.json', './data/pdf-fonts/**/*',
     ],
   },
   async headers() {

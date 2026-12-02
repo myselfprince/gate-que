@@ -24,4 +24,5 @@ export async function renderPdfPageImages(filename, directory, pageCount, signal
   return files;
 }
 
-export const pdfPageImageName = number => `Question_${String(number).padStart(3, '0')}.png`;
+export const pdfPageImageName = (number, continuation = 0) =>
+  `Question_${String(number).padStart(3, '0')}${continuation ? '-continued' : ''}.png`;

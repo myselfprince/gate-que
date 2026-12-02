@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { ZipFile } from 'yazl';
-import { exportQuestionPdf, PdfExportError } from './pdf-export.mjs';
+import { exportQuestionPdf, PdfExportError, validPageCounts } from './pdf-export.mjs';
 import { publishPdfFile } from './pdf-jobs.mjs';
 import { pdfPageImageName, pdfPageImages, renderPdfPageImages } from './pdf-page-images.mjs';
 import { subjectPdfRanges } from './subject-questions.mjs';
@@ -30,7 +30,7 @@ async function writeZip(filename, files, signal) {
 async function readCompletedPart(directory, range, settings) {
   try {
     const checkpoint = JSON.parse(await fs.readFile(path.join(directory, 'report.json'), 'utf8'));
-    if (checkpoint.report?.pages !== range.count || !checkpoint.report.pageCountVerified
+    if (!validPageCounts(checkpoint.report?.questionPageCounts, range.count, checkpoint.report?.pages) || !checkpoint.report.pageCountVerified
       || !checkpoint.report.linksVerified || !Array.isArray(checkpoint.report.warnings)) return null;
     const pdf = await fs.stat(path.join(directory, 'questions.pdf'));
     if (!pdf.isFile() || pdf.size !== checkpoint.pdfBytes) return null;
@@ -39,7 +39,7 @@ async function readCompletedPart(directory, range, settings) {
       if (!answer.isFile() || answer.size !== checkpoint.answerBytes) return null;
     }
     const images = settings.includePageImages ? await pdfPageImages(path.join(directory, 'images')) : [];
-    return !settings.includePageImages || images.length === range.count ? { report: checkpoint.report, images } : null;
+    return !settings.includePageImages || images.length === checkpoint.report.pages ? { report: checkpoint.report, images } : null;
   } catch (error) {
     if (error.code === 'ENOENT' || error instanceof SyntaxError) return null;
     throw error;
@@ -59,7 +59,7 @@ async function buildPart(payload, range, directory, options) {
   let images = [];
   if (payload.pdfSettings.includePageImages) {
     await options.onProgress({ completed: range.count, phase: 'images' });
-    images = await renderPdfPageImages(filename, path.join(directory, 'images'), range.count, options.signal);
+    images = await renderPdfPageImages(filename, path.join(directory, 'images'), result.report.pages, options.signal);
   }
   options.signal?.throwIfAborted();
   await fs.writeFile(path.join(directory, 'report.json'), JSON.stringify({
@@ -100,16 +100,25 @@ export async function exportSubjectPdfBundle(payload, { directory, signal, onPro
     }
     files.push({ file: path.join(partDirectory, 'questions.pdf'), name: filename });
     if (pdfSettings.includeAnswerKey) files.push({ file: path.join(partDirectory, 'answers.pdf'), name: 'Answer-keys/' + filename });
-    images.push(...part.images.map((file, i) => ({ file, name: pdfPageImageName(range.first + i) })));
+    if (part.images.length) {
+      let page = 0;
+      for (const [i, count] of part.report.questionPageCounts.entries()) {
+        for (let continuation = 0; continuation < count; continuation++) {
+          images.push({ file: part.images[page++], name: pdfPageImageName(range.first + i, continuation) });
+        }
+      }
+    }
+    const continuedQuestions = part.report.questionPageCounts.flatMap((count, i) => count === 2 ? [range.first + i] : []);
     parts.push({ number: currentPart, ...range, filename, pages: part.report.pages,
-      textBoundsChecked: part.report.textBoundsChecked, ...(part.report.answerKeyPages && { answerKeyPages: part.report.answerKeyPages }) });
+      textBoundsChecked: part.report.textBoundsChecked, ...(continuedQuestions.length && { continuedQuestions }),
+      ...(part.report.answerKeyPages && { answerKeyPages: part.report.answerKeyPages }) });
     warnings.push(...part.report.warnings.map(warning => ({ ...warning, bundlePart: currentPart })));
     await onProgress({ currentPart, completedParts: currentPart, completed: range.last, phase: 'compiling' });
   }
 
   await onProgress({ completedParts: parts.length, completed: questions.length, phase: 'packaging' });
   const report = {
-    questions: questions.length, pages: questions.length, partSize, parts, reusedParts, warnings,
+    questions: questions.length, pages: parts.reduce((sum, part) => sum + part.pages, 0), partSize, parts, reusedParts, warnings,
     pageCountVerified: true, linksVerified: true, textBoundsChecked: parts.every(part => part.textBoundsChecked),
     imagesAvailable: images.length > 0,
   };

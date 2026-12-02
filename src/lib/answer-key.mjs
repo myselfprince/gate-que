@@ -4,6 +4,7 @@ import { documentTitle, latexLink } from './pdf-decorations.mjs';
 import { storedAnswerText } from './question-answers.mjs';
 import { normalizeGateOverflowUrl } from './solution-links.mjs';
 import { questionExamLabel, questionPaperNumberLabel } from './paper-reference.mjs';
+import { pdfFontPreamble } from './pdf-fonts.mjs';
 
 export function buildAnswerKey({ subject, chapter, questions, pdfSettings }) {
   const settings = normalizePdfSettings(pdfSettings);
@@ -33,6 +34,7 @@ export function buildAnswerKey({ subject, chapter, questions, pdfSettings }) {
 \\usepackage{lmodern,amsmath,amssymb,xcolor}
 \\usepackage[margin=20mm]{geometry}
 \\usepackage[hidelinks]{hyperref}
+${pdfFontPreamble(settings.fontFamily)}
 ${LATEX_UNICODE_PREAMBLE}
 \\pagecolor{${settings.theme === 'dark' ? 'black' : 'white'}}
 \\color{${foreground}}

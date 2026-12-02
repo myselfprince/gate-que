@@ -129,6 +129,11 @@ export default function PdfPreview({ url, data, compact = false, openLinksInNewT
     {error && <p role="alert" className={styles.message}>PDF preview: {error}</p>}
     {!loaded ? <p className={styles.message}>Loading PDF preview...</p> : <>
       {compact ? <div className={styles.toolbar}>
+        {loaded.pdf.numPages > 1 && <>
+          <button type="button" aria-label="Previous PDF page" disabled={pageNumber <= 1} onClick={() => setPageNumber(pageNumber - 1)}>←</button>
+          <span>Page {pageNumber} / {loaded.pdf.numPages}</span>
+          <button type="button" aria-label="Next PDF page" disabled={pageNumber >= loaded.pdf.numPages} onClick={() => setPageNumber(pageNumber + 1)}>→</button>
+        </>}
         <label>Zoom<select aria-label="Live PDF zoom" value={zoom} onChange={event => setZoom(event.target.value)}><option value="fit">Fit width</option>{[0.75, 1, 1.25, 1.5, 2, 3].map(scale => <option key={scale} value={scale}>{scale * 100}%</option>)}</select></label>
         <button type="button" onClick={() => rootRef.current.requestFullscreen?.()}>Full screen</button>
       </div> : <div className={styles.toolbar}>

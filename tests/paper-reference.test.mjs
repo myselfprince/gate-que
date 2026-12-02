@@ -6,6 +6,7 @@ import { printedPaperLabel, questionHeaderLabel, questionPaperNumberLabel } from
 import { questionFingerprint } from '../src/lib/chapter-sync.mjs';
 import { buildQuestionPages } from '../src/lib/question-pages.mjs';
 import { TCP_UDP_IP_IMPORT } from '../data/imports/cn-tcp-udp-ip.mjs';
+import { COMPILER_LEXICAL_IMPORT } from '../data/imports/compiler-lexical.mjs';
 
 test('the chapter and paper numbers identify different things, and the shared-passage questions map separately', async () => {
   const resolve = await loadPaperReferences();
@@ -43,7 +44,27 @@ test('ambiguous versions, changed numbers and unmatched questions do not get a p
   const resolve = buildPaperReferenceLookup({ links: [], copies: [] }, papers);
   assert.equal(resolve({ ...q, year: '2025' }), null);
   assert.equal(resolve({ ...q, year: '2025', setNum: '2' }).number, 'Q51');
-  assert.equal(questionHeaderLabel({ ...q, year: '2025', marks: '1', setNum: '2', paperReference: { year: '2025', examPaper: 'CS', setNum: '2', gateOverflowNumber: 'Q51' } }), '[GATE CS 2025 | 1 Mark | MCQ] · Set 2');
+  assert.equal(questionHeaderLabel({ ...q, year: '2025', marks: '1', setNum: '2', paperReference: { year: '2025', examPaper: 'CS', setNum: '2', gateOverflowNumber: 'Q51' } }), '[GATE CS 2025 | 1 Mark | MCQ] · Q51 · Set 2');
   assert.equal(resolve({ ...q, text: q.text.replace('20 Mbps', '21 Mbps'), year: '2025', setNum: '2' }), null);
   assert.equal(resolve({ ...q, year: '2017' }), null);
+});
+
+test('Compiler Design references distinguish the year-paper and GateOverflow numbering', async () => {
+  const resolve = await loadPaperReferences();
+  const { subject, chapter, questions } = COMPILER_LEXICAL_IMPORT;
+  const identifier = resolve(questions[1], subject, chapter);
+  const tokens = resolve(questions[3], subject, chapter);
+  assert.deepEqual([identifier.number, identifier.gateOverflowNumber], ['Q9', 'Q1.9']);
+  assert.deepEqual([tokens.number, tokens.gateOverflowNumber], ['Q39', 'Q2.14']);
+  assert.match(questionHeaderLabel({ ...questions[3], paperReference: tokens }), /Q39 · Set 1$/);
+});
+
+test('PDF prose can identify an unlinked question only when its set and number are unambiguous', () => {
+  const text = 'In a packet switched network, what is the minimum delay for sending a packet of 160 bits across two links?';
+  const rows = [['CS', '2015', '1', 'Q19', '', text], ['CS', '2015', '2', 'Q33', '', text]];
+  const resolve = buildPaperReferenceLookup({ links: [], copies: [], evidence: rows }, []);
+  const q = { text, year: '2015' };
+  assert.equal(resolve(q), null);
+  assert.equal(resolve({ ...q, setNum: '2' }).gateOverflowNumber, 'Q33');
+  assert.equal(resolve({ ...q, text: text.replace('160', '180'), setNum: '2' }), null);
 });

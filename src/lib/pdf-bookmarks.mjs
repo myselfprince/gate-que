@@ -1,13 +1,16 @@
 import { PDFName, PDFHexString } from 'pdf-lib';
 import { questionExamLabel, questionPaperNumberLabel, questionPaperReference } from './paper-reference.mjs';
 
-export function addQuestionBookmarks(document, questions) {
+export function addQuestionBookmarks(document, questions, questionPageCounts) {
+  let page = 0;
   const entries = questions.map((question, index) => {
     const label = question.printedLabel || 'Q' + (index + 1);
     const reference = questionPaperReference(question);
     const exam = reference ? questionExamLabel(question) : question.year ? 'GATE ' + question.year : '';
     const title = [label, exam, question.questionType, questionPaperNumberLabel(question)].filter(Boolean).join(' - ');
-    return { title, page: index };
+    const entry = { title, page };
+    page += questionPageCounts?.[index] ?? 1;
+    return entry;
   });
   addPdfBookmarks(document, entries);
 }

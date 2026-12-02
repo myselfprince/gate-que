@@ -65,6 +65,6 @@ export default function PdfLivePreview({ payload, sourceMode, settingsValid, act
     </div>
     {error && <p role="alert" className={styles.error}>{error} <button className={styles.textButton} onClick={() => setRetry(value => value + 1)}>Retry preview</button></p>}
     {current && display.warnings.map((warning, index) => <p key={index} className={styles.warning}>{warning.message}</p>)}
-    <div className={styles.previewActions}><button className={styles.secondary} disabled={!display || !current || !settingsValid || !sample} onClick={downloadSample}>Download sample PDF</button><button className={styles.textButton} disabled={updating || !sample || !settingsValid} onClick={() => { cache.current.delete(request); setAttempt({ key: request, error: '' }); setRetry(value => value + 1); }}>Refresh preview</button><span>One-page sample of your selected questions</span></div>
+    <div className={styles.previewActions}><button className={styles.secondary} disabled={!display || !current || !settingsValid || !sample} onClick={downloadSample}>Download sample PDF</button><button className={styles.textButton} disabled={updating || !sample || !settingsValid} onClick={() => { cache.current.delete(request); setAttempt({ key: request, error: '' }); setRetry(value => value + 1); }}>Refresh preview</button><span>Sample of one selected question</span></div>
   </aside>;
 }

@@ -8,14 +8,19 @@ const index = await readJson(process.argv[2] || 'tmp/gateoverflow/index.json');
 if (index.format !== 'gateoverflow-pdf-index-v1') throw new Error('Expected a local GateOverflow PDF index.');
 const links = [];
 const items = new Map();
+const evidence = [];
 for (const row of index.questions) {
   const exam = { 'GATE CSE': 'CS', 'GATE IT': 'IT' }[row.exam];
   const id = paperDiscussionId(row.url);
-  const label = printedPaperLabel(row.question.split(/[,|]/, 1)[0].replace(/\.\s+.*$/, '').trim());
-  if (exam && id && label) {
-    links.push([id, exam, row.year, row.set, row.section ? `${row.section} ${label}` : label]);
+  const printed = row.question.replace(/^(\d+),\s*([ivx]+)\b/i, '$1-$2').split(/[,|]/, 1)[0].replace(/\.\s+.*$/, '').trim();
+  const label = printedPaperLabel(printed);
+  if (!exam || !label) continue;
+  const number = row.section ? row.section + ' ' + label : label;
+  if (id) {
+    links.push([id, exam, row.year, row.set, number]);
     if (row.id) items.set(row.volume + ' ' + row.id, id);
   }
+  if (row.text) evidence.push([exam, row.year, row.set, number, id, row.text]);
 }
 const copies = [];
 for (const file of (await readdir('data/papers')).filter(file => /^gate-(?:cs|it)-\d{4}\.json$/.test(file)).sort()) {
@@ -50,7 +55,8 @@ for (const file of (await readdir('data/topic-answers')).filter(file => file.end
 const product = {
   version: 1,
   volumes: Object.fromEntries(index.volumes.map(volume => [volume.file.split(/[\\/]/).at(-1), volume.sha256])),
-  links, copies, topics,
+  // Reviewed rows pin a question ID and content hash to a year-paper entry.
+  links, copies, topics, evidence, reviewed: await readJson('data/paper-reference-reviews.json'),
 };
 const entries = Object.entries(product).map(([name, value]) => {
   const json = Array.isArray(value) ? '[\n' + value.map(row => '    ' + JSON.stringify(row)).join(',\n') + '\n  ]' : JSON.stringify(value);

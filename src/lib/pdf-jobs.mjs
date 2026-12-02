@@ -168,7 +168,7 @@ export async function createBookJob(ids, title, { root = jobsRoot(), launch = tr
     throw new Error('Choose completed chapter exports.');
   }
   if (chapters.some(job => job.subject !== chapters[0].subject)) throw new Error('Choose exports from the same subject.');
-  const total = chapters.reduce((sum, job) => sum + job.total, 0);
+  const total = chapters.reduce((sum, job) => sum + (job.report?.pages ?? job.total), 0);
   if (total > 2000) throw new Error('A subject book can contain up to 2000 question pages.');
   const requests = await Promise.all(chapters.map(async job => JSON.parse(await fs.readFile(path.join(jobDirectory(job.id, root), 'request.json'), 'utf8'))));
   const sizes = new Map();
@@ -184,7 +184,7 @@ export async function createBookJob(ids, title, { root = jobsRoot(), launch = tr
       const request = requests[index];
       const file = `chapter-${index + 1}.pdf`;
       await fs.writeFile(path.join(directory, 'chapters', file), bytes);
-      snapshots.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), sourceId: job.id, chapter: job.chapter, pages: job.total, report: job.report, questionIds: request.questions.map(question => question.id) });
+      snapshots.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), sourceId: job.id, chapter: job.chapter, pages: job.report?.pages ?? job.total, report: job.report, questionIds: request.questions.map(question => question.id) });
     }
     await fs.writeFile(path.join(directory, 'request.json'), JSON.stringify({ kind: 'book', subject: chapters[0].subject, chapter: title.trim(), total, chapters: snapshots }));
     await writeJobStatus(directory, { id, kind: 'book', status: 'queued', subject: chapters[0].subject, chapter: title.trim(), total, completed: 0, createdAt: new Date().toISOString(), attempt: 1 });

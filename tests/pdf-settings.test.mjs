@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { normalizePdfSettings, questionPdfSettings } from '../src/lib/pdf-settings.mjs';
 import { normalizeQuestionMetadata } from '../src/lib/question-metadata.mjs';
 import { buildQuestionPages } from '../src/lib/question-pages.mjs';
+import { buildAnswerKey } from '../src/lib/answer-key.mjs';
+import { exportLatexZip } from '../src/lib/latex-export.mjs';
+import AdmZip from 'adm-zip';
 
 test('PDF settings reject invalid dimensions and preserve only supported numeric values', () => {
   for (const value of [{ fontSize: '20' }, { fontSize: NaN }, { fontSize: 50 }, { marginMm: 0 }, { minFontSize: 20 }, { pageSize: 'unknown' }, { theme: 'unknown' }, { showSolutions: 'false' }, { showGateOverflow: 'false' }, { gateOverflowPosition: 'outside' }, { gateOverflowFontSize: 17 }, { gateOverflowLabel: 'Invalid\nlabel' }]) assert.throws(() => normalizePdfSettings(value));
@@ -35,4 +38,18 @@ test('large teaching fonts keep the scaled code frame inside the text width', ()
   const tex = buildQuestionPages({ subject: 'Test', chapter: 'Code', pdfSettings: { fontSize: 24, minFontSize: 16 }, questions: [{ text: 'Read this program. [CODE]', code: 'for (int i=0; i<n; i++) {\n    total += i;\n}' }] });
   assert.match(tex, /\\begin\{minipage\}\{0\.750188\\textwidth\}/);
   assert.match(tex, /questioncodescale\}\{1\.333\}/);
+});
+
+test('Nimbus Sans is validated, rendered in question and answer source, and shipped with editable exports', async () => {
+  assert.throws(() => normalizePdfSettings({ fontFamily: '../custom-font' }), /fontFamily is invalid/);
+  assert.equal(normalizePdfSettings({}).fontFamily, 'latin-modern');
+  const pdfSettings = normalizePdfSettings({ fontFamily: 'nimbus-sans', includeAnswerKey: true });
+  assert.equal(questionPdfSettings(pdfSettings, { fontFamily: 'latin-modern' }).fontFamily, 'nimbus-sans');
+  const payload = { subject: 'Maths', chapter: 'Groups', questions: [{ text: 'Is $G$ abelian?' }], pdfSettings };
+  assert.match(buildQuestionPages(payload, { fontRoot: '../fonts' }), /<\.\.\/fonts\/NimbusSans-Regular\.pfb/);
+  assert.match(buildAnswerKey(payload), /<fonts\/NimbusSans-Bold\.pfb/);
+  const zip = new AdmZip(await exportLatexZip(payload));
+  assert.ok(zip.getEntry('fonts/NimbusSans-Regular.tfm'));
+  assert.ok(zip.getEntry('fonts/NimbusSans-Bold.pfb'));
+  assert.ok(zip.getEntry('fonts/LICENSE'));
 });

@@ -86,8 +86,9 @@ export function collectLatexImageEntries(questions) {
 
 export const collectLatexImages = questions => collectLatexImageEntries(questions).map(asset => asset.file);
 
-export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, codeRenderer } = {}) {
-  if (q.isBlank) return '\\textit{Blank placeholder.}';
+export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, codeRenderer, separateChoices = false } = {}) {
+  const result = (setup, stem, choices = '') => separateChoices ? { setup, stem, choices } : setup + stem + choices;
+  if (q.isBlank) return result('', '\\textit{Blank placeholder.}');
   const names = imageNames(q);
   const used = new Set();
   const choices = optionLetters.flatMap(letter => {
@@ -135,9 +136,9 @@ export function renderSourceQuestion(q, { imageRoot = 'images', maxImageHeight, 
   });
   names.forEach((name, i) => { if (!used.has(i)) body += image(name); });
   if (!codeUsed) body += code;
-  if (!formatted.length) return body;
+  if (!formatted.length) return result('', body);
   const layout = renderChoiceLayout(formatted, q.optLayout, { shared, stemFigures: [...stemFigures], imageFile, maxImageHeight });
-  return layout.setup + body + layout.body;
+  return result(layout.setup, body, layout.body);
 }
 
 export function buildLatexSource({ subject, chapter, questions }) {
