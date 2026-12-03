@@ -28,4 +28,5 @@
 .outline ul, .changes ul { display: grid; gap: 5px; margin: 8px 0 0; padding-left: 20px; color: #dce5f9; }
 .changes small { display: block; color: #b0b9d2; }
 .saved { margin-top: 14px; }
+.madeEasyChapters { list-style: disc; margin: 8px 0 0; padding-left: 20px; color: #dce5f9; overflow-wrap: anywhere; }
 @media (max-width: 580px) { .panel { padding: 14px; } .sourceRow { grid-template-columns: minmax(0, 1fr); } }

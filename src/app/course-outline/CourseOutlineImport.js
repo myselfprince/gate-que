@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { addedOutlineCounts, formatCourseOutline, MAX_COURSE_HTML_BYTES } from '@/lib/course-outline.mjs';
+import { buildTopicwisePyqPrompt, madeEasyChapterSource } from '@/lib/course-outline-pyq-prompt.mjs';
 import shared from '../subjectwiseallque/subject-questions.module.css';
 import styles from './course-outline.module.css';
 
@@ -40,15 +41,19 @@ function Changes({ changes }) {
 
 function SavedOutline({ result, headingRef }) {
   const [feedback, setFeedback] = useState(null);
-  const copyState = feedback?.result === result ? feedback.state : '';
+  const currentFeedback = feedback?.result === result ? feedback : null;
   const subject = nameOf(result.subject);
+  const hasChapters = Boolean(result.chapters?.length);
+  const madeEasy = hasChapters ? madeEasyChapterSource(result.subject) : undefined;
 
-  async function copyTopics() {
+  async function copy(kind) {
+    const text = kind === 'prompt' ? buildTopicwisePyqPrompt(result.subject, result.chapters, window.location.origin)
+      : formatCourseOutline(subject, result.chapters);
     try {
-      await navigator.clipboard.writeText(formatCourseOutline(subject, result.chapters));
-      setFeedback({ result, state: 'copied' });
+      await navigator.clipboard.writeText(text);
+      setFeedback({ result, kind, copied: true });
     } catch {
-      setFeedback({ result, state: 'manual' });
+      setFeedback({ result, kind, copied: false, text });
     }
   }
 
@@ -62,15 +67,24 @@ function SavedOutline({ result, headingRef }) {
           : result.status === 'empty' ? 'No saved outline for this subject.' : 'Saved outline'}</p>
         {result.counts && <p>{countLabel(result.counts)} saved</p>}
       </div>
-      {result.chapters?.length > 0 && <button type="button" className={shared.primary} onClick={copyTopics}>Copy all topics</button>}
+      {hasChapters && <div className={shared.actions}>
+        <button type="button" className={shared.primary} onClick={() => copy('outline')}>Copy all topics</button>
+        <button type="button" className={shared.secondary} onClick={() => copy('prompt')}>Copy prompt to add topic wise PYQ</button>
+      </div>}
     </div>
-    {copyState === 'copied' && <p className={styles.note} role="status">All topics copied.</p>}
-    {copyState === 'manual' && <label className={styles.copyText}>Clipboard unavailable. Select and copy the outline below.
-      <textarea readOnly rows={6} value={formatCourseOutline(subject, result.chapters)} onFocus={event => event.currentTarget.select()} />
-    </label>}
+    {currentFeedback && (currentFeedback.copied
+      ? <p className={styles.note} role="status">{currentFeedback.kind === 'prompt' ? 'PYQ prompt copied.' : 'All topics copied.'}</p>
+      : <label className={styles.copyText}>
+        Clipboard unavailable. Select and copy the {currentFeedback.kind} below.
+        <textarea readOnly rows={6} value={currentFeedback.text} onFocus={event => event.currentTarget.select()} />
+      </label>)}
     {Boolean(result.changes?.length) && <Changes changes={result.changes} />}
     {result.chapters && <details className={styles.saved} open={!result.status}>
       <summary>Full saved outline</summary><Outline chapters={result.chapters} />
+    </details>}
+    {madeEasy && <details className={styles.saved}>
+      <summary>MadeEasy chapter PDFs</summary>
+      <ul className={styles.madeEasyChapters}>{madeEasy.files.map(({ filename }) => <li key={filename}>{filename}</li>)}</ul>
     </details>}
   </div>;
 }
