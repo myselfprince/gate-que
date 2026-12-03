@@ -1392,8 +1392,13 @@ const handleExportAllImages = async () => {
             <span><strong>All questions by subject</strong><small>Browse unique questions across chapters and export any range.</small></span>
             <span className={styles.practiceArrow} aria-hidden="true">↗</span>
           </Link>
+          <Link href="/topicwise" className={styles.practiceLink} target="_blank">
+            <span className={styles.practiceIcon} aria-hidden="true">☷</span>
+            <span><strong>Topic-wise PYQs</strong><small>Browse and download Computer Networks questions by chapter.</small></span>
+            <span className={styles.practiceArrow} aria-hidden="true">↗</span>
+          </Link>
         </nav>
-        <nav className={styles.links} aria-label="Workspace tools"><Link href="/gatemock" target="_blank">GATE Mock ↗</Link><Link href="/gatemock/admin" target="_blank">Paper coverage ↗</Link><Link href="/scraper" target="_blank">Scraper ↗</Link><Link href="/scraped-view" target="_blank">Scraped questions ↗</Link><Link href="/status" target="_blank">Chapter status ↗</Link><Link href="/pdf-tracker" target="_blank">PDF tracker ↗</Link><Link href="/gateyearpaperpdf" target="_blank">Year paper prompts ↗</Link><Link href="/gatetopicanswers" target="_blank">Topic answer prompts ↗</Link><Link href="/diagram-maker" target="_blank">Diagram studio ↗</Link><Link href="/kmap-maker" target="_blank">K-Map studio ↗</Link></nav>
+        <nav className={styles.links} aria-label="Workspace tools"><Link href="/course-outline" target="_blank">Import course outline ↗</Link><Link href="/gatemock" target="_blank">GATE Mock ↗</Link><Link href="/gatemock/admin" target="_blank">Paper coverage ↗</Link><Link href="/scraper" target="_blank">Scraper ↗</Link><Link href="/scraped-view" target="_blank">Scraped questions ↗</Link><Link href="/status" target="_blank">Chapter status ↗</Link><Link href="/pdf-tracker" target="_blank">PDF tracker ↗</Link><Link href="/gateyearpaperpdf" target="_blank">Year paper prompts ↗</Link><Link href="/gatetopicanswers" target="_blank">Topic answer prompts ↗</Link><Link href="/diagram-maker" target="_blank">Diagram studio ↗</Link><Link href="/kmap-maker" target="_blank">K-Map studio ↗</Link></nav>
       </header>
       <section className={styles.chapterBar} aria-label="Current chapter">
         <div style={{ flex: '1 1 200px' }}>

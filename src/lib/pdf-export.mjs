@@ -1,5 +1,3 @@
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,8 +14,8 @@ import { addQuestionBookmarks } from './pdf-bookmarks.mjs';
 import { buildAnswerKey } from './answer-key.mjs';
 import { registerAnswerLayers } from './pdf-answers.mjs';
 import { pdfFontFiles } from './pdf-fonts.mjs';
+import { runPdfTool } from './pdf-tool.mjs';
 
-const run = promisify(execFile);
 export const PDF_BATCH_SIZE = 20;
 
 export function validPageCounts(counts, questions, pages) {
@@ -30,7 +28,7 @@ export class PdfExportError extends Error {
 }
 
 async function inspectTextBounds(file, count, signal) {
-  const { stdout } = await run(process.env.PDFTOTEXT_BIN || 'pdftotext', ['-bbox', file, '-'], { windowsHide: true, timeout: 60_000, maxBuffer: 20 * 1024 * 1024, signal });
+  const { stdout } = await runPdfTool(process.env.PDFTOTEXT_BIN || 'pdftotext', ['-bbox', file, '-'], { timeout: 60_000, maxBuffer: 20 * 1024 * 1024, signal });
   const xml = load(stdout, { xmlMode: true });
   const pages = xml('page').toArray();
   if (pages.length !== count) throw new PdfExportError('Text read-back has an unexpected page count.');
@@ -141,15 +139,18 @@ export async function exportQuestionPdf(payload, {
       await fs.writeFile(path.join(batchDirectory, 'main.tex'), tex);
       let output;
       try {
-        const result = await run(process.env.PDFLATEX_BIN || 'pdflatex', ['-no-shell-escape', '-halt-on-error', '-interaction=nonstopmode', '-file-line-error', 'main.tex'], {
-          cwd: batchDirectory, windowsHide: true, timeout: 60_000, maxBuffer: 10 * 1024 * 1024, signal,
+        const result = await runPdfTool(process.env.PDFLATEX_BIN || 'pdflatex', ['-no-shell-escape', '-halt-on-error', '-interaction=nonstopmode', '-file-line-error', 'main.tex'], {
+          cwd: batchDirectory, timeout: 60_000, maxBuffer: 10 * 1024 * 1024, signal,
         });
         output = result.stdout;
       } catch (error) {
         if (signal?.aborted) throw error;
         const markers = [...(error.stdout || '').matchAll(/GATEQUESTION:(\d+)/g)];
         const questionIndex = markers.length ? Number(markers.at(-1)[1]) : index + 1;
+        const toolOutput = `${error.stdout || ''}\n${error.stderr || ''}`;
         const reason = error.code === 'ENOENT' ? 'pdflatex is not installed or PDFLATEX_BIN is incorrect.'
+          : /locked the package database/i.test(toolOutput) ? 'MiKTeX is busy with another process. Close MiKTeX Console or wait for its updates, then retry.'
+          : /fresh TeX installation|The required file could not be found|LaTeX Error: File .+\.sty.+not found/i.test(toolOutput) ? 'The TeX installation needs setup or a missing package. Check MiKTeX Console before retrying.'
           : /Access is denied/i.test(error.stdout || '') ? 'The TeX installation cannot access its configuration folders.'
           : /does not fit at minimum font/.test(error.stdout || '') ? 'This question does not fit at the minimum font size. Reduce its text or diagram size in PDF settings.'
           : error.killed ? 'Compilation timed out.' : 'Check this question’s math, code and image references.';
@@ -227,7 +228,7 @@ export async function exportQuestionPdf(payload, {
       await onProgress({ completed: questions.length, total: questions.length, phase: 'answers' });
       await fs.writeFile(path.join(directory, 'answer-key.tex'), buildAnswerKey(payload));
       try {
-        const result = await run(process.env.PDFLATEX_BIN || 'pdflatex', ['-no-shell-escape', '-halt-on-error', '-interaction=nonstopmode', 'answer-key.tex'], { cwd: directory, windowsHide: true, timeout: 60_000, maxBuffer: 10 * 1024 * 1024, signal });
+        const result = await runPdfTool(process.env.PDFLATEX_BIN || 'pdflatex', ['-no-shell-escape', '-halt-on-error', '-interaction=nonstopmode', 'answer-key.tex'], { cwd: directory, timeout: 60_000, maxBuffer: 10 * 1024 * 1024, signal });
         for (const line of result.stdout.split(/\r?\n/).filter(line => /Overfull/.test(line))) warnings.push({ message: `Answer key: ${line}` });
       } catch (error) {
         if (signal?.aborted) throw error;

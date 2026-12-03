@@ -68,7 +68,7 @@ function CountSummary({ onSubject }) {
   </details>;
 }
 
-const QuestionCard = memo(function QuestionCard({ question }) {
+export const QuestionCard = memo(function QuestionCard({ question, topicLabel }) {
   const content = { ...question, lazyImages: true };
   const answer = storedAnswerText(question);
   const links = [[question.solutionUrl, normalizeSolutionUrl, 'Video solution'], [question.gateOverflowUrl, normalizeGateOverflowUrl, 'GATE Overflow']]
@@ -80,7 +80,7 @@ const QuestionCard = memo(function QuestionCard({ question }) {
     <header className={styles.cardHeading}>
       <strong id={'question-' + question.exportNumber}>{question.printedLabel}</strong>
       <span>{questionHeaderLabel(question)}</span>
-      <span className={styles.chapter}>{title(question.assetChapter)}</span>
+      <span className={styles.chapter}>{topicLabel || title(question.assetChapter)}</span>
     </header>
     <MockQuestion question={content} lazyMath>
       <ul className={styles.options}>{letters.filter(letter => question['opt' + letter]).map(letter =>

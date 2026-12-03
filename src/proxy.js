@@ -18,5 +18,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/', '/subjectwiseallque/:path*', '/gatemock/admin/:path*', '/scraper/:path*', '/scraped-view/:path*', '/status/:path*', '/pdf-tracker/:path*', '/gateyearpaperpdf/:path*', '/gatetopicanswers/:path*', '/kmap-maker/:path*', '/diagram-maker/:path*', '/api/:path*']
+  matcher: ['/', '/subjectwiseallque/:path*', '/topicwise/:path*', '/course-outline/:path*', '/gatemock/admin/:path*', '/scraper/:path*', '/scraped-view/:path*', '/status/:path*', '/pdf-tracker/:path*', '/gateyearpaperpdf/:path*', '/gatetopicanswers/:path*', '/kmap-maker/:path*', '/diagram-maker/:path*', '/api/:path*']
 };

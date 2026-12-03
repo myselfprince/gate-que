@@ -7,7 +7,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { collectLatexImageEntries } from './latex-source.mjs';
 import { readQuestionExportImage } from './question-export-assets.mjs';
 import { normalizePdfSettings, PDF_PAGE_SIZES, snapshotPageSize } from './pdf-settings.mjs';
-import { SUBJECT_PDF_BUNDLE } from './subject-questions.mjs';
+import { pdfBundleRanges, SUBJECT_PDF_BUNDLE } from './subject-questions.mjs';
 
 const jobIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 // Runtime exports are intentionally outside the traced application bundle.
@@ -116,6 +116,8 @@ export async function launchJob(id, root = jobsRoot()) {
   } finally { closeSync(log); }
 }
 export async function createJob(payload, { root = jobsRoot(), launch = true, signal } = {}) {
+  const partCount = payload.kind === SUBJECT_PDF_BUNDLE
+    ? pdfBundleRanges(payload.questions.length, payload.partSize, payload.sections).length : 0;
   const records = await listJobs(root);
   if (records.filter(record => ['queued', 'running'].includes(record.status)).length >= 8) throw new Error('The export queue is full. Wait for a job to finish.');
   const id = randomUUID();
@@ -141,8 +143,9 @@ export async function createJob(payload, { root = jobsRoot(), launch = true, sig
     await fs.writeFile(path.join(directory, 'request.json'), JSON.stringify(snapshot));
     await fs.writeFile(path.join(directory, 'assets.json'), JSON.stringify(images));
     const status = { id, status: 'queued', subject: payload.subject, chapter: payload.chapter, total: payload.questions.length, completed: 0, createdAt: new Date().toISOString(), attempt: 1,
+      ...(payload.downloadName && { downloadName: payload.downloadName }),
       ...(payload.kind === SUBJECT_PDF_BUNDLE && {
-        kind: SUBJECT_PDF_BUNDLE, partSize: payload.partSize, partCount: Math.ceil(payload.questions.length / payload.partSize), completedParts: 0,
+        kind: SUBJECT_PDF_BUNDLE, partSize: payload.partSize, partCount, completedParts: 0,
       }),
       ...(payload.subjectQuestionRange && { subjectQuestionRange: payload.subjectQuestionRange, subjectQuestionOrder: payload.subjectQuestionOrder }) };
     await writeJobStatus(directory, status);

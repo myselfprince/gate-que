@@ -1,0 +1,593 @@
+{
+  "assignments": {
+    "application/dns": {
+      "saved": [
+        "6f016d9b-f08c-48ca-8212-d55a674d8d35", "madeeasy-cn-routing-4-5", "madeeasy-cn-routing-4-38"
+      ],
+      "archive": [
+        "gate-cs-2022:35", "gate-it-2005:77"
+      ]
+    },
+    "application/email": {
+      "saved": [
+        "madeeasy-cn-routing-4-21", "madeeasy-cn-routing-4-33"
+      ],
+      "archive": [
+        "gate-cs-2011:4", "gate-cs-2019:26"
+      ]
+    },
+    "application/http": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-85", "madeeasy-cn-routing-4-31", "madeeasy-cn-routing-4-35",
+        "madeeasy-cn-routing-4-42"
+      ],
+      "archive": [
+        "gate-cs-2016-2:35", "gate-cs-2020:35", "gate-cs-2023:52", "gate-cs-2024-1:16", "gate-cs-2026-1:19",
+        "gate-it-2004:24", "gate-cs-2014-1:35", "gate-cs-2014-2:38"
+      ]
+    },
+    "application/protocols": {
+      "saved": [
+        "madeeasy-cn-lan-2-21", "madeeasy-cn-routing-4-2", "madeeasy-cn-routing-4-6", "madeeasy-cn-routing-4-12",
+        "madeeasy-cn-routing-4-18", "madeeasy-cn-routing-4-30"
+      ],
+      "archive": [
+        "gate-cs-2015-1:27", "gate-cs-2016-1:35", "gate-it-2005:25", "gate-it-2006:18", "gate-it-2007:69",
+        "gate-it-2008:20"
+      ]
+    },
+    "dll-flow-control/delays": {
+      "saved": [
+        "d33dac9d-e253-4243-a1f0-7465adf1a527", "c0166cff-cb58-4f60-b107-4eab667095c7",
+        "0497d063-311d-4635-bc99-afa5cf3018af", "1ed8870a-6caa-4e9f-820e-1feb411eae65",
+        "06bfe803-2a57-4901-9cea-8426b9fd8bca", "34a0783a-c4fe-4bd2-b99c-109e8a2acf26",
+        "c2afffe8-23ab-4c02-a8e1-b05e52fd714f", "b334da93-01db-4085-a39f-0d5ec5dfcb7e", "madeeasy-cn-lan-2-16",
+        "madeeasy-cn-tcp-udp-ip-3-13", "madeeasy-cn-routing-4-43"
+      ],
+      "archive": [
+        "gate-cs-2004:57", "gate-cs-2012:44", "gate-cs-2015-3:46", "gate-cs-2017-2:35", "gate-cs-2022:59",
+        "gate-cs-2024-1:36", "gate-cs-2026-2:21"
+      ]
+    },
+    "dll-flow-control/gbn": {
+      "saved": [
+        "49a5f44a-7725-4822-8d45-3ec728a6be01", "ec87922a-6983-4078-9019-4798888f6c29",
+        "0cbf06bd-68f5-4716-b504-5b783069b250", "8d595a73-44c5-4e9a-b9c7-10fed2a5a5d0"
+      ],
+      "archive": [
+        "gate-cs-2006:46", "gate-cs-2015-3:38", "gate-it-2004:83", "gate-it-2008:64"
+      ]
+    },
+    "dll-flow-control/sr": {
+      "saved": [
+        "f1891348-a7d8-428e-9410-6669d0aecd45", "e2b19bbf-689b-48b8-8081-82f42d7cc206",
+        "6c6b870d-8e77-470e-ad5c-6b01f66cdeca", "madeeasy-cn-lan-2-25", "madeeasy-cn-tcp-udp-ip-3-52"
+      ],
+      "archive": [
+        "gate-cs-2005:25", "gate-cs-2014-1:38", "gate-cs-2016-2:65"
+      ]
+    },
+    "dll-flow-control/sw": {
+      "saved": [
+        "85910dee-8997-4f07-b6a0-80dc4397e143", "2a5ece74-b18c-4b66-b4d6-ad05dcf14de9",
+        "f1d4d2b6-c9de-4a78-8d27-5980fe7cd2c1", "816a5f40-7065-45fc-b286-a8c1049fbcb9",
+        "935aa5a0-bd4e-4fff-8eca-2c55760e6468", "6a58faaa-deac-4d35-9ea7-03e2802242c6",
+        "402292fa-4183-4532-b05e-f670b0ace7a0", "6398f61d-3be2-45d5-aaf6-43303825fa48",
+        "c0846662-2325-4539-98fd-fb0eac5a1796", "madeeasy-cn-lan-2-22", "madeeasy-cn-lan-2-27"
+      ],
+      "archive": [
+        "gate-cs-2015-1:63", "gate-cs-2015-2:18", "gate-cs-2016-1:65", "gate-cs-2017-1:45", "gate-cs-2023:17",
+        "gate-cs-2025-2:36", "gate-it-2005:72", "gate-it-2006:68"
+      ]
+    },
+    "dll-flow-control/window": {
+      "saved": [
+        "877dafd3-b7bd-44f2-b943-5ac44ec3c3a2", "13a4cbcc-5103-48af-82fa-fadf5391840a",
+        "7d011e69-0cc4-47df-96d9-57ce6f8d4e71", "74d165ce-0311-43fd-b601-c9a88bc664bc",
+        "f87a5cc1-b94d-4f33-b501-4fae6c856a88", "c8d4748d-bad8-4db7-8f24-65f5771e35cb",
+        "5db2d995-6c18-4f7d-98bc-9eb87aaf48e3", "5c0e1596-4aa3-4ede-8094-c4ff591e92d7",
+        "d0fab8fa-d5e8-421a-a739-ab365a2af3f9", "af80ceec-4ff6-4d1a-9490-1d25648e71e0",
+        "01c5c19f-aacb-470c-8f87-0c6481008af4", "d174fb08-6fff-4adb-b340-1ff569b5fd62", "madeeasy-cn-lan-2-14",
+        "madeeasy-cn-tcp-udp-ip-3-25"
+      ],
+      "archive": [
+        "gate-cs-2003:84", "gate-cs-2006:44", "gate-cs-2007:69", "gate-cs-2009:57", "gate-cs-2009:58",
+        "gate-cs-2021-1:59", "gate-cs-2026-1:45", "gate-cs-2026-2:65", "gate-it-2004:81", "gate-it-2006:64"
+      ]
+    },
+    "error-control/2d-parity": {
+      "saved": [
+        "b8123ae4-b76b-4396-b296-482e7379c158"
+      ],
+      "archive": [
+        "gate-it-2008:66"
+      ]
+    },
+    "error-control/crc": {
+      "saved": [
+        "cd3294b2-737e-4efc-acca-d6a1d5038510", "add197e7-80a6-4d67-ab91-28e81f6836cc",
+        "09cf5dd1-04bf-4d10-90dd-2ccf191da5e3", "682eca0c-5af9-4416-901d-686b442fd02b",
+        "5016e5a2-5e20-438d-bda3-2eff0964a4b7", "bf29971d-3e3c-423c-800d-c26ac808902c",
+        "165e13ac-c93f-489f-bc39-a368ae43f7d7", "26209cc8-d5da-49a1-a55c-f3e4f2248330",
+        "7dd13cac-e39f-438e-bf6b-952911ca7d12", "6be9d632-67be-4bc5-860f-3616dd5cd556", "madeeasy-cn-lan-2-28"
+      ],
+      "archive": [
+        "gate-cs-2007:68", "gate-cs-2009:48", "gate-cs-2017-1:32", "gate-cs-2021-2:44", "gate-cs-2026-2:43",
+        "gate-it-2005:78"
+      ]
+    },
+    "error-control/detection": {
+      "saved": [
+        "0de69ac0-651c-4746-b85a-97c93d20184c", "madeeasy-cn-tcp-udp-ip-3-20"
+      ],
+      "archive": [
+        "gate-cs-2025-1:56", "gate-it-2005:74"
+      ]
+    },
+    "error-control/hamming": {
+      "saved": [
+        "d39207fe-c51f-42ab-9c84-55eac25705ce", "074585a0-fc8d-4c3a-957b-97767718e0a7",
+        "7256cee8-2db3-4808-9cdc-013cd2d51779", "1cec93f4-8702-4a79-a5af-2f47a34e7937",
+        "77e9be91-b80f-4a86-9e70-1ab4091594fb", "85bbb777-cb09-4d3a-9b83-27d8287e11d9", "madeeasy-cn-lan-2-29"
+      ],
+      "archive": [
+        "gate-cs-1995:12", "gate-cs-2017-2:34", "gate-cs-2021-1:39", "gate-it-2007:43"
+      ]
+    },
+    "error-control/parity": {
+      "saved": [
+        "dcc33614-e731-4036-b6ad-034643a5a006"
+      ]
+    },
+    "ip-support/arp": {
+      "saved": [
+        "0d15498f-6bd3-48a4-9d9c-36913daf06c8", "8dfa52cb-91d7-4d46-8cfd-dff708ae8051",
+        "af315f68-11cf-4e7b-b751-dbcf2faf891b", "madeeasy-cn-lan-2-32", "53cef89a-36f4-4092-a7a3-3054a9b56885"
+      ],
+      "archive": [
+        "gate-cs-2005:24", "gate-cs-2019:39", "gate-cs-2021-1:18", "gate-cs-2025-2:16"
+      ]
+    },
+    "ip-support/dhcp": {
+      "archive": [
+        "gate-cs-2026-2:22"
+      ]
+    },
+    "ip-support/icmp": {
+      "saved": [
+        "c6df236d-a037-4362-8415-b7aeb9021527", "madeeasy-cn-routing-4-3"
+      ],
+      "archive": [
+        "gate-it-2005:26", "gate-it-2006:69"
+      ]
+    },
+    "ip-support/resolution": {
+      "saved": [
+        "madeeasy-cn-lan-2-20"
+      ],
+      "archive": [
+        "gate-cs-2016-1:34"
+      ]
+    },
+    "ipv4-addressing/cidr": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-79", "madeeasy-cn-tcp-udp-ip-3-93"
+      ],
+      "archive": [
+        "gate-cs-2020:48", "gate-cs-2024-2:38", "gate-cs-2026-1:56"
+      ]
+    },
+    "ipv4-addressing/classful": {
+      "saved": [
+        "86b59731-b68d-462e-ad53-f504742b9058", "585413d8-5fc9-4896-8ebf-d5d58fd71e73", "madeeasy-cn-tcp-udp-ip-3-47"
+      ],
+      "archive": [
+        "gate-cs-2012:23"
+      ]
+    },
+    "ipv4-addressing/prefix": {
+      "saved": [
+        "29636da7-d0b3-4d4c-9e6d-f7604745641a", "a6785371-8683-41f8-8726-84d232d7fbff", "madeeasy-cn-tcp-udp-ip-3-57",
+        "madeeasy-cn-tcp-udp-ip-3-64", "madeeasy-cn-tcp-udp-ip-3-86", "madeeasy-cn-tcp-udp-ip-3-90"
+      ],
+      "archive": [
+        "gate-cs-2004:55", "gate-cs-2014-3:36", "gate-cs-2015-2:51", "gate-cs-2023:65", "gate-cs-2024-1:58",
+        "gate-cs-2025-1:40", "gate-it-2006:63"
+      ]
+    },
+    "ipv4-addressing/subnetting": {
+      "saved": [
+        "dda9cce0-5cbb-4b1f-8e79-0f2fcba900b0", "d8ddf0ae-c107-4957-9a90-949ca9f92a50",
+        "9f914c57-f15c-447b-97dc-2af3d45987bd", "a8765cf7-11ae-442d-88da-a96d9e6c93ea",
+        "9e87d40d-a796-4b7e-893f-5258808d507f", "26b1ae9c-9e42-4753-8688-60966ef8fa9f",
+        "e5cd0a39-ec33-4493-9f92-de76700c77cf", "1eefb7d9-012c-4d98-9f2f-c6abae8de433",
+        "b5ac3dd9-df85-46c7-ac6c-e2098792d470", "95e25371-0c33-4add-ba7b-b2be394c8b22",
+        "2e69954f-df22-40fa-a1f2-46feac7fe227", "madeeasy-cn-tcp-udp-ip-3-44", "madeeasy-cn-tcp-udp-ip-3-48",
+        "madeeasy-cn-tcp-udp-ip-3-67", "madeeasy-cn-tcp-udp-ip-3-77", "madeeasy-cn-routing-4-37"
+      ],
+      "archive": [
+        "gate-cs-2003:82", "gate-cs-2005:27", "gate-cs-2006:45", "gate-cs-2007:67", "gate-cs-2008:57",
+        "gate-cs-2010:47", "gate-cs-2012:34", "gate-cs-2015-3:48", "gate-cs-2019:38", "gate-cs-2022:22",
+        "gate-cs-2026-2:33", "gate-it-2004:26", "gate-it-2005:76", "gate-it-2006:70", "gate-it-2008:84",
+        "gate-it-2008:85"
+      ]
+    },
+    "ipv4-addressing/supernetting": {
+      "saved": [
+        "madeeasy-cn-routing-4-39"
+      ],
+      "archive": [
+        "gate-cs-2022:55"
+      ]
+    },
+    "ipv4-header/fragmentation": {
+      "saved": [
+        "7e1b814d-8cc1-4cbb-93f9-27fd090e868f", "eb2331ad-167e-41e7-af17-24a1c88e24fe", "madeeasy-cn-tcp-udp-ip-3-50",
+        "madeeasy-cn-tcp-udp-ip-3-59", "madeeasy-cn-tcp-udp-ip-3-65", "madeeasy-cn-tcp-udp-ip-3-68",
+        "madeeasy-cn-tcp-udp-ip-3-81", "madeeasy-cn-tcp-udp-ip-3-89", "madeeasy-cn-tcp-udp-ip-3-92",
+        "madeeasy-cn-routing-4-32"
+      ],
+      "archive": [
+        "gate-cs-2004:56", "gate-cs-2013:37", "gate-cs-2014-3:38", "gate-cs-2015-2:62", "gate-cs-2016-1:63",
+        "gate-cs-2018:64", "gate-cs-2021-1:55", "gate-cs-2024-1:65", "gate-cs-2024-2:28", "gate-cs-2025-1:57",
+        "gate-cs-2025-2:23", "gate-it-2004:87"
+      ]
+    },
+    "ipv4-header/header": {
+      "saved": [
+        "566ccd50-7491-4f3e-b9e7-1c61878c1ae1", "8d75f3de-33e0-4336-84fc-89ac5386a7f3",
+        "b9368e60-3686-4083-82d7-a06b71cf781d", "madeeasy-cn-tcp-udp-ip-3-43", "madeeasy-cn-tcp-udp-ip-3-54",
+        "madeeasy-cn-tcp-udp-ip-3-56", "madeeasy-cn-tcp-udp-ip-3-58", "madeeasy-cn-tcp-udp-ip-3-61",
+        "madeeasy-cn-tcp-udp-ip-3-71", "madeeasy-cn-tcp-udp-ip-3-91"
+      ],
+      "archive": [
+        "gate-cs-2003:27", "gate-cs-2006:5", "gate-cs-2010:15", "gate-cs-2014-2:35", "gate-cs-2014-3:35",
+        "gate-cs-2014-3:37", "gate-cs-2015-1:32", "gate-cs-2017-2:20", "gate-cs-2024-2:32", "gate-cs-2025-2:18",
+        "gate-it-2004:86"
+      ]
+    },
+    "mac/aloha": {
+      "saved": [
+        "d75f5cda-35db-4d6f-963b-7e1c61853418", "dadc5e6f-6251-4958-9f5e-bac1e6a1683c",
+        "3655ef0d-0bf8-42ee-abc5-4cd0ea6ad567", "652f98e6-3837-4821-a800-673a5b8020d1",
+        "e8f0d635-14ce-4b38-b52c-5d3812d13707", "madeeasy-cn-lan-2-3", "madeeasy-cn-lan-2-13", "madeeasy-cn-lan-2-18",
+        "madeeasy-cn-lan-2-33"
+      ],
+      "archive": [
+        "gate-cs-2007:65", "gate-cs-2015-1:39", "gate-cs-2021-2:64", "gate-it-2004:85"
+      ]
+    },
+    "mac/ca": {
+      "saved": [
+        "d6b8f0bc-6d9a-45ea-b58d-1e124d0d5b0f", "67a2a52f-b16f-4e36-b104-0522c36c36f9", "madeeasy-cn-lan-2-26",
+        "0379926c-1269-46e7-870b-39b770099982"
+      ]
+    },
+    "mac/cd": {
+      "saved": [
+        "53360a65-b796-4e2b-8cba-85742c9ead8c", "d3e6b178-490b-457d-a32e-c9f358751396",
+        "c099a281-7f53-4fbd-aad2-e68740c92e4e", "1722e815-8122-4e72-94ac-e97ad153bdd5",
+        "6aae0d7f-5ea4-40fe-96bd-639aab454063", "3fe45fd8-3cf1-46a0-b462-631b6cba32d1",
+        "577f97f8-ce1a-4690-a7f1-22f6f8a99122", "c1999cc8-15a2-4413-94c9-c96a131b9b79",
+        "90f3e161-245e-45c0-b44a-880e9bf6975b", "3bcb31f8-40ab-4ffa-835a-d43ae128d53c",
+        "d1573a5f-5226-46e4-9a90-16628017772d", "3cee8272-d3b0-48aa-b599-ff17e0bf7b6c",
+        "93c5dced-34a3-418b-93a0-ff3eb2ff5265", "madeeasy-cn-lan-2-1", "madeeasy-cn-lan-2-4", "madeeasy-cn-lan-2-6",
+        "madeeasy-cn-lan-2-8", "madeeasy-cn-lan-2-15", "madeeasy-cn-lan-2-17", "madeeasy-cn-lan-2-19",
+        "madeeasy-cn-lan-2-23", "madeeasy-cn-lan-2-24", "madeeasy-cn-lan-2-30", "madeeasy-cn-lan-2-35",
+        "madeeasy-cn-tcp-udp-ip-3-18"
+      ],
+      "archive": [
+        "gate-cs-2003:83", "gate-cs-2004:54", "gate-cs-2005:74", "gate-cs-2013:36", "gate-cs-2015-3:16",
+        "gate-cs-2016-2:34", "gate-cs-2016-2:63", "gate-cs-2018:65", "gate-cs-2024-2:55", "gate-it-2005:27",
+        "gate-it-2005:71", "gate-it-2008:65"
+      ]
+    },
+    "mac/csma": {
+      "saved": [
+        "49b81043-85e8-447d-be08-22870823838f"
+      ]
+    },
+    "mac/ethernet": {
+      "saved": [
+        "af62e819-8bd2-48ab-86c0-27b379fe11fe", "066265c6-82fe-43ab-9c97-04f847b4b0f7",
+        "a47f41c1-2210-440b-9d3d-4c3a16f8ee81", "b5317fb6-fedb-4e9f-a895-c510d0cd390c",
+        "8f3cadfb-1e1c-4d8d-bec2-5f083361386f", "84d7f322-4629-4b6a-9a1a-4ac43110d098",
+        "a11c86bf-5385-4a75-b38b-83867073cc39", "madeeasy-cn-lan-2-2", "316bc312-e50f-4973-9542-d241e40ec470",
+        "madeeasy-cn-tcp-udp-ip-3-22"
+      ],
+      "archive": [
+        "gate-it-2004:27", "gate-it-2006:19"
+      ]
+    },
+    "mac/polling": {
+      "saved": [
+        "cbd9e129-3da5-4dea-81ba-739f50b54c56", "madeeasy-cn-lan-2-12"
+      ],
+      "archive": [
+        "gate-it-2007:64"
+      ]
+    },
+    "mac/tdma": {
+      "saved": [
+        "da2970fe-4e2c-4ff5-a523-1a0d53e044c1", "0fc5f10d-cada-494d-8bef-654ff069385f", "madeeasy-cn-lan-2-9"
+      ],
+      "archive": [
+        "gate-it-2005:75", "gate-it-2007:62"
+      ]
+    },
+    "mac/token": {
+      "saved": [
+        "3ebb30dd-cf53-4d91-8bc3-a6dc08808dc3", "0e6e87b5-d6fe-437c-a9b4-11c12046fe8c",
+        "058451bf-cd37-4c2c-8619-28ba8fdc9a8a", "e2ac730d-3c13-498d-9c42-c7dd91eeea10",
+        "0afef070-fe25-469c-8413-bf6796f499fc", "6dfbb0f4-bbb7-46a6-8df4-c961fa4a263b",
+        "5639d517-0d08-4abc-a2fa-03a0b5eff497"
+      ],
+      "archive": [
+        "gate-cs-2007:66", "gate-cs-2014-1:36", "gate-it-2004:82", "gate-it-2007:74", "gate-it-2007:75"
+      ]
+    },
+    "misc/bridging": {
+      "saved": [
+        "f12e919f-1387-48de-81f2-01883ced2f59", "3669d4ed-1273-4c8b-90a3-18a9fdd97848",
+        "509009de-8503-4f12-807d-41e9e53dff71", "9211bb75-4e9d-461e-b880-07a052127ea4",
+        "24742c6e-5485-4258-9b49-5cc149a300b9", "bdfcc3d2-644a-4fde-acc6-2371e06ea4fd",
+        "4de5ddd2-918b-4965-a2b0-1950a0fa15bb", "madeeasy-cn-lan-2-5", "madeeasy-cn-lan-2-7", "madeeasy-cn-lan-2-10",
+        "madeeasy-cn-lan-2-31", "726785c6-9568-4468-9bda-6ab090366a4a", "21a3f18c-09fc-4db3-a94a-ca45caf9a3ee",
+        "madeeasy-cn-routing-4-7", "madeeasy-cn-routing-4-8"
+      ],
+      "archive": [
+        "gate-cs-2004:16", "gate-cs-2005:26", "gate-cs-2006:82", "gate-cs-2006:83", "gate-cs-2019:59",
+        "gate-it-2005:28", "gate-it-2006:66"
+      ]
+    },
+    "misc/devices": {
+      "saved": [
+        "8d9e62af-b351-4d24-9990-51fbd5ef8f8f", "e80ec9a8-0aa9-455f-81d6-9e30a34793d2",
+        "c04b998c-37c1-4119-8a3f-c7d9c15e2919", "2b846f4e-b76b-4a74-8966-05c53d384ef6",
+        "771d78e9-bc6c-4fb9-85f1-3194fba1a5c2", "5bccbce6-8085-4f43-a16b-6342586617a9",
+        "40fe9435-c4d1-4255-8f8f-ebbde2a423a8"
+      ]
+    },
+    "misc/framing": {
+      "saved": [
+        "16968cfb-3242-412c-a53e-3b8d9992cf8f", "ca2a656f-435d-4b59-b277-bb72dd82f016",
+        "f46fc769-8cf2-46b6-81e4-66aea8a77a4f", "f24bdaf9-db2a-4c22-9bee-85bf8e177a4c"
+      ],
+      "archive": [
+        "gate-cs-2014-3:34", "gate-it-2004:80"
+      ]
+    },
+    "misc/nat": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-88"
+      ],
+      "archive": [
+        "gate-cs-2024-1:31"
+      ]
+    },
+    "misc/physical": {
+      "saved": [
+        "75c32d9f-fea4-47fc-ba61-fd0180e1e6e2", "c6ea4b77-f364-49e5-9f3b-3df7fe6b0dc2",
+        "7a666726-57b8-4ce7-8ab8-167ede1c0602", "a927edd8-368b-4e52-a815-25c79acda5eb",
+        "e4d33edd-5e66-476f-89bf-67def3f884f9", "42576c0e-f623-4af8-b1bb-f3f9231b421b",
+        "d536a271-8c15-494a-b4b7-1b25209a7f80", "67521417-26d7-4c77-955f-24346d3a1c2f",
+        "16c122da-bc2d-4ee1-945e-2f271e98e933", "8f0cfd8c-231a-4a93-b659-f04db64a7edf",
+        "a032382d-cd26-432e-81b0-cc5f6350cf0a", "ec906f3f-e2ba-46b7-a53b-ef50204d2c48",
+        "3de59012-6858-43d2-895e-5229659cf2d6", "17cc0794-038f-447c-81a0-6a3a085b3d58",
+        "7b698678-82d8-4c23-ab0c-e4805c96c882", "8db17185-e902-4fd7-b0df-562478ac217f",
+        "a031585b-2c1d-4526-b214-ac680eac26a0", "c7c01e6a-46c1-4f0b-b03a-9536f45de0fb",
+        "641200ba-b4d8-415e-a950-5c09f14c3812", "d190ef61-5492-4578-822a-266f7f19955c",
+        "1b9b8d56-3814-4b28-a3ea-cea9facc7a29", "968d09e5-8157-4470-acd5-4cbb6e102870",
+        "d010d60e-ddc7-474c-99ee-cf3b86813440", "madeeasy-cn-lan-2-11"
+      ],
+      "archive": [
+        "gate-cs-2007:19", "gate-it-2007:61"
+      ]
+    },
+    "misc/security": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-45", "madeeasy-cn-routing-4-29"
+      ],
+      "archive": [
+        "gate-cs-2011:2", "gate-cs-2014-2:37", "gate-it-2007:18"
+      ]
+    },
+    "routing/dv": {
+      "saved": [
+        "03bd405b-ffc0-4daa-8498-710f6eb43782", "39f5dec9-3a02-4ddd-a0d5-591c067468af",
+        "5ccaccd6-f1c9-4df7-bc63-d2041bc78c2b", "83aff36b-4083-410e-a104-7ed4d0265b05", "madeeasy-cn-routing-4-4",
+        "madeeasy-cn-routing-4-10", "madeeasy-cn-routing-4-15", "madeeasy-cn-routing-4-16", "madeeasy-cn-routing-4-19",
+        "madeeasy-cn-routing-4-20", "madeeasy-cn-routing-4-22", "madeeasy-cn-routing-4-23", "madeeasy-cn-routing-4-36",
+        "madeeasy-cn-routing-4-40"
+      ],
+      "archive": [
+        "gate-cs-2010:54", "gate-cs-2010:55", "gate-cs-2011:52", "gate-cs-2011:53", "gate-cs-2021-2:55",
+        "gate-cs-2022:57", "gate-it-2005:29", "gate-it-2005:89", "gate-it-2005:90", "gate-it-2007:60"
+      ]
+    },
+    "routing/forwarding": {
+      "saved": [
+        "cba83af8-389f-423e-a9ac-13c6c47fe7b8", "4ab2d3e6-6295-4ab3-b56a-9e4d76cc31ed", "madeeasy-cn-tcp-udp-ip-3-72",
+        "madeeasy-cn-routing-4-14", "madeeasy-cn-routing-4-27", "madeeasy-cn-routing-4-28", "madeeasy-cn-routing-4-34"
+      ],
+      "archive": [
+        "gate-cs-2014-1:33", "gate-cs-2014-2:33", "gate-cs-2017-2:9", "gate-cs-2020:25", "gate-cs-2025-2:17",
+        "gate-it-2008:67"
+      ]
+    },
+    "routing/ls": {
+      "saved": [
+        "bf2ae902-23f7-4bdb-8252-ba772299fe87", "madeeasy-cn-routing-4-41"
+      ],
+      "archive": [
+        "gate-cs-2023:25"
+      ]
+    },
+    "routing/shortest": {
+      "saved": [
+        "cc8b15fa-912e-4c85-9fe0-0cda5a5fb7c6", "madeeasy-cn-routing-4-11"
+      ],
+      "archive": [
+        "gate-it-2007:63"
+      ]
+    },
+    "stacks/osi": {
+      "saved": [
+        "baede916-6d95-4236-8faa-e3ac32c120de", "c651f457-54b8-482b-8634-44615482a820"
+      ],
+      "archive": [
+        "gate-cs-2014-3:33", "gate-cs-2025-1:16"
+      ]
+    },
+    "stacks/tcpip": {
+      "saved": [
+        "a3938aa1-f6c0-4fb6-be9b-08b21dbf966e", "a311cb4d-554b-439c-85ca-9b1d19b5ce9c", "madeeasy-cn-lan-2-34",
+        "0860edd7-c49f-4c8c-9aef-0fdad0e81bfd", "8f2945d4-a9be-41c6-a98d-95bfa6f1c762", "madeeasy-cn-routing-4-13",
+        "madeeasy-cn-routing-4-24", "madeeasy-cn-routing-4-26"
+      ],
+      "archive": [
+        "gate-cs-2003:28", "gate-cs-2004:15", "gate-cs-2007:70", "gate-cs-2012:10", "gate-cs-2013:14",
+        "gate-cs-2024-2:23"
+      ]
+    },
+    "switching/comparison": {
+      "saved": [
+        "68aa7715-199a-4475-aadb-8ae895415762", "madeeasy-cn-routing-4-1"
+      ],
+      "archive": [
+        "gate-it-2004:22"
+      ]
+    },
+    "switching/packet": {
+      "saved": [
+        "20fa2d5e-ec2b-42a2-a32c-a1764ed0d261", "b2428eb7-20ea-4ce1-aaa2-8bfc3ebf1de3", "madeeasy-cn-tcp-udp-ip-3-17",
+        "madeeasy-cn-tcp-udp-ip-3-55"
+      ],
+      "archive": [
+        "gate-cs-2005:73", "gate-cs-2014-2:36"
+      ]
+    },
+    "tcp/close": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-73"
+      ],
+      "archive": [
+        "gate-cs-2017-1:14", "gate-cs-2026-1:18"
+      ]
+    },
+    "tcp/congestion": {
+      "saved": [
+        "72b74aff-3a3d-4f61-9417-0304fae41f5b", "6c10bdbc-9783-4d36-8e59-57321f3dba5d",
+        "46b2d9f1-a4cf-433c-b7c7-0482307b028e", "3cd8222c-2021-49aa-bd5b-7e8100a0ddd7", "madeeasy-cn-tcp-udp-ip-3-49",
+        "madeeasy-cn-tcp-udp-ip-3-51", "madeeasy-cn-tcp-udp-ip-3-75", "madeeasy-cn-tcp-udp-ip-3-78",
+        "madeeasy-cn-tcp-udp-ip-3-94"
+      ],
+      "archive": [
+        "gate-cs-2008:56", "gate-cs-2012:45", "gate-cs-2014-1:37", "gate-cs-2018:24", "gate-cs-2020:65",
+        "gate-cs-2024-2:54", "gate-cs-2026-1:44", "gate-cs-2026-2:58", "gate-it-2004:23", "gate-it-2004:88",
+        "gate-it-2008:68"
+      ]
+    },
+    "tcp/flow": {
+      "saved": [
+        "2e17ca0e-4bb1-43d1-a99c-0e45ebb5ee2f", "0ec86b1b-5258-45f1-869a-3af005949f94",
+        "b0a7317a-3039-4e90-9be2-d9de8b5270cd", "madeeasy-cn-tcp-udp-ip-3-60", "madeeasy-cn-tcp-udp-ip-3-63"
+      ],
+      "archive": [
+        "gate-cs-2015-1:29", "gate-cs-2015-2:44", "gate-it-2005:73"
+      ]
+    },
+    "tcp/header": {
+      "archive": ["gate-cs-2025-1:22"]
+    },
+    "tcp/open": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-82", "madeeasy-cn-tcp-udp-ip-3-87"
+      ],
+      "archive": [
+        "gate-cs-2021-2:17", "gate-cs-2024-1:29"
+      ]
+    },
+    "tcp/shaping": {
+      "saved": [
+        "be1b3f8a-4937-4af8-b0be-00ea14dbd361", "c6d09fb4-5938-41a9-9b85-a48d0079d403", "madeeasy-cn-tcp-udp-ip-3-26",
+        "madeeasy-cn-tcp-udp-ip-3-69", "madeeasy-cn-routing-4-17"
+      ],
+      "archive": [
+        "gate-cs-2008:58", "gate-cs-2016-1:64", "gate-it-2006:67"
+      ]
+    },
+    "tcp/sockets": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-34", "madeeasy-cn-tcp-udp-ip-3-41", "madeeasy-cn-tcp-udp-ip-3-53",
+        "madeeasy-cn-tcp-udp-ip-3-62"
+      ],
+      "archive": [
+        "gate-cs-2008:17", "gate-cs-2008:59", "gate-cs-2014-2:34", "gate-cs-2015-2:30"
+      ]
+    },
+    "tcp/states": {
+      "saved": [
+        "3b1e06ad-5c4f-4683-845e-b93d26801b45"
+      ],
+      "archive": [
+        "gate-it-2008:69"
+      ]
+    },
+    "tcp/timers": {
+      "saved": [
+        "b0848316-00ea-4bdb-9f29-00e51e28ed63", "madeeasy-cn-tcp-udp-ip-3-80"
+      ],
+      "archive": [
+        "gate-cs-2021-1:54", "gate-it-2007:13"
+      ]
+    },
+    "tcp/transfer": {
+      "saved": [
+        "03ce7ba3-4b02-4fb3-ad8f-4d74cda07ba5", "76b798c6-f4ad-4f5c-b3c7-a9d89b866c61", "madeeasy-cn-tcp-udp-ip-3-46",
+        "madeeasy-cn-tcp-udp-ip-3-66"
+      ],
+      "archive": [
+        "gate-cs-2008:14", "gate-cs-2012:22", "gate-cs-2015-3:32", "gate-it-2007:14"
+      ]
+    },
+    "tcp/wrap": {
+      "saved": [
+        "ce6046c8-a23c-4c17-b426-904cf22c0e2c", "madeeasy-cn-tcp-udp-ip-3-42", "madeeasy-cn-tcp-udp-ip-3-74",
+        "madeeasy-cn-tcp-udp-ip-3-83", "madeeasy-cn-tcp-udp-ip-3-84"
+      ],
+      "archive": [
+        "gate-cs-2009:47", "gate-cs-2018:35", "gate-cs-2022:60", "gate-cs-2023:50", "gate-it-2004:28"
+      ]
+    },
+    "udp/comparison": {
+      "saved": [
+        "32de7480-7845-4476-9495-52e1a27c9933", "madeeasy-cn-routing-4-25"
+      ],
+      "archive": [
+        "gate-cs-2005:23", "gate-cs-2013:12"
+      ]
+    },
+    "udp/header": {
+      "saved": [
+        "madeeasy-cn-tcp-udp-ip-3-76"
+      ],
+      "archive": [
+        "gate-cs-2018:23"
+      ]
+    },
+    "udp/uses": {
+      "saved": [
+        "fb106da2-f6c0-45ce-8641-1ba4e44d4f1e", "madeeasy-cn-tcp-udp-ip-3-70", "madeeasy-cn-routing-4-9"
+      ],
+      "archive": [
+        "gate-cs-2007:20", "gate-cs-2017-2:18"
+      ]
+    }
+  },
+  "archiveMatches": {
+    "madeeasy-cn-lan-2-8": "gate-it-2005:71",
+    "madeeasy-cn-lan-2-9": "gate-it-2005:75",
+    "madeeasy-cn-lan-2-15": "gate-it-2008:65"
+  }
+}

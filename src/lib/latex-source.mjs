@@ -65,7 +65,8 @@ const imageChoice = option => /^IMG:/i.test(option || '') ? option.slice(4).trim
 function questionImageFile(question, name) {
   const extension = question.ext || '.png';
   if (!question.assetChapter) return name + extension;
-  const chapterKey = createHash('sha256').update(question.assetChapter).digest('hex').slice(0, 16);
+  const location = question.assetSubject ? `${question.assetSubject}/${question.assetChapter}` : question.assetChapter;
+  const chapterKey = createHash('sha256').update(location).digest('hex').slice(0, 16);
   return `${chapterKey}-${extension.slice(1)}-${name}${/\.(png|jpe?g)$/i.test(extension) ? extension : '.png'}`;
 }
 
@@ -78,7 +79,7 @@ export function collectLatexImageEntries(questions) {
       const source = name + (q.ext || '.png');
       if (!/\.(png|jpe?g|gif|webp)$/i.test(source)) throw new Error('An image extension is invalid.');
       const file = questionImageFile(q, name);
-      files.set(file, { file, source, chapter: q.assetChapter });
+      files.set(file, { file, source, chapter: q.assetChapter, ...(q.assetSubject && { subject: q.assetSubject }) });
     }
   }
   return [...files.values()];

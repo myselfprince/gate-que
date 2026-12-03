@@ -23,7 +23,8 @@ export async function GET(request, { params }) {
     const [file, type] = files[kind];
     const inline = kind === 'pdf' && query.get('inline') === '1';
     const range = job.subjectQuestionRange;
-    const prefix = range ? `${job.subject.replace(/[^a-z0-9]+/gi, '-')}-Q${range.first}-Q${range.last}` : `G4Gate-${job.total}`;
+    const prefix = /^[a-z0-9-]+$/i.test(job.downloadName || '') ? job.downloadName
+      : range ? `${job.subject.replace(/[^a-z0-9]+/gi, '-')}-Q${range.first}-Q${range.last}` : `G4Gate-${job.total}`;
     const suffix = { pdf: 'questions.pdf', zip: bundle ? 'all-pdfs.zip' : range ? 'parts.zip' : 'questions.zip', report: range ? 'report.json' : 'questions.json',
       images: range ? 'page-images.zip' : 'questions.zip', answers: 'answer-key.pdf' };
     const handle = await fs.open(/* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ jobDirectory(id), file), 'r');

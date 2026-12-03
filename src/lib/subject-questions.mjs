@@ -24,6 +24,24 @@ export function subjectPdfRanges(total, partSize) {
   });
 }
 
+export function pdfBundleRanges(total, partSize, sections) {
+  if (!sections) return subjectPdfRanges(total, partSize);
+  let offset = 0;
+  const ranges = sections.flatMap(({ title, count, name }) => {
+    if (!Number.isSafeInteger(count) || count < 1) throw new Error('The PDF section has an invalid question count.');
+    const parts = subjectPdfRanges(count, partSize);
+    const ranges = parts.map(({ first, last, count }, i) => ({
+      first: first + offset, last: last + offset, count, title, pageOffset: first - 1,
+      pageTotal: parts.at(-1).last,
+      filename: `${name}${parts.length > 1 ? `-part-${String(i + 1).padStart(String(parts.length).length, '0')}` : ''}.pdf`,
+    }));
+    offset += count;
+    return ranges;
+  });
+  if (offset !== total) throw new Error('The PDF sections do not cover all questions.');
+  return ranges;
+}
+
 export function subjectPdfPlan(total, limit, { multiple = Math.min(DEFAULT_PDF_MULTIPLE, limit), customSize } = {}) {
   if (!Number.isSafeInteger(total) || total < 1) throw new Error('Choose a subject with saved questions.');
   const custom = customSize !== undefined;

@@ -2,8 +2,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
 import {PDFDocument} from 'pdf-lib';
 import AdmZip from 'adm-zip';
 import {load} from 'cheerio';
@@ -13,8 +11,9 @@ import {escapeLatex} from './latex-source.mjs';
 import {writePdfFontFiles} from './pdf-fonts.mjs';
 import {DEFAULT_PDF_SETTINGS} from './pdf-settings.mjs';
 import {validateYearPaper} from './year-papers.mjs';
+import {runPdfTool} from './pdf-tool.mjs';
 
-const run=promisify(execFile), active=new Map();
+const active=new Map();
 export async function exportYearPaper(paper,theme='dark') {
   validateYearPaper(paper);
   if(!['dark','light'].includes(theme))throw new Error('Choose a valid PDF theme.');
@@ -56,11 +55,11 @@ async function build(paper,theme,digest){
       .replace(/(\\item\[\\textbf\{Q\d+\}\]\s)([\s\S]*?)(?=\\typeout\{GATEANSWER:|\\end\{enumerate\})/g,'$1\\begin{minipage}[t]{\\linewidth}\n$2\\end{minipage}\\par\\medskip\n');
     await writePdfFontFiles(DEFAULT_PDF_SETTINGS.fontFamily,temp);
     await fs.writeFile(path.join(temp,'solutions.tex'),tex);
-    await run(process.env.PDFLATEX_BIN||'pdflatex',['-no-shell-escape','-halt-on-error','-interaction=nonstopmode','solutions.tex'],{cwd:temp,windowsHide:true,timeout:60000,maxBuffer:10*1024*1024});
+    await runPdfTool(process.env.PDFLATEX_BIN||'pdflatex',['-no-shell-escape','-halt-on-error','-interaction=nonstopmode','solutions.tex'],{cwd:temp,timeout:60000,maxBuffer:10*1024*1024});
     answerKey=await fs.readFile(path.join(temp,'solutions.pdf'));
     await fs.mkdir(path.resolve('tmp/year-paper-export',paper.slug),{recursive:true});
     await fs.writeFile(path.resolve('tmp/year-paper-export',paper.slug,'solutions-preview.pdf'),answerKey);
-    const {stdout}=await run(process.env.PDFTOTEXT_BIN||'pdftotext',['-bbox',path.join(temp,'solutions.pdf'),'-'],{windowsHide:true,timeout:60000,maxBuffer:10*1024*1024});
+    const {stdout}=await runPdfTool(process.env.PDFTOTEXT_BIN||'pdftotext',['-bbox',path.join(temp,'solutions.pdf'),'-'],{timeout:60000,maxBuffer:10*1024*1024});
     const xml=load(stdout,{xmlMode:true});
     for(const page of xml('page').toArray()){
       const width=Number(xml(page).attr('width')),height=Number(xml(page).attr('height'));

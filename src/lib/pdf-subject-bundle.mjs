@@ -6,7 +6,7 @@ import { ZipFile } from 'yazl';
 import { exportQuestionPdf, PdfExportError, validPageCounts } from './pdf-export.mjs';
 import { publishPdfFile } from './pdf-jobs.mjs';
 import { pdfPageImageName, pdfPageImages, renderPdfPageImages } from './pdf-page-images.mjs';
-import { subjectPdfRanges } from './subject-questions.mjs';
+import { pdfBundleRanges } from './subject-questions.mjs';
 
 export const SUBJECT_BUNDLE_WORK = 'bundle-work';
 
@@ -48,9 +48,10 @@ async function readCompletedPart(directory, range, settings) {
 
 async function buildPart(payload, range, directory, options) {
   const questions = payload.questions.slice(range.first - 1, range.last);
-  const result = await exportQuestionPdf({ ...payload, questions }, {
+  const pdfSettings = range.title ? { ...payload.pdfSettings, titleText: range.title } : payload.pdfSettings;
+  const result = await exportQuestionPdf({ ...payload, questions, pdfSettings }, {
     ...options,
-    pageOffset: range.first - 1, pageTotal: payload.questions.length,
+    pageOffset: range.pageOffset ?? range.first - 1, pageTotal: range.pageTotal ?? payload.questions.length,
     checkpointDirectory: path.join(directory, 'checkpoints'),
   });
   const filename = path.join(directory, 'questions.pdf');
@@ -73,7 +74,7 @@ export async function exportSubjectPdfBundle(payload, { directory, signal, onPro
   if (!Number.isSafeInteger(partSize) || partSize < 1 || partSize > 150 || !questions.length) {
     throw new PdfExportError('Saved PDF bundle has an invalid split size or question count.');
   }
-  const ranges = subjectPdfRanges(questions.length, partSize);
+  const ranges = pdfBundleRanges(questions.length, partSize, payload.sections);
   const files = [], images = [], parts = [], warnings = [];
   const width = Math.max(3, String(questions.length).length);
   const questionLabel = number => 'Q' + String(number).padStart(width, '0');
@@ -82,7 +83,7 @@ export async function exportSubjectPdfBundle(payload, { directory, signal, onPro
     signal?.throwIfAborted();
     const currentPart = index + 1;
     const partDirectory = path.join(directory, SUBJECT_BUNDLE_WORK, 'part-' + currentPart);
-    const filename = `Part-${String(currentPart).padStart(String(ranges.length).length, '0')}-${questionLabel(range.first)}-${questionLabel(range.last)}.pdf`;
+    const filename = range.filename || `Part-${String(currentPart).padStart(String(ranges.length).length, '0')}-${questionLabel(range.first)}-${questionLabel(range.last)}.pdf`;
     const progress = ({ completed, phase = 'compiling' }) => onProgress({
       currentPart, completedParts: index, completed: range.first - 1 + completed, phase,
     });

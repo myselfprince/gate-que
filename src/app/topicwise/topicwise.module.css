@@ -1,0 +1,31 @@
+.layout { display: grid; grid-template-columns: minmax(235px, 285px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.chapters, .controls { background: #191e2c; border: 1px solid #353e55; border-radius: 12px; padding: 16px; }
+.chapters h2, .controls h2 { margin: 0 0 12px; color: #eff2fa; font-size: 19px; }
+.chapters ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.chapters button { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; gap: 7px;
+  width: 100%; padding: 9px 7px; text-align: left; color: #dce6fb; background: transparent; border: 1px solid transparent;
+  border-radius: 7px; font-size: 13px; line-height: 1.45; }
+.chapters button:hover { background: #232e43; }
+.chapters button[aria-current] { background: #24433f; border-color: #4f847e; color: #d7fff6; }
+.chapters button span:first-child, .chapters button small { color: #b9c8e2; font-variant-numeric: tabular-nums; }
+.chapters button small { font-size: 12px; padding: 1px 3px; }
+.results { min-width: 0; }
+.controls { margin-bottom: 16px; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(135px, 190px); gap: 12px; }
+.filters label { margin: 0; }
+.filters select { display: block; width: 100%; min-height: 42px; margin-top: 6px; background: #111725; border-color: #46536e; }
+.downloads { display: grid; gap: 10px; margin-top: 14px; }
+.checkbox { display: flex; align-items: center; gap: 8px; margin: 0; }
+.checkbox input { width: 16px; height: 16px; accent-color: #a3ebdf; }
+.note { margin: 6px 0 0; color: #b0b9d2; font-size: 14px; }
+.year { margin: 6px 0 8px; color: #a3ebdf; font-size: 18px; font-variant-numeric: tabular-nums; }
+.questionRow { min-width: 0; }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .chapters ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .chapters, .controls { padding: 12px; }
+  .chapters button { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 3px; padding: 7px 4px; }
+  .filters { grid-template-columns: minmax(0, 1fr); }
+}
