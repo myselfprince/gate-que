@@ -10,13 +10,15 @@ import {load} from 'cheerio';
 import {exportQuestionPdf} from './pdf-export.mjs';
 import {buildAnswerKey} from './answer-key.mjs';
 import {escapeLatex} from './latex-source.mjs';
+import {writePdfFontFiles} from './pdf-fonts.mjs';
+import {DEFAULT_PDF_SETTINGS} from './pdf-settings.mjs';
 import {validateYearPaper} from './year-papers.mjs';
 
 const run=promisify(execFile), active=new Map();
 export async function exportYearPaper(paper,theme='dark') {
   validateYearPaper(paper);
   if(!['dark','light'].includes(theme))throw new Error('Choose a valid PDF theme.');
-  const digest=createHash('sha256').update('year-paper-layout-v8').update(JSON.stringify(paper)).digest('hex');
+  const digest=createHash('sha256').update('year-paper-layout-v8').update(DEFAULT_PDF_SETTINGS.fontFamily).update(JSON.stringify(paper)).digest('hex');
   const key=`${paper.slug}-${theme}-${digest}`;
   if(active.has(key))return active.get(key);
   const job=build(paper,theme,digest);
@@ -52,6 +54,7 @@ async function build(paper,theme,digest){
         return start+body+'\\par\\smallskip{\\footnotesize '+escapeLatex(notes)+'\\par Reference: \\href{'+q.gateOverflowUrl+'}{GATE Overflow discussion '+escapeLatex(discussionId)+'}}\\par\n';
       })
       .replace(/(\\item\[\\textbf\{Q\d+\}\]\s)([\s\S]*?)(?=\\typeout\{GATEANSWER:|\\end\{enumerate\})/g,'$1\\begin{minipage}[t]{\\linewidth}\n$2\\end{minipage}\\par\\medskip\n');
+    await writePdfFontFiles(DEFAULT_PDF_SETTINGS.fontFamily,temp);
     await fs.writeFile(path.join(temp,'solutions.tex'),tex);
     await run(process.env.PDFLATEX_BIN||'pdflatex',['-no-shell-escape','-halt-on-error','-interaction=nonstopmode','solutions.tex'],{cwd:temp,windowsHide:true,timeout:60000,maxBuffer:10*1024*1024});
     answerKey=await fs.readFile(path.join(temp,'solutions.pdf'));

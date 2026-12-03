@@ -35,3 +35,11 @@ export async function pdfFontFiles(fontFamily) {
   return Promise.all([...files, 'LICENSE', 'COPYING', 'README.md'].map(async file =>
     [file, await fs.readFile(path.join(directory, file))]));
 }
+
+export async function writePdfFontFiles(fontFamily, directory) {
+  const files = await pdfFontFiles(fontFamily);
+  if (!files.length) return;
+  const fonts = path.join(directory, 'fonts');
+  await fs.mkdir(fonts, { recursive: true });
+  await Promise.all(files.map(([file, bytes]) => fs.writeFile(path.join(fonts, file), bytes)));
+}

@@ -40,10 +40,11 @@ test('large teaching fonts keep the scaled code frame inside the text width', ()
   assert.match(tex, /questioncodescale\}\{1\.333\}/);
 });
 
-test('Nimbus Sans is validated, rendered in question and answer source, and shipped with editable exports', async () => {
+test('Nimbus Sans is the default in question and answer source and ships with editable exports', async () => {
   assert.throws(() => normalizePdfSettings({ fontFamily: '../custom-font' }), /fontFamily is invalid/);
-  assert.equal(normalizePdfSettings({}).fontFamily, 'latin-modern');
-  const pdfSettings = normalizePdfSettings({ fontFamily: 'nimbus-sans', includeAnswerKey: true });
+  assert.equal(normalizePdfSettings({}).fontFamily, 'nimbus-sans');
+  assert.equal(normalizePdfSettings({ fontFamily: 'latin-modern' }).fontFamily, 'latin-modern');
+  const pdfSettings = { includeAnswerKey: true };
   assert.equal(questionPdfSettings(pdfSettings, { fontFamily: 'latin-modern' }).fontFamily, 'nimbus-sans');
   const payload = { subject: 'Maths', chapter: 'Groups', questions: [{ text: 'Is $G$ abelian?' }], pdfSettings };
   assert.match(buildQuestionPages(payload, { fontRoot: '../fonts' }), /<\.\.\/fonts\/NimbusSans-Regular\.pfb/);

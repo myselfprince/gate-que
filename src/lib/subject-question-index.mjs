@@ -1,6 +1,7 @@
+import { chapterQuestionYear } from './chapter-loading.mjs';
 import { storedAnswerText } from './question-answers.mjs';
 
-export const SUBJECT_INDEX_VERSION = 1;
+export const SUBJECT_INDEX_VERSION = 3;
 const letters = ['A', 'B', 'C', 'D', 'E'];
 const naturalOrder = new Intl.Collator('en', { numeric: true });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
@@ -66,7 +67,10 @@ function minorProseDifference(left, right) {
       || agreement.get(a[first]) === b[first] || agreement.get(b[first]) === a[first]);
 }
 
-export async function buildSubjectQuestionIndex(chapters, { assetHash = async () => '' } = {}) {
+export async function buildSubjectQuestionIndex(chapters, {
+  assetHash = async () => '',
+  withReferences = questions => questions,
+} = {}) {
   const groups = [];
   const byId = new Map(), byPaper = new Map(), bySource = new Map();
   const byText = new Map(), byChoices = new Map(), hashes = new Map();
@@ -92,7 +96,7 @@ export async function buildSubjectQuestionIndex(chapters, { assetHash = async ()
       if (!question || question.isBlank || !['text', 'code', 'diagram', ...letters.map(letter => 'opt' + letter)]
         .some(field => clean(question[field]))) continue;
       const ref = { chapter, position };
-      const entry = { ...describe(question), ref, ext: question.ext || '.png' };
+      const entry = { ...describe(question), question, ref, ext: question.ext || '.png' };
       const id = clean(question.id);
       let group = (id && byId.get(id)) || (entry.identity && byPaper.get(entry.identity))
         || (entry.sourceKey && bySource.get(entry.sourceKey));
@@ -122,5 +126,7 @@ export async function buildSubjectQuestionIndex(chapters, { assetHash = async ()
       }
     }
   }
-  return groups.map(group => group.best.ref);
+  const entries = groups.map(group => group.best);
+  const questions = await withReferences(entries.map(({ question, ref }) => ({ ...question, assetChapter: ref.chapter })));
+  return questions.map((question, index) => ({ ...entries[index].ref, year: chapterQuestionYear(question).trim() }));
 }

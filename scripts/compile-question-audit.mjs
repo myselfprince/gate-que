@@ -3,6 +3,8 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { buildQuestionPages } from '../src/lib/question-pages.mjs';
+import { writePdfFontFiles } from '../src/lib/pdf-fonts.mjs';
+import { normalizePdfSettings } from '../src/lib/pdf-settings.mjs';
 
 const run = promisify(execFile);
 const root = path.resolve('tmp/question-syntax-audit');
@@ -40,7 +42,9 @@ async function prepare(question, chapter, index) {
 async function compile(chapter, questions, indices, directory) {
   await fs.mkdir(directory, { recursive: true });
   const imageRoot = path.resolve('public', chapter.subject, chapter.chapter).replaceAll('\\', '/');
-  const source = buildQuestionPages({ ...chapter, questions }, { imageRoot, totalQuestions: chapter.questions.length, startIndex: indices[0] });
+  const pdfSettings = normalizePdfSettings(chapter.pdfSettings);
+  const source = buildQuestionPages({ ...chapter, questions, pdfSettings }, { imageRoot, totalQuestions: chapter.questions.length, startIndex: indices[0] });
+  await writePdfFontFiles(pdfSettings.fontFamily, directory);
   await fs.writeFile(path.join(directory, 'main.tex'), source);
   try {
     const result = await run('pdflatex', ['-no-shell-escape', '-halt-on-error', '-interaction=nonstopmode', '-file-line-error', 'main.tex'], {

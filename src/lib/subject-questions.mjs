@@ -2,6 +2,12 @@ export const SUBJECT_QUESTION_BATCH = 50;
 export const ALL_QUESTIONS_CHAPTER = 'All questions';
 export const SUBJECT_PDF_BUNDLE = 'subject-bundle';
 export const DEFAULT_PDF_MULTIPLE = 50;
+export const DEFAULT_SUBJECT_QUESTION_ORDER = 'year-asc';
+export const SUBJECT_QUESTION_ORDERS = Object.freeze({
+  'year-asc': 'Oldest first',
+  'year-desc': 'Newest first',
+  chapter: 'Chapter order',
+});
 
 export function subjectExportRange(first, last, total) {
   if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last) || !Number.isSafeInteger(total)

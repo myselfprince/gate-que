@@ -144,7 +144,7 @@ export async function createJob(payload, { root = jobsRoot(), launch = true, sig
       ...(payload.kind === SUBJECT_PDF_BUNDLE && {
         kind: SUBJECT_PDF_BUNDLE, partSize: payload.partSize, partCount: Math.ceil(payload.questions.length / payload.partSize), completedParts: 0,
       }),
-      ...(payload.subjectQuestionRange && { subjectQuestionRange: payload.subjectQuestionRange }) };
+      ...(payload.subjectQuestionRange && { subjectQuestionRange: payload.subjectQuestionRange, subjectQuestionOrder: payload.subjectQuestionOrder }) };
     await writeJobStatus(directory, status);
     if (launch) await launchJob(id, root);
     return await readJob(id, root);

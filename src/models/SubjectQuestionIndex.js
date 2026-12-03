@@ -5,9 +5,12 @@ const SubjectQuestionIndexSchema = new mongoose.Schema({
   version: Number,
   revision: String,
   chapterRevisions: mongoose.Schema.Types.Mixed,
-  entries: { type: [{ _id: false, chapter: String, position: Number }], default: [] },
+  entries: { type: [{ _id: false, chapter: String, position: Number, year: String }], default: [] },
   total: Number,
   countedAt: Date,
 }, { versionKey: false });
 
-export default mongoose.models.SubjectQuestionIndex || mongoose.model('SubjectQuestionIndex', SubjectQuestionIndexSchema);
+const existingModel = mongoose.models.SubjectQuestionIndex;
+export default existingModel?.schema.path('entries').schema.path('year')
+  ? existingModel
+  : mongoose.model('SubjectQuestionIndex', SubjectQuestionIndexSchema, undefined, { overwriteModels: true });

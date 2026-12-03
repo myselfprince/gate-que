@@ -1,3 +1,36 @@
+2026-12-02 | MongoDB Atlas Free-tier check
+==========================================
+Project 0 / Cluster0 is active in AWS Mumbai on MongoDB 8.0.39. The supplied Atlas views cover Nov 25-Dec 2 (daily and hourly) and Nov 30-Dec 2 (hourly). The Metrics view ends around 4:31-4:32 p.m. on Dec 2 in the dashboard.
+
+Where we stand
+
+Metric              Dec 2 reading                            Atlas Free limit
+Connections         15 open (3.0%), 485 available           500 concurrent
+Storage             133.48 MB (26%), 378.52 MB available    512 MB in Atlas UI
+Read/write rate     2.3 reads + 0.2 writes = 2.5 ops/s      100 ops/s
+Outbound transfer   About 8 GB (chart estimate)              10 GB per rolling 7 days
+Inbound transfer    About 1 GB (chart estimate)              10 GB per rolling 7 days
+
+The primary reached about 18 connections in the hourly week chart and about 15 in the recent 48-hour view. Each secondary stayed around 4 in the 48-hour view. Primary operation counts still follow a daily cycle. Compared with the previous overview, storage fell by 21.64 MB (155.12 to 133.48 MB) and connections fell from 19 to 15. Atlas shows backups and auto-scaling off. The overview provides no slow-query or average-latency readings.
+
+Transfer after the tracker update
+
+The previous review recorded about 28.5 GB out and 1.1 GB in from Atlas node metrics for Nov 18-25. It identified the G4Gate tracker as the largest known reader in that period. The notes record tracker deployment 86e0e07, which trimmed timer, authentication, and profile reads. The Nov 23 spike has rolled out of the current window. Current traffic is consistent with the tracker changes helping. The two weeks also include different traffic, so the cluster-wide comparison cannot isolate the savings attributable to the deploy.
+
+MongoDB's example chart identifies bright green as Bytes Out and blue as Bytes In. The pale green trace is requests per second, on the right axis. Reading the seven daily points against the bytes/s axis and scaling their combined average to seven days gives roughly 7.1 GB out from node 01, 0.4 GB from node 00 and 0.5 GB from node 02. The recent 48-hour chart is running at about a 7 GB/week outbound pace. The weekly estimate is about 72% below the previous 28.5 GB node total. Daily bucket boundaries and screenshot precision make these approximate decimal GB values.
+
+Decision
+
+Stay on Free for now. The charts suggest roughly 2 GB of outbound headroom and give no reason for an immediate migration or paid upgrade. Atlas meters inbound and outbound independently over the last seven days and can throttle transfers when a limit is exceeded. The screenshots show per-process rates. The exact quota usage and any throttling remain unverified. The monitoring CLI session expired, the default CLI profile was blocked by Atlas's IP access list, and Brave access was unavailable. When read-only metrics access is available, integrate hourly NETWORK_BYTES_OUT and NETWORK_BYTES_IN across all three nodes for the same complete 168-hour window. Use that trend and any Atlas transfer warnings or DB-backed latency when deciding whether to revisit the tier.
+
+Sources
+- Atlas Free cluster limits https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/
+- Atlas Network metric definitions https://www.mongodb.com/docs/atlas/review-available-metrics/#mongodb-metrics
+- MongoDB Network chart legend, figures 4-5 https://www.mongodb.com/company/blog/technical/cost-optimization-with-optimal-document-size#network
+
+Earlier investigation and deployment transcript
+-----------------------------------------------
+
  ▐▛███▛█   Claude Code v2.1.332
 ▝▜██████▀  Sonnet 5.5 · Claude Pro
  ▝▝   ▝▝   E:\All Projects and Data\gate-pyq-YT-app

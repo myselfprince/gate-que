@@ -18,10 +18,10 @@ export async function GET(request) {
     if (!Number.isSafeInteger(offset) || offset < 0 || (offset > 0 && !revision)) {
       throw new ValidationError('Choose a valid question page.');
     }
-    const index = await subjectIndex(subject, revision);
+    const index = await subjectIndex(subject, revision, params.get('order') ?? undefined);
     if (offset > index.total) throw new ValidationError('Choose a valid question page.');
     const questions = await subjectQuestions(index, offset + 1, SUBJECT_QUESTION_BATCH, { browse: true });
-    return NextResponse.json({ questions, total: index.total, revision: index.revision, exportLimit: subjectExportLimit(), bundleLimit: subjectPdfBundleLimit() },
+    return NextResponse.json({ questions, total: index.total, revision: index.revision, order: index.order, exportLimit: subjectExportLimit(), bundleLimit: subjectPdfBundleLimit() },
       { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     if (error instanceof ValidationError) return jsonError(error.message);

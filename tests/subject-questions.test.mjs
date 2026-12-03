@@ -6,8 +6,9 @@ import test from 'node:test';
 import AdmZip from 'adm-zip';
 import sharp from 'sharp';
 import { TCP_UDP_IP_IMPORT } from '../data/imports/cn-tcp-udp-ip.mjs';
+import { chapterQuestionOrder } from '../src/lib/chapter-loading.mjs';
 import { buildSubjectQuestionIndex } from '../src/lib/subject-question-index.mjs';
-import { subjectExportRange, subjectPdfPlan } from '../src/lib/subject-questions.mjs';
+import { DEFAULT_SUBJECT_QUESTION_ORDER, subjectExportRange, subjectPdfPlan } from '../src/lib/subject-questions.mjs';
 import { buildQuestionPages } from '../src/lib/question-pages.mjs';
 import { exportLatexZip } from '../src/lib/latex-export.mjs';
 import { DEFAULT_PDF_SETTINGS } from '../src/lib/pdf-settings.mjs';
@@ -58,7 +59,33 @@ test('subject index merges differently edited copies but keeps the other questio
     { chapter, questions: [companion, reviewed] },
     { chapter: iso, questions: [{ isBlank: true }, legacy] },
   ], { assetHash: readHash });
-  assert.deepEqual(entries, [{ chapter, position: 1 }, { chapter, position: 0 }]);
+  assert.deepEqual(entries.map(({ chapter, position }) => ({ chapter, position })), [{ chapter, position: 1 }, { chapter, position: 0 }]);
+});
+
+test('one subject index supports oldest first by default, newest first, and chapter order', async () => {
+  const early = '2. Early topic', late = '10. Late topic';
+  const entries = await buildSubjectQuestionIndex([
+    { chapter: late, questions: [
+      { text: 'Newest question across chapters', year: '2026' },
+      { text: 'Second question from 2024', year: 2024 },
+      { text: 'Incorrect saved year', year: '2025' },
+    ] },
+    { chapter: early, questions: [
+      { text: 'No recorded year' },
+      { text: 'First question from 2024', year: '2024' },
+      { text: 'Oldest question', year: ' 1997 ' },
+      { text: 'Blank slot', year: '2026', isBlank: true },
+    ] },
+  ], { withReferences: async questions => questions.map(question => question.text === 'Incorrect saved year'
+    ? { ...question, paperReference: { year: '2002' } } : question) });
+  assert.deepEqual(entries, [
+    { chapter: early, position: 0, year: '' }, { chapter: early, position: 1, year: '2024' }, { chapter: early, position: 2, year: '1997' },
+    { chapter: late, position: 0, year: '2026' }, { chapter: late, position: 1, year: '2024' }, { chapter: late, position: 2, year: '2002' },
+  ]);
+  const positions = order => chapterQuestionOrder(entries, order).map(({ index }) => index);
+  assert.deepEqual(positions(DEFAULT_SUBJECT_QUESTION_ORDER), [2, 5, 1, 4, 3, 0]);
+  assert.deepEqual(positions('year-desc'), [3, 1, 4, 5, 2, 0]);
+  assert.deepEqual(positions('chapter'), [0, 1, 2, 3, 4, 5]);
 });
 
 test('different figures and different exam sessions keep separate question numbers', async () => {

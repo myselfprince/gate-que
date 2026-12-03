@@ -15,7 +15,7 @@ export function snapshotPageSize(pdfSettings) {
   return pdfSettings?.pageSize ?? 'a4-landscape';
 }
 export const DEFAULT_PDF_SETTINGS = Object.freeze({
-  pageSize: 'widescreen', fontFamily: 'latin-modern', fontSize: 18, minFontSize: 8, lineSpacing: 26 / 18, marginMm: 14, imageScale: 1, workingLines: 0, theme: 'dark', overflow: 'error', answerMode: 'none',
+  pageSize: 'widescreen', fontFamily: 'nimbus-sans', fontSize: 18, minFontSize: 8, lineSpacing: 26 / 18, marginMm: 14, imageScale: 1, workingLines: 0, theme: 'dark', overflow: 'error', answerMode: 'none',
   showSolutions: true, solutionPosition: 'top-right', solutionLabel: 'Video sol.', solutionFontSize: 10, showSolutionIcon: true,
   showGateOverflow: true, gateOverflowPosition: 'top-right', gateOverflowLabel: 'GateOverflow sol.', gateOverflowFontSize: 10,
   showWatermark: true, watermarkText: 'g4gate.com', watermarkOpacity: 0.06, watermarkFontSize: 48, watermarkAngle: 0, watermarkPosition: 'center', watermarkClickable: false,

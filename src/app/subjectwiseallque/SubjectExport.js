@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import PdfLivePreview from '@/components/PdfLivePreview';
 import PdfSettingsPanel from '@/components/PdfSettingsPanel';
 import { DEFAULT_PDF_SETTINGS } from '@/lib/pdf-settings.mjs';
-import { ALL_QUESTIONS_CHAPTER, DEFAULT_PDF_MULTIPLE, subjectExportRange, SUBJECT_PDF_BUNDLE, subjectPdfPlan } from '@/lib/subject-questions.mjs';
+import { ALL_QUESTIONS_CHAPTER, DEFAULT_PDF_MULTIPLE, subjectExportRange, SUBJECT_PDF_BUNDLE, SUBJECT_QUESTION_ORDERS, subjectPdfPlan } from '@/lib/subject-questions.mjs';
 import styles from './subject-questions.module.css';
 
 const endpoint = '/api/subject-questions/export';
@@ -34,11 +34,12 @@ function saveDownload(response) {
 function PdfJob({ job, error, acting, onAction }) {
   const route = '/api/pdf-jobs/' + job.id + '/download';
   const bundle = job.kind === SUBJECT_PDF_BUNDLE;
+  const orderLabel = SUBJECT_QUESTION_ORDERS[job.subjectQuestionOrder];
   const phase = { answers: 'Building answer key…', images: 'Rendering page images…',
     checking: 'Verifying PDF pages and links…', packaging: 'Packaging PDFs into a ZIP…' };
   return <div className={styles.job}>
     <div className={styles.jobHeading}>
-      <strong>{bundle ? 'Entire subject · ' + job.partCount + (job.partCount === 1 ? ' PDF' : ' PDFs') : 'PDF'} · Q{job.subjectQuestionRange.first}–Q{job.subjectQuestionRange.last}</strong>
+      <strong>{bundle ? 'Entire subject · ' + job.partCount + (job.partCount === 1 ? ' PDF' : ' PDFs') : 'PDF'} · Q{job.subjectQuestionRange.first}–Q{job.subjectQuestionRange.last}{orderLabel && ` · ${orderLabel}`}</strong>
       <span role="status">{job.status === 'queued' ? 'Queued'
         : job.status === 'running' ? (bundle && job.currentPart && job.phase !== 'packaging' ? `Part ${job.currentPart} of ${job.partCount} · ` : '') +
           (phase[job.phase] || `${job.completed} of ${job.total} questions compiled`)
@@ -68,7 +69,7 @@ function PdfJob({ job, error, acting, onAction }) {
 }
 
 export default function SubjectExport({ subject, view, stale, onReload }) {
-  const { revision, total, exportLimit, bundleLimit = exportLimit, questions } = view;
+  const { revision, order, total, exportLimit, bundleLimit = exportLimit, questions } = view;
   const [from, setFrom] = useState('1');
   const [to, setTo] = useState(String(Math.min(total, exportLimit, 50)));
   const [sourceMode, setSourceMode] = useState('editable');
@@ -151,7 +152,7 @@ export default function SubjectExport({ subject, view, stale, onReload }) {
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ format, subject, revision, ...(bundle ? split : range), sourceMode, pdfSettings: settings }),
+        body: JSON.stringify({ format, subject, revision, order, ...(bundle ? split : range), sourceMode, pdfSettings: settings }),
       });
       if (!response.ok) throw await responseError(response);
       if (isPdf(format)) {
@@ -212,8 +213,8 @@ export default function SubjectExport({ subject, view, stale, onReload }) {
       <summary>PDF design & live preview</summary>
       <div className={styles.designer}>
         <PdfSettingsPanel settingKey="subject-pdf" settings={settings} onChange={setSettings} onValidityChange={setSettingsValid} />
-        {previewOpen && <PdfLivePreview active={!stale} settingsValid={settingsValid} sourceMode={sourceMode}
-          subjectRevision={revision} payload={{ subject, chapter: ALL_QUESTIONS_CHAPTER, questions: examples, pdfSettings: settings }} />}
+        {previewOpen && !stale && <PdfLivePreview key={revision} active settingsValid={settingsValid} sourceMode={sourceMode}
+          subjectRevision={revision} subjectOrder={order} payload={{ subject, chapter: ALL_QUESTIONS_CHAPTER, questions: examples, pdfSettings: settings }} />}
       </div>
     </details>
     <div className={styles.exportFooter}>
@@ -251,7 +252,8 @@ export default function SubjectExport({ subject, view, stale, onReload }) {
         }}>
           <option value="">Choose an export</option>
           {recent.map(item => <option key={item.id} value={item.id}>
-            {item.kind === SUBJECT_PDF_BUNDLE ? `Entire subject · ${item.partCount} PDFs · ` : ''}Q{item.subjectQuestionRange.first}–Q{item.subjectQuestionRange.last} · {item.status} · {new Date(item.createdAt).toLocaleString()}
+            {item.kind === SUBJECT_PDF_BUNDLE ? `Entire subject · ${item.partCount} PDFs · ` : ''}Q{item.subjectQuestionRange.first}–Q{item.subjectQuestionRange.last}
+            {item.subjectQuestionOrder && ` · ${SUBJECT_QUESTION_ORDERS[item.subjectQuestionOrder]}`} · {item.status} · {new Date(item.createdAt).toLocaleString()}
           </option>)}
         </select></label>}
       </div>}

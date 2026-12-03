@@ -5,7 +5,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import MockQuestion, { MockOption } from '@/components/mock/MockQuestion';
 import { storedAnswerText } from '@/lib/question-answers.mjs';
 import { normalizeGateOverflowUrl, normalizeSolutionUrl } from '@/lib/solution-links.mjs';
-import { SUBJECT_QUESTION_BATCH } from '@/lib/subject-questions.mjs';
+import { DEFAULT_SUBJECT_QUESTION_ORDER, SUBJECT_QUESTION_BATCH, SUBJECT_QUESTION_ORDERS } from '@/lib/subject-questions.mjs';
 import { questionHeaderLabel } from '@/lib/paper-reference.mjs';
 import SubjectExport from './SubjectExport';
 import styles from './subject-questions.module.css';
@@ -101,6 +101,7 @@ export default function SubjectQuestions() {
   const [catalogError, setCatalogError] = useState('');
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [subject, setSubject] = useState('');
+  const [order, setOrder] = useState(DEFAULT_SUBJECT_QUESTION_ORDER);
   const [view, setView] = useState(null);
   const [loading, setLoading] = useState('');
   const [error, setError] = useState(null);
@@ -114,7 +115,7 @@ export default function SubjectQuestions() {
   }, [catalogAttempt]);
   useEffect(() => () => request.current?.abort(), []);
 
-  async function load(nextSubject, previous = null, all = false) {
+  async function load(nextSubject, nextOrder, previous = null, all = false) {
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
@@ -123,7 +124,7 @@ export default function SubjectQuestions() {
     try {
       let current = previous;
       do {
-        const params = new URLSearchParams({ subject: nextSubject });
+        const params = new URLSearchParams({ subject: nextSubject, order: nextOrder });
         if (current) {
           params.set('offset', current.questions.length);
           params.set('revision', current.revision);
@@ -153,33 +154,42 @@ export default function SubjectQuestions() {
     setSubject(nextSubject);
     setView(null);
     setError(null);
-    if (nextSubject) load(nextSubject);
+    if (nextSubject) load(nextSubject, order);
     else { request.current?.abort(); setLoading(''); }
   }
 
+  function chooseOrder(nextOrder) {
+    if (nextOrder === order) return;
+    setOrder(nextOrder);
+    if (subject) load(subject, nextOrder);
+  }
+
+  const orderPending = view && view.order !== order;
   const remaining = view ? view.total - view.questions.length : 0;
-  const reload = () => { setView(null); load(subject); };
+  const reload = () => { setView(null); load(subject, order); };
   return <main className={styles.workspace}>
     <header className={styles.hero}>
       <div><Link href="/" className={styles.back}>← Creator workspace</Link><h1>All questions by subject</h1>
-        <p>Browse every chapter in one list. Each question appears once.</p></div>
+        <p>Browse unique questions across chapters and export them in the selected order.</p></div>
     </header>
     <CountSummary onSubject={chooseSubject} />
-    <section className={styles.picker} aria-label="Choose a subject">
-      <label htmlFor="subject-question-picker">Subject</label>
-      <select id="subject-question-picker" value={subject} disabled={!subjects} onChange={event => chooseSubject(event.target.value)}>
+    <section className={styles.picker} aria-label="Question list controls">
+      <label>Subject<select id="subject-question-picker" value={subject} disabled={!subjects} onChange={event => chooseSubject(event.target.value)}>
         <option value="">{subjects ? 'Choose a subject' : catalogError ? 'Subjects unavailable' : 'Loading subjects…'}</option>
         {(subjects || (subject ? [subject] : [])).map(name => <option value={name} key={name}>{title(name)}</option>)}
-      </select>
+      </select></label>
+      <label>Sort questions<select id="subject-question-order" value={order} onChange={event => chooseOrder(event.target.value)}>
+        {Object.entries(SUBJECT_QUESTION_ORDERS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></label>
       {catalogError && <p role="alert" className={styles.error}>{catalogError} <button type="button" className={styles.secondary} onClick={() => setCatalogAttempt(value => value + 1)}>Retry</button></p>}
     </section>
     {loading === 'first' && <p role="status" className={styles.empty}>Loading {title(subject)} questions…</p>}
-    {error && (!view || error.status === 409) && <div className={styles.problem} role="alert"><p>{error.message}</p>
+    {error && (!view || orderPending || error.status === 409) && <div className={styles.problem} role="alert"><p>{error.message}</p>
       <button type="button" className={styles.secondary} onClick={reload}>Reload subject</button>
     </div>}
-    {view?.total === 0 && <p className={styles.empty}>No saved questions for {title(subject)}.</p>}
-    {view?.total > 0 && <>
-      <SubjectExport key={subject + view.revision} subject={subject} view={view} stale={error?.status === 409} onReload={reload} />
+    {view?.total === 0 && !orderPending && <p className={styles.empty}>No saved questions for {title(subject)}.</p>}
+    {view?.total > 0 && <SubjectExport key={subject} subject={subject} view={view} stale={orderPending || error?.status === 409} onReload={reload} />}
+    {view?.total > 0 && !orderPending && (
       <section aria-labelledby="subject-question-list">
         <div className={styles.listHeading}>
           <h2 id="subject-question-list">{title(subject)}</h2>
@@ -187,15 +197,15 @@ export default function SubjectQuestions() {
         </div>
         <div className={styles.questions}>{view.questions.map(question => <QuestionCard question={question} key={question.key} />)}</div>
         {remaining > 0 && error?.status !== 409 && <div className={styles.pagination} aria-busy={Boolean(loading)}>
-          <button type="button" className={styles.primary} disabled={Boolean(loading)} onClick={() => load(subject, view)}>
+          <button type="button" className={styles.primary} disabled={Boolean(loading)} onClick={() => load(subject, order, view)}>
             {loading === 'next' ? 'Loading…' : `Load next ${Math.min(SUBJECT_QUESTION_BATCH, remaining)}`}
           </button>
-          <button type="button" className={styles.secondary} disabled={Boolean(loading)} onClick={() => load(subject, view, true)}>
+          <button type="button" className={styles.secondary} disabled={Boolean(loading)} onClick={() => load(subject, order, view, true)}>
             {loading === 'all' ? 'Loading remaining questions…' : `Load all remaining (${remaining})`}
           </button>
           {error && <p role="alert" className={styles.error}>{error.message}</p>}
         </div>}
       </section>
-    </>}
+    )}
   </main>;
 }

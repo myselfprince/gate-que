@@ -6,9 +6,10 @@ import Chapter from '@/models/Chapter';
 import AppConfig from '@/models/AppConfig';
 import SubjectQuestionIndex from '@/models/SubjectQuestionIndex';
 import { validateChapterIdentity, ValidationError } from './api-utils';
+import { chapterQuestionOrder } from './chapter-loading.mjs';
 import { DEFAULT_CONFIG } from './syllabus';
 import { buildSubjectQuestionIndex, SUBJECT_INDEX_VERSION } from './subject-question-index.mjs';
-import { ALL_QUESTIONS_CHAPTER, SUBJECT_QUESTION_BATCH } from './subject-questions.mjs';
+import { ALL_QUESTIONS_CHAPTER, DEFAULT_SUBJECT_QUESTION_ORDER, SUBJECT_QUESTION_BATCH, SUBJECT_QUESTION_ORDERS } from './subject-questions.mjs';
 import { withPaperReferences } from './paper-reference-server.mjs';
 
 const builds = new Map();
@@ -16,13 +17,14 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const byChapter = { chapter: 1 };
 const chapterRevisions = chapters => chapters.map(({ _id, chapter, updatedAt }) => [String(_id), chapter, updatedAt ?? null]);
 const revisionOf = chapters => hash(JSON.stringify([SUBJECT_INDEX_VERSION, chapterRevisions(chapters)]));
+const orderedRevision = (revision, order) => hash(JSON.stringify([revision, order]));
 const optionFields = ['optA', 'optB', 'optC', 'optD', 'optE'];
 const browseFields = ['id', 'text', 'code', 'diagram', 'ext', 'year', 'examPaper', 'setNum', 'paperQuestionNumber', 'marks', 'isCodeOptions', 'isProof',
   'questionType', 'correctOptions', 'acceptedOptionSets', 'acceptedNatRanges', 'natAnswer', 'natRange', 'answerDisposition',
   'specialNote', 'solutionUrl', 'gateOverflowUrl', ...optionFields];
 
 export class SubjectRevisionError extends Error {
-  constructor() { super('Questions changed in the database. Reload the subject to use the latest numbering.'); }
+  constructor() { super('This question list is out of date. Reload the subject to use the latest numbering.'); }
 }
 
 export const readSubject = value => validateChapterIdentity({ subject: value, chapter: ALL_QUESTIONS_CHAPTER }).subject;
@@ -51,12 +53,12 @@ async function chaptersFor(subject, withQuestions = false) {
   return Chapter.find({ subject }, withQuestions ? 'chapter updatedAt questions' : 'chapter updatedAt').sort(byChapter).lean();
 }
 
-export async function subjectIndex(subject, expectedRevision, { attempt = 0, knownSubject = false } = {}) {
+async function readSubjectIndex(subject, { expectedRevision, order, attempt = 0, knownSubject = false } = {}) {
   await dbConnect();
   const [cached, chapters] = await Promise.all([SubjectQuestionIndex.findById(subject).lean(), chaptersFor(subject)]);
   const revision = revisionOf(chapters);
-  if (expectedRevision && expectedRevision !== revision) throw new SubjectRevisionError();
-  if (cached?.revision === revision) return cached;
+  if (expectedRevision && expectedRevision !== orderedRevision(revision, order)) throw new SubjectRevisionError();
+  if (cached?.revision === revision && cached.entries?.every(entry => typeof entry.year === 'string')) return cached;
   if (attempt >= 3) throw new SubjectRevisionError();
   if (!chapters.length && !cached && !knownSubject && !(await subjectNames()).includes(subject)) {
     throw new ValidationError('Choose a subject from the list.');
@@ -67,7 +69,10 @@ export async function subjectIndex(subject, expectedRevision, { attempt = 0, kno
     const build = (async () => {
       const full = chapters.length ? await chaptersFor(subject, true) : chapters;
       if (revisionOf(full) !== revision) return null;
-      const entries = await buildSubjectQuestionIndex(full, { assetHash: (chapter, file) => diagramHash(subject, chapter, file) });
+      const entries = await buildSubjectQuestionIndex(full, {
+        assetHash: (chapter, file) => diagramHash(subject, chapter, file),
+        withReferences: questions => withPaperReferences(questions, subject),
+      });
       const snapshot = {
         version: SUBJECT_INDEX_VERSION, revision, chapterRevisions: chapterRevisions(chapters), entries,
         total: entries.length, countedAt: new Date(),
@@ -84,7 +89,15 @@ export async function subjectIndex(subject, expectedRevision, { attempt = 0, kno
     })().finally(() => builds.delete(key));
     builds.set(key, build);
   }
-  return await builds.get(key) || subjectIndex(subject, expectedRevision, { attempt: attempt + 1, knownSubject });
+  return await builds.get(key) || readSubjectIndex(subject, { expectedRevision, order, attempt: attempt + 1, knownSubject });
+}
+
+export async function subjectIndex(subject, expectedRevision, order = DEFAULT_SUBJECT_QUESTION_ORDER) {
+  if (typeof order !== 'string' || !Object.hasOwn(SUBJECT_QUESTION_ORDERS, order)) throw new ValidationError('Choose a valid question sort order.');
+  const index = await readSubjectIndex(subject, { expectedRevision, order });
+  // Each sort presents a different set of question numbers for the same cached entries.
+  const entries = chapterQuestionOrder(index.entries, order).map(({ question }) => question);
+  return { ...index, entries, order, revision: orderedRevision(index.revision, order) };
 }
 
 export async function subjectCounts(refresh = false) {
@@ -104,7 +117,7 @@ export async function subjectCounts(refresh = false) {
   for (const subject of names) {
     const cached = bySubject.get(subject);
     const unchanged = !refresh || cached?.revision === revisionOf(chaptersBySubject.get(subject) || []);
-    const index = (unchanged && cached) || await subjectIndex(subject, undefined, { knownSubject: true });
+    const index = (unchanged && cached) || await readSubjectIndex(subject, { knownSubject: true });
     rows.push({ subject, total: index.total, countedAt: index.countedAt });
   }
   return rows;

@@ -13,14 +13,14 @@ const attachment = (bytes, filename, type) => new NextResponse(new Uint8Array(by
   'Content-Disposition': `attachment; filename="${filename}"`, 'Content-Type': type, 'Cache-Control': 'no-store',
 } });
 
-function pdfPayload(subject, questions, pdfSettings, range) {
+function pdfPayload(subject, questions, pdfSettings, range, order) {
   // The export asset locations come from saved chapters, never browser input.
   const payload = validateExportPayload({ subject, chapter: ALL_QUESTIONS_CHAPTER, questions, pdfSettings });
   payload.questions.forEach((question, i) => {
     question.assetChapter = questions[i].assetChapter;
     if (questions[i].paperReference) question.paperReference = questions[i].paperReference;
   });
-  return { ...payload, subjectQuestionRange: range };
+  return { ...payload, subjectQuestionRange: range, subjectQuestionOrder: order };
 }
 
 async function queuePdf(payload, signal) {
@@ -39,14 +39,14 @@ export async function POST(request) {
     const subject = readSubject(body.subject);
     if (typeof body.revision !== 'string' || !/^[a-f0-9]{64}$/.test(body.revision)) throw new ValidationError('Load the subject before exporting.');
     if (!['editable', 'verified'].includes(body.sourceMode)) throw new ValidationError('Choose a question version.');
-    const index = await subjectIndex(subject, body.revision);
+    const index = await subjectIndex(subject, body.revision, body.order);
     if (format === 'pdf-bundle') {
       let plan;
       try { plan = subjectPdfPlan(index.total, subjectPdfBundleLimit(), { multiple: body.multiple, customSize: body.customSize }); }
       catch (error) { throw new ValidationError(error.message); }
       const questions = await exportSubjectQuestions(index, 1, index.total, body.sourceMode, request.signal);
       // Validate each part with the same PDF limits and settings as a standalone export.
-      const parts = plan.parts.map(range => pdfPayload(subject, questions.slice(range.first - 1, range.last), body.pdfSettings, range));
+      const parts = plan.parts.map(range => pdfPayload(subject, questions.slice(range.first - 1, range.last), body.pdfSettings, range, index.order));
       return await queuePdf({
         ...parts[0],
         kind: SUBJECT_PDF_BUNDLE,
@@ -66,10 +66,10 @@ export async function POST(request) {
     const questions = await exportSubjectQuestions(index, first, count, body.sourceMode, request.signal);
     const filename = `${subject.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'GATE'}-Q${first}-Q${last}`;
     if (format === 'json') return attachment(Buffer.from(JSON.stringify({
-      subject, revision: index.revision, sourceMode: body.sourceMode, total: index.total, range, questions,
+      subject, revision: index.revision, order: index.order, sourceMode: body.sourceMode, total: index.total, range, questions,
     }, null, 2)), filename + '.json', 'application/json');
 
-    const payload = pdfPayload(subject, questions, body.pdfSettings, range);
+    const payload = pdfPayload(subject, questions, body.pdfSettings, range, index.order);
     if (format === 'pdf') return await queuePdf(payload, request.signal);
     if (format === 'latex') return attachment(await exportLatexZip(payload, { signal: request.signal }), filename + '-LaTeX.zip', 'application/zip');
     payload.pdfSettings = { ...payload.pdfSettings, includeAnswerKey: false, includePageImages: false };

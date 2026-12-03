@@ -6,7 +6,7 @@ import { pdfPreviewExamples, pdfPreviewPayload } from '@/lib/pdf-live-preview.mj
 import { DEFAULT_PDF_SETTINGS, PDF_PAGE_SIZES } from '@/lib/pdf-settings.mjs';
 import styles from './PdfExportPanel.module.css';
 
-export default function PdfLivePreview({ payload, sourceMode, settingsValid, active, subjectRevision }) {
+export default function PdfLivePreview({ payload, sourceMode, settingsValid, active, subjectRevision, subjectOrder }) {
   const [exampleId, setExampleId] = useState('');
   const [display, setDisplay] = useState(null);
   const [attempt, setAttempt] = useState({ key: '', error: '' });
@@ -16,7 +16,7 @@ export default function PdfLivePreview({ payload, sourceMode, settingsValid, act
   const sample = pdfPreviewPayload(payload, exampleId, sourceMode);
   const exampleNumber = Number(sample?.questions[0].exportNumber);
   const request = sample ? JSON.stringify(subjectRevision ? {
-    format: 'preview', subject: payload.subject, revision: subjectRevision, first: exampleNumber, last: exampleNumber,
+    format: 'preview', subject: payload.subject, revision: subjectRevision, order: subjectOrder, first: exampleNumber, last: exampleNumber,
     sourceMode, pdfSettings: sample.pdfSettings,
   } : sample) : '';
   const endpoint = subjectRevision ? '/api/subject-questions/export' : '/api/pdf-preview';

@@ -85,8 +85,12 @@ try {
   await writeJobStatus(directory, status);
   poll = setInterval(async () => { if (await cancelled()) controller.abort(); }, 500);
   const payload = JSON.parse(await fs.readFile(path.join(directory, 'request.json'), 'utf8'));
-  // A retried pre-page-size snapshot keeps the A4 layout it was requested with.
-  if (payload.kind !== 'book') payload.pdfSettings = { ...payload.pdfSettings, pageSize: snapshotPageSize(payload.pdfSettings) };
+  // Retry older snapshots with the page size and font that were active at creation.
+  if (payload.kind !== 'book') payload.pdfSettings = {
+    ...payload.pdfSettings,
+    pageSize: snapshotPageSize(payload.pdfSettings),
+    fontFamily: payload.pdfSettings?.fontFamily ?? 'latin-modern',
+  };
   const options = {
     directory,
     assetDirectory: path.join(directory, 'images'), checkpointDirectory: path.join(directory, 'parts'), signal: controller.signal,

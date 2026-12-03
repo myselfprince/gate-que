@@ -18,6 +18,15 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig = {
+  redirects() {
+    return [
+      {
+        source: '/leaderboard',
+        destination: 'https://g4gate.com/leaderboard',
+        permanent: false,
+      },
+    ];
+  },
   outputFileTracingIncludes: {
     '/yearwise': ['./data/yearwise/catalog.json', './data/yearwise/papers/*.json'],
     '/api/{chapters,export-*,pdf-jobs,pdf-preview,subject-questions,subject-questions/export}': [
