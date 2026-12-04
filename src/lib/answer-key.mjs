@@ -14,7 +14,7 @@ export function buildAnswerKey({ subject, chapter, questions, pdfSettings }) {
   const entries = questions.flatMap((question, index) => {
     if (question.isBlank) return [];
     const label = question.printedLabel || ('Q' + (index + 1));
-    const written = paper && question.questionType === 'SUBJECTIVE';
+    const written = (paper || question.topicImages) && question.questionType === 'SUBJECTIVE';
     const answer = storedAnswerText(question) || (written ? question.answer : '');
     const worked = written && question.referenceAnswer;
     const reference = paper && (!answer || written) ? normalizeGateOverflowUrl(question.gateOverflowUrl) : '';

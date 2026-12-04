@@ -1,0 +1,505 @@
+{
+  "assignments": {
+    "combinatorics/binomial": {
+      "saved": [
+        "1t66dhcb5", "vy0w1c1mi", "cd5fpohki", "snypoziks"
+      ],
+      "archive": [
+        "gate-cs-2006:21", "gate-cs-2008:24", "gate-cs-2015-1:36", "gate-cs-2019:15", "gate-it-2004:34"
+      ]
+    },
+    "combinatorics/counting": {
+      "saved": [
+        "83o4cufau", "r8q8vhz0n", "uvuf6t9u9", "y3v7lnkcb", "aezcixfqq", "d0u7dzp21", "5lvhheam5", "vrawbzvlw",
+        "4tze7axx7", "ynb7dfl4t", "gate-cs-2026-s1-q12"
+      ],
+      "archive": [
+        "gate-cs-1995:55", "gate-cs-1998:23", "gate-cs-1999:3", "gate-cs-2001:26", "gate-cs-2003:4", "gate-cs-2003:5",
+        "gate-cs-2004:26", "gate-cs-2006:24", "gate-cs-2007:84", "gate-cs-2014-2:12", "gate-cs-2014-2:59",
+        "gate-cs-2015-2:19", "gate-cs-2021-2:60", "gate-cs-2023:48", "gate-cs-2026-1:12", "gate-it-2005:46"
+      ]
+    },
+    "combinatorics/distributions": {
+      "saved": [
+        "92yjva4kx", "ilfmtc4an", "oigtqozbv", "wdt1j0j94", "i7i4of8n6", "x8knnhjj1"
+      ],
+      "archive": [
+        "gate-cs-1999:27", "gate-cs-2000:52", "gate-cs-2002:61", "gate-cs-2003:34", "gate-cs-2004:75",
+        "gate-cs-2015-3:15", "gate-cs-2021-1:29", "gate-cs-2022:32", "gate-it-2008:25"
+      ]
+    },
+    "combinatorics/generating": {
+      "saved": [
+        "2jx5lgmrv", "u9vcrjr94", "lvf44ybuu", "mrwcpv94g", "ayxgnfj0w"
+      ],
+      "archive": [
+        "gate-cs-2005:50", "gate-cs-2016-1:36", "gate-cs-2017-2:47", "gate-cs-2018:11", "gate-cs-2022:36"
+      ]
+    },
+    "combinatorics/inclusion": {
+      "saved": [
+        "ufds50ix4", "w8cy1cw4k", "4ekn7sv24", "poetfszdb", "8mmcui4tf", "6kt24a4tj", "mu30qtkbh",
+        "gate-cs-2025-s1-q30"
+      ],
+      "archive": [
+        "gate-cs-1995:73", "gate-cs-1998:39", "gate-cs-2007:85", "gate-cs-2017-1:47", "gate-cs-2020:52",
+        "gate-cs-2025-1:30", "gate-it-2004:2", "gate-it-2004:35", "gate-it-2006:24"
+      ]
+    },
+    "combinatorics/pigeonhole": {
+      "saved": [
+        "zislgeiom", "knb1s3ne0"
+      ],
+      "archive": [
+        "gate-cs-2000:1", "gate-cs-2005:44"
+      ]
+    },
+    "combinatorics/recurrences": {
+      "saved": [
+        "8jfkx2xz6", "p8xzluwgw", "73sy0qgo8", "i7a0q7ml7", "uilnz2819", "1l9st8rob", "0utb3lef2", "qbvkm9jhb",
+        "1gh7ecior", "j3vg5lyt2"
+      ],
+      "archive": [
+        "gate-cs-1998:58", "gate-cs-2002:3", "gate-cs-2008:78", "gate-cs-2008:79", "gate-cs-2014-1:59",
+        "gate-cs-2015-1:59", "gate-cs-2016-1:12", "gate-cs-2016-1:37", "gate-cs-2022:51", "gate-cs-2023:15",
+        "gate-it-2007:76"
+      ]
+    },
+    "first-order-logic/equivalence": {
+      "saved": [
+        "e4fjdydmc", "0xjqd3umb", "q3x5ah2e7", "5dj9jbxt9", "t8uoodzcf", "ojqx54qc8"
+      ],
+      "archive": [
+        "gate-cs-2009:26", "gate-cs-2013:47", "gate-cs-2015-2:65", "gate-cs-2020:49", "gate-it-2004:3",
+        "gate-it-2008:22"
+      ]
+    },
+    "first-order-logic/inference": {
+      "saved": [
+        "2iqn6g4zc", "x6ub5v1xg", "53saqwoqm"
+      ],
+      "archive": [
+        "gate-cs-2017-1:2", "gate-cs-2023:26", "gate-it-2005:36"
+      ]
+    },
+    "first-order-logic/models": {
+      "saved": [
+        "f3wh2j1ao", "hr2zwi11j", "xhhikomau", "6ghezppeh", "x6gf1g5m1", "5uy8rwz4i", "o3uxwzctf"
+      ],
+      "archive": [
+        "gate-cs-2003:32", "gate-cs-2003:33", "gate-cs-2016-2:37", "gate-cs-2018:38", "gate-cs-2019:45",
+        "gate-it-2006:21", "gate-it-2007:21", "gate-it-2008:21"
+      ]
+    },
+    "first-order-logic/translation": {
+      "saved": [
+        "4v58n5qa6", "m1kkismxs", "ujv6a5zjz", "xjiuekift", "im2tcgr5q", "nh5i81o64", "kswcjvspt", "o76paz1d5",
+        "1alghakjw", "4vqika8ek", "z0g4fpywe", "zoz3qubrd", "mumhlid19", "gate-cs-2026-s2-q11"
+      ],
+      "archive": [
+        "gate-cs-2004:23", "gate-cs-2005:41", "gate-cs-2006:26", "gate-cs-2007:22", "gate-cs-2008:30",
+        "gate-cs-2009:23", "gate-cs-2010:30", "gate-cs-2011:30", "gate-cs-2012:13", "gate-cs-2013:27",
+        "gate-cs-2014-1:11", "gate-cs-2014-3:63", "gate-cs-2025-1:48", "gate-cs-2026-2:11"
+      ]
+    },
+    "functions/basics": {
+      "saved": [
+        "p8wwjjbty", "0t199w0ar", "z9tmkmtyt", "2ar5pr3wu"
+      ],
+      "archive": [
+        "gate-cs-2001:28", "gate-cs-2003:39", "gate-cs-2006:25", "gate-cs-2016-1:38", "gate-cs-2023:49"
+      ]
+    },
+    "functions/composition": {
+      "saved": [
+        "vzf94bla0", "h0qrm93j5", "otdhqzkzb", "gnwbdwys9", "gate-cs-2025-s1-q17"
+      ],
+      "archive": [
+        "gate-cs-1996:26", "gate-cs-2003:37", "gate-cs-2005:43", "gate-cs-2015-1:15", "gate-cs-2025-1:17",
+        "gate-it-2005:31"
+      ]
+    },
+    "functions/counting": {
+      "saved": [
+        "w1ezt5h4e", "3izq1dfun", "nnow75yez", "bwuzaf70y", "ro7blfh1g", "dlzsuq1mr", "69belfzfk", "e3pf0rxgc",
+        "fnnpwui1l"
+      ],
+      "archive": [
+        "gate-cs-1996:3", "gate-cs-1997:57", "gate-cs-1998:8", "gate-cs-2002:51", "gate-cs-2006:2", "gate-cs-2007:3",
+        "gate-cs-2012:37", "gate-cs-2014-1:60", "gate-cs-2014-3:59", "gate-cs-2015-2:50", "gate-cs-2015-2:64",
+        "gate-cs-2021-2:21"
+      ]
+    },
+    "functions/types": {
+      "saved": [
+        "tedxj3v3w", "c636clitw"
+      ],
+      "archive": [
+        "gate-cs-2001:52", "gate-cs-2014-3:12", "gate-cs-2024-1:32"
+      ]
+    },
+    "graph-theory/bipartite": {
+      "saved": [
+        "mpo09gdk5", "qf3n243xc", "gate-cs-2026-s1-q57"
+      ],
+      "archive": [
+        "gate-cs-2003:36", "gate-cs-2014-2:13", "gate-cs-2026-1:57"
+      ]
+    },
+    "graph-theory/coloring": {
+      "saved": [
+        "m94izik3t", "dh9h4gggy", "e4gbrcvf7", "oiw32ap64", "x1x7ci5sf", "brm70z27q", "0xj9dlnoe", "kclccou6b",
+        "jpzpj8kbm", "ayqaeyiya", "lbpklzfo8", "gate-cs-2026-s1-q55"
+      ],
+      "archive": [
+        "gate-cs-2002:4", "gate-cs-2004:77", "gate-cs-2009:2", "gate-cs-2016-2:13", "gate-cs-2018:28",
+        "gate-cs-2020:62", "gate-cs-2023:55", "gate-cs-2024-1:51", "gate-cs-2024-2:60", "gate-cs-2026-1:55",
+        "gate-it-2006:25", "gate-it-2008:3"
+      ]
+    },
+    "graph-theory/connectivity": {
+      "saved": [
+        "cpxq9xufv", "8snmpdnoe", "vafjntfkg", "9m3vtnq6w", "vxf1gnn6l", "913qleamy", "5iop126ww", "tjn1eh4pi",
+        "jg2vnch0s", "ec9trzmkh"
+      ],
+      "archive": [
+        "gate-cs-1995:25", "gate-cs-1999:15", "gate-cs-1999:53", "gate-cs-2003:8", "gate-cs-2004:81",
+        "gate-cs-2006:73", "gate-cs-2007:5", "gate-cs-2012:38", "gate-cs-2013:24", "gate-cs-2014-1:13",
+        "gate-cs-2015-2:60", "gate-cs-2018:53", "gate-cs-2021-1:46", "gate-cs-2022:30", "gate-it-2005:56"
+      ]
+    },
+    "graph-theory/covers": {
+      "saved": [
+        "blyuyl4x6", "gate-cs-2026-s1-q47"
+      ],
+      "archive": [
+        "gate-cs-2005:11", "gate-cs-2026-1:47", "gate-it-2008:4"
+      ]
+    },
+    "graph-theory/degrees": {
+      "saved": [
+        "t0yvzl1r0", "cat0of75p", "zu4rpa915", "0dbs5142y", "jktvu9ven", "9kji8c339", "bxzh8lcwa", "jtrbnxwrk",
+        "m6m46za2u", "8elasa4xa", "8qvn80vai", "0ef0gxlca", "xz22dmhak", "lzcgy4xvr", "dniggfu4b", "0iy4g4xja"
+      ],
+      "archive": [
+        "gate-cs-1995:72", "gate-cs-2000:53", "gate-cs-2002:25", "gate-cs-2003:40", "gate-cs-2006:71",
+        "gate-cs-2006:72", "gate-cs-2009:3", "gate-cs-2010:28", "gate-cs-2013:25", "gate-cs-2014-1:61",
+        "gate-cs-2014-1:62", "gate-cs-2016-2:38", "gate-cs-2017-2:23", "gate-cs-2022:37", "gate-cs-2022:52",
+        "gate-cs-2024-2:17", "gate-it-2004:37"
+      ]
+    },
+    "graph-theory/planarity": {
+      "saved": [
+        "j6ad04674", "268lz3i21", "qg7mpo967", "p5wksyqsw", "gved2z5uf", "6q8pgyykt", "po1vlk9lr", "ivwt2shif"
+      ],
+      "archive": [
+        "gate-cs-2005:10", "gate-cs-2005:47", "gate-cs-2007:4", "gate-cs-2008:23", "gate-cs-2011:17",
+        "gate-cs-2012:17", "gate-cs-2014-3:62", "gate-cs-2015-1:64", "gate-cs-2021-1:26"
+      ]
+    },
+    "graph-theory/structure": {
+      "saved": [
+        "5n58dm0yi", "f7jv5rpwf", "9dl9kfula", "vm37d03cj", "uy8pow2n5", "zgrjllsdf"
+      ],
+      "archive": [
+        "gate-cs-2001:40", "gate-cs-2004:79", "gate-cs-2012:26", "gate-cs-2013:26", "gate-cs-2014-2:61",
+        "gate-cs-2015-2:38", "gate-cs-2022:50"
+      ]
+    },
+    "graph-theory/tours": {
+      "saved": [
+        "75ryscrdv", "l6pofbnpz", "vnu556tr3"
+      ],
+      "archive": [
+        "gate-cs-2007:23", "gate-cs-2019:22", "gate-it-2008:27"
+      ]
+    },
+    "graph-theory/trees": {
+      "saved": [
+        "kto5sdl1q", "6fxk5bw93", "5wa2yw7of", "ls4v6adtr", "l9s9gvg8z", "4p4q0zedd", "f3meug81h", "ie4bmsumr",
+        "voqnjlp2d", "9vsqg1v1s", "gate-cs-2026-s2-q36"
+      ],
+      "archive": [
+        "gate-cs-2000:41", "gate-cs-2008:42", "gate-cs-2010:1", "gate-cs-2010:10", "gate-cs-2014-2:62",
+        "gate-cs-2014-3:61", "gate-cs-2015-3:35", "gate-cs-2015-3:50", "gate-cs-2017-1:20", "gate-cs-2019:48",
+        "gate-cs-2024-1:34", "gate-cs-2024-2:51", "gate-cs-2026-2:36", "gate-it-2004:5", "gate-it-2006:11",
+        "gate-it-2007:25"
+      ]
+    },
+    "group-theory/groups": {
+      "saved": [
+        "hkm8zbgew", "89463pdt7", "u6hjg4s40", "ae8j034lc", "jzxrziswe", "w119gqegx", "deazqydsm", "ki51neq69"
+      ],
+      "archive": [
+        "gate-cs-1995:42", "gate-cs-1996:29", "gate-cs-1996:4", "gate-cs-2002:6", "gate-cs-2004:72", "gate-cs-2005:46",
+        "gate-cs-2007:21", "gate-cs-2009:1", "gate-cs-2010:4", "gate-cs-2022:27"
+      ]
+    },
+    "group-theory/modular": {
+      "saved": [
+        "l1bxcptxw", "0qmqkd8ot", "6zniz91y9", "q7zeg8x37", "92fkki3ma"
+      ],
+      "archive": [
+        "gate-cs-2000:51", "gate-cs-2005:13", "gate-cs-2006:3", "gate-cs-2016-2:39", "gate-cs-2019:31",
+        "gate-cs-2024-2:63", "gate-it-2005:34", "gate-it-2007:16", "gate-it-2008:24"
+      ]
+    },
+    "group-theory/operations": {
+      "saved": [
+        "ayg8fk6ao", "xsewwfmx7", "9sot1w8ae", "3k60wj5wu", "4upstrdcb", "g3esxd988", "sf2rupfr2",
+        "gate-cs-2025-s1-q49"
+      ],
+      "archive": [
+        "gate-cs-1997:16", "gate-cs-1998:64", "gate-cs-2003:38", "gate-cs-2003:7", "gate-cs-2013:1", "gate-cs-2023:51",
+        "gate-cs-2024-1:52", "gate-cs-2025-1:49", "gate-it-2006:2"
+      ]
+    },
+    "group-theory/subgroups": {
+      "saved": [
+        "v1j3ewryb", "qdkivay1i", "bime3lsxy", "s82ul4l2e", "ma5cl5wxr", "3i2lim03m"
+      ],
+      "archive": [
+        "gate-cs-1995:69", "gate-cs-1999:52", "gate-cs-2009:22", "gate-cs-2014-3:13", "gate-cs-2014-3:60",
+        "gate-cs-2018:29", "gate-cs-2020:28", "gate-cs-2021-1:44"
+      ]
+    },
+    "proof-techniques/arguments": {
+      "saved": [
+        "h593mn6uz", "jkvt6dp0j"
+      ],
+      "archive": [
+        "gate-cs-1999:51", "gate-cs-2001:27"
+      ]
+    },
+    "proof-techniques/induction": {
+      "saved": [
+        "3hzahav6l"
+      ],
+      "archive": [
+        "gate-cs-1995:71", "gate-cs-1996:57", "gate-cs-2000:50", "gate-cs-2001:51", "gate-cs-2025-2:15"
+      ]
+    },
+    "propositional-logic/connectives": {
+      "saved": [
+        "2dl5ucs76", "0wqwn4icw", "20a2d8ec0", "h1xlprsjj", "z4bh27wor", "kbgpx9gfb", "yz5d60apm", "2xhvzgq5p"
+      ],
+      "archive": [
+        "gate-cs-1995:44", "gate-cs-2000:30", "gate-cs-2006:28", "gate-cs-2009:24", "gate-cs-2014-1:63",
+        "gate-cs-2015-1:38", "gate-cs-2015-3:12", "gate-cs-2016-1:11", "gate-it-2006:6"
+      ]
+    },
+    "propositional-logic/equivalence": {
+      "saved": [
+        "m77o58dpr", "uiz7lh6fg", "b0a0512zu", "vibcbjzx8", "p64qzsm2i", "wuwm5rft6", "0jg2dgpph"
+      ],
+      "archive": [
+        "gate-cs-1995:61", "gate-cs-1998:5", "gate-cs-2006:27", "gate-cs-2007:48", "gate-cs-2008:31",
+        "gate-cs-2014-3:11", "gate-cs-2015-1:24", "gate-cs-2017-1:1"
+      ]
+    },
+    "propositional-logic/inference": {
+      "saved": [
+        "qjobep824", "kuli13j3p", "upx0ek4al", "enidbp431", "ut7qpf30l", "ed0ti4l9f"
+      ],
+      "archive": [
+        "gate-cs-2003:72", "gate-cs-2012:1", "gate-cs-2015-2:13", "gate-cs-2015-3:34", "gate-cs-2016-2:11",
+        "gate-it-2004:31"
+      ]
+    },
+    "propositional-logic/translation": {
+      "saved": [
+        "48nz7c2yp", "qc8duetc2", "oajw7zpxh"
+      ],
+      "archive": [
+        "gate-cs-2002:8", "gate-cs-2017-2:11", "gate-cs-2024-2:12"
+      ]
+    },
+    "propositional-logic/validity": {
+      "saved": [
+        "yqtv9zla5", "zm7xkp6no", "tdzg7kpip", "qhsah35ms", "ak2zpi7ij", "stucpjvfb", "7zvruiopl", "vh4rgqfnb"
+      ],
+      "archive": [
+        "gate-cs-1996:28", "gate-cs-1997:17", "gate-cs-1999:62", "gate-cs-2001:3", "gate-cs-2002:53",
+        "gate-cs-2004:70", "gate-cs-2005:40", "gate-cs-2014-2:63", "gate-cs-2017-1:29", "gate-cs-2021-1:17",
+        "gate-cs-2021-2:25"
+      ]
+    },
+    "set-theory/cardinality": {
+      "saved": [
+        "a4vmenyl6", "guyq5krmb", "02f51tdx5", "i4d9gd4o4"
+      ],
+      "archive": [
+        "gate-cs-1995:20", "gate-cs-2015-2:28", "gate-cs-2015-3:33", "gate-cs-2018:37"
+      ]
+    },
+    "set-theory/closures": {
+      "saved": [
+        "fuwm4keg3"
+      ],
+      "archive": [
+        "gate-cs-1998:62", "gate-cs-2004:24", "gate-cs-2005:7"
+      ]
+    },
+    "set-theory/equivalence": {
+      "saved": [
+        "uykt9cv5f", "27cvlr2uc", "3fvfouber", "dbv600kz2", "9cfcgqd8w", "cdjh0abf6", "teokm4cj9", "3myd1zxhw",
+        "0j4bhel4x", "swe4slzkp", "pwaxkp4ki", "gate-cs-2026-s2-q26"
+      ],
+      "archive": [
+        "gate-cs-1996:56", "gate-cs-1997:43", "gate-cs-1997:58", "gate-cs-1998:6", "gate-cs-1998:63", "gate-cs-1998:7",
+        "gate-cs-2000:28", "gate-cs-2001:2", "gate-cs-2005:42", "gate-cs-2007:2", "gate-cs-2007:26",
+        "gate-cs-2015-3:51", "gate-cs-2019:20", "gate-cs-2026-2:26"
+      ]
+    },
+    "set-theory/lattices": {
+      "saved": [
+        "2pdiuq1d9", "bjzg5rwy2", "95uudolon", "qdjvelarg", "25enhha5n"
+      ],
+      "archive": [
+        "gate-cs-1997:18", "gate-cs-1999:28", "gate-cs-2002:52", "gate-cs-2004:73", "gate-cs-2005:9",
+        "gate-cs-2015-1:44", "gate-cs-2017-2:21", "gate-it-2008:28"
+      ]
+    },
+    "set-theory/orders": {
+      "saved": [
+        "ntiqwwnbr", "qbk7xhd1o", "g9xebwvwb", "i4s08wi5q", "szh3cjg6u", "77khywtp7", "gate-cs-2025-s2-q42"
+      ],
+      "archive": [
+        "gate-cs-1996:2", "gate-cs-1997:41", "gate-cs-2003:31", "gate-cs-2014-2:60", "gate-cs-2024-2:34",
+        "gate-cs-2025-2:42", "gate-it-2005:33", "gate-it-2007:23"
+      ]
+    },
+    "set-theory/relations": {
+      "saved": [
+        "goy39j02u", "7ri3irw1l", "b09ge02jc", "nyg27rm90", "y4seelckb", "z37c52y44", "hrey87aav", "awg2cym8j",
+        "zf8t0w5ce", "5176g4my4", "6mm8lcet3", "wsp93mtdc", "mj1mecos2"
+      ],
+      "archive": [
+        "gate-cs-1995:19", "gate-cs-1996:27", "gate-cs-1998:38", "gate-cs-1999:2", "gate-cs-2002:42", "gate-cs-2006:4",
+        "gate-cs-2009:4", "gate-cs-2010:3", "gate-cs-2015-2:26", "gate-cs-2016-2:36", "gate-cs-2020:27",
+        "gate-cs-2021-1:53", "gate-it-2004:4"
+      ]
+    },
+    "set-theory/sets": {
+      "saved": [
+        "wo6d45pih", "elvggjgj9", "wq9jtvrvf", "cs5vns8hs", "lxax5qbfv", "nu1xlulen", "re2ywpvgp", "931inooxt"
+      ],
+      "archive": [
+        "gate-cs-1996:1", "gate-cs-2000:29", "gate-cs-2005:8", "gate-cs-2006:22", "gate-cs-2008:2",
+        "gate-cs-2015-1:26", "gate-cs-2021-2:47", "gate-it-2006:23"
+      ]
+    }
+  },
+  "archiveMatches": {
+    "92yjva4kx": "gate-cs-1999:27",
+    "lxax5qbfv": "gate-it-2006:23"
+  },
+  "preferArchive": [
+    "0xjqd3umb",
+    "jkvt6dp0j",
+    "9sot1w8ae",
+    "ufds50ix4",
+    "lxax5qbfv",
+    "0j4bhel4x",
+    "r8q8vhz0n",
+    "92yjva4kx",
+    "i7a0q7ml7",
+    "ynb7dfl4t",
+    "268lz3i21",
+    "bxzh8lcwa",
+    "8snmpdnoe",
+    "vafjntfkg",
+    "0xj9dlnoe",
+    "zgrjllsdf"
+  ],
+  "archiveLabels": {
+    "gate-cs-1995:19": "Q1.19",
+    "gate-cs-1995:20": "Q1.20",
+    "gate-cs-1995:25": "Q1.25",
+    "gate-cs-1995:42": "Q2.17",
+    "gate-cs-1995:44": "Q2.19",
+    "gate-cs-1995:55": "Q7(A)",
+    "gate-cs-1995:61": "Q13",
+    "gate-cs-1995:69": "Q21",
+    "gate-cs-1995:71": "Q23",
+    "gate-cs-1995:72": "Q24",
+    "gate-cs-1995:73": "Q25b",
+    "gate-cs-1996:1": "Q1.1",
+    "gate-cs-1996:2": "Q1.2",
+    "gate-cs-1996:26": "Q2.1",
+    "gate-cs-1996:27": "Q2.2",
+    "gate-cs-1996:28": "Q2.3",
+    "gate-cs-1996:29": "Q2.4",
+    "gate-cs-1996:3": "Q1.3",
+    "gate-cs-1996:4": "Q1.4",
+    "gate-cs-1996:56": "Q8",
+    "gate-cs-1996:57": "Q9",
+    "gate-cs-1997:16": "Q3.1",
+    "gate-cs-1997:17": "Q3.2",
+    "gate-cs-1997:18": "Q3.3",
+    "gate-cs-1997:41": "Q6.1",
+    "gate-cs-1997:43": "Q6.3",
+    "gate-cs-1997:57": "Q13",
+    "gate-cs-1997:58": "Q14",
+    "gate-cs-1998:23": "Q1.23",
+    "gate-cs-1998:38": "Q2.3",
+    "gate-cs-1998:39": "Q2.4",
+    "gate-cs-1998:5": "Q1.5",
+    "gate-cs-1998:6": "Q1.6",
+    "gate-cs-1998:62": "Q10a",
+    "gate-cs-1998:63": "Q11",
+    "gate-cs-1998:64": "Q12",
+    "gate-cs-1998:7": "Q1.7",
+    "gate-cs-1998:8": "Q1.8",
+    "gate-cs-1999:15": "Q1.15",
+    "gate-cs-1999:2": "Q1.2",
+    "gate-cs-1999:27": "Q2.2",
+    "gate-cs-1999:28": "Q2.3",
+    "gate-cs-1999:3": "Q1.3",
+    "gate-cs-1999:51": "Q3",
+    "gate-cs-1999:52": "Q4",
+    "gate-cs-1999:53": "Q5",
+    "gate-cs-1999:62": "Q14",
+    "gate-cs-2016-2:11": "Q01",
+    "gate-cs-2016-2:13": "Q03",
+    "gate-cs-2017-1:1": "Q01",
+    "gate-cs-2017-1:2": "Q02",
+    "gate-cs-2022:27": "Q17",
+    "gate-cs-2022:30": "Q20",
+    "gate-cs-2022:32": "Q22",
+    "gate-cs-2022:36": "Q26",
+    "gate-cs-2022:37": "Q27",
+    "gate-cs-2022:50": "Q40",
+    "gate-cs-2022:51": "Q41",
+    "gate-cs-2022:52": "Q42",
+    "gate-cs-2023:15": "Q5",
+    "gate-cs-2023:26": "Q16",
+    "gate-cs-2023:48": "Q38",
+    "gate-cs-2023:49": "Q39",
+    "gate-cs-2023:51": "Q41",
+    "gate-cs-2023:55": "Q45",
+    "gate-cs-2024-1:32": "Q22",
+    "gate-cs-2024-1:34": "Q24",
+    "gate-cs-2024-1:51": "Q41",
+    "gate-cs-2024-1:52": "Q42",
+    "gate-cs-2024-2:12": "Q2",
+    "gate-cs-2024-2:17": "Q7",
+    "gate-cs-2024-2:34": "Q24",
+    "gate-cs-2024-2:51": "Q41",
+    "gate-cs-2024-2:60": "Q50",
+    "gate-cs-2024-2:63": "Q53",
+    "gate-cs-2025-1:17": "Q7",
+    "gate-cs-2025-1:30": "Q20",
+    "gate-cs-2025-1:48": "Q38",
+    "gate-cs-2025-1:49": "Q39",
+    "gate-cs-2025-2:15": "Q5",
+    "gate-cs-2025-2:42": "Q32",
+    "gate-cs-2026-1:12": "Q2",
+    "gate-cs-2026-1:47": "Q37",
+    "gate-cs-2026-1:55": "Q45",
+    "gate-cs-2026-1:57": "Q47",
+    "gate-cs-2026-2:11": "Q1",
+    "gate-cs-2026-2:26": "Q16",
+    "gate-cs-2026-2:36": "Q26"
+  }
+}

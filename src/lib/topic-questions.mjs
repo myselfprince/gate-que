@@ -1,6 +1,7 @@
 import { CN_TOPICS } from './cn-topics.mjs';
 import { chapterQuestionOrder, chapterQuestionYear } from './chapter-loading.mjs';
 import { printedPaperLabel, questionPaperReference } from './paper-reference.mjs';
+import { applyTopicFields } from './topic-question-edit.mjs';
 
 const other = 'misc/review';
 const numberOrder = new Intl.Collator('en', { numeric: true });
@@ -15,7 +16,7 @@ function paperKeys(question) {
     (question.gateOverflowKey || []).map(row => row.question))].filter(Boolean).map(number => paperKey({ ...reference, number }));
 }
 
-export function groupTopicQuestions(saved, archive, data) {
+export function groupTopicQuestions(saved, archive, data, topics = CN_TOPICS, unassigned = other, edits = new Map()) {
   const savedTopics = new Map();
   const archiveTopics = new Map();
   for (const [topic, assignments] of Object.entries(data.assignments)) {
@@ -25,7 +26,7 @@ export function groupTopicQuestions(saved, archive, data) {
 
   const byPaper = new Map();
   const rows = new Map();
-  const put = (question, topic) => rows.set(question.id, { question, topic });
+  const put = (question, topic, topicQuestionId = question.id) => rows.set(question.id, { question, topic, topicQuestionId });
   for (const question of archive) {
     const id = `${question.datasetId}:${question.number}`;
     for (const key of paperKeys(question)) {
@@ -36,6 +37,7 @@ export function groupTopicQuestions(saved, archive, data) {
   }
 
   const archiveById = new Map(archive.map(question => [`${question.datasetId}:${question.number}`, question]));
+  const preferArchive = new Set(data.preferArchive);
   const accepted = new Set();
   for (const question of saved) {
     const keys = paperKeys(question);
@@ -44,24 +46,32 @@ export function groupTopicQuestions(saved, archive, data) {
     const original = archiveById.get(match);
     const reference = questionPaperReference(question);
     const paperId = original?.id || (reference && paperKey({ ...reference, number: reference.number || reference.gateOverflowNumber }));
+    if (original && preferArchive.has(question.id)) continue;
     if (paperId && accepted.has(paperId)) continue;
     if (paperId) accepted.add(paperId);
     if (original) rows.delete(original.id);
     // Keep the editor version, with the original paper identity for matched copies.
     const content = original && !reference ? { ...question, paperReference: original.paperReference } : question;
-    put(content, savedTopics.get(question.id) || archiveTopics.get(match) || other);
+    put(content, savedTopics.get(question.id) || archiveTopics.get(match) || unassigned, original?.id || question.id);
   }
 
-  const sections = new Map(CN_TOPICS.map(topic => [topic.id, []]));
-  for (const { question, topic } of rows.values()) {
-    const [id, subtopic] = topic.split('/');
-    sections.get(id).push({ ...question, subtopic });
+  const sections = new Map(topics.map(topic => [topic.id, []]));
+  const activePlacements = new Set(topics.flatMap(topic => Object.keys(topic.subtopics).map(id => `${topic.id}/${id}`)));
+  for (const { question, topic, topicQuestionId } of rows.values()) {
+    const edit = edits.get(topicQuestionId);
+    const placements = (edit?.placements || [topic]).filter(placement => activePlacements.has(placement));
+    if (!placements.length) placements.push(unassigned);
+    const content = applyTopicFields(question, edit?.fields);
+    for (const placement of placements) {
+      const [id, subtopic] = placement.split('/');
+      sections.get(id).push({ ...content, subtopic, topicQuestionId, placements });
+    }
   }
   return sections;
 }
 
-export function topicCatalog(sections) {
-  return CN_TOPICS.map(topic => {
+export function topicCatalog(sections, topics = CN_TOPICS) {
+  return topics.filter(({ id }) => id !== 'review' || sections.get(id).length).map(topic => {
     const questions = sections.get(topic.id);
     const counts = {};
     for (const { subtopic } of questions) counts[subtopic] = (counts[subtopic] || 0) + 1;

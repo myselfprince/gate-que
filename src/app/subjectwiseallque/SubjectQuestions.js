@@ -68,26 +68,28 @@ function CountSummary({ onSubject }) {
   </details>;
 }
 
-export const QuestionCard = memo(function QuestionCard({ question, topicLabel }) {
-  const content = { ...question, lazyImages: true };
-  const answer = storedAnswerText(question);
+export const QuestionCard = memo(function QuestionCard({ question, topicLabel, actions, answerText, preview = false }) {
+  const headingId = `${preview ? 'preview-question' : 'question'}-${question.exportNumber}`;
+  const content = { ...question, lazyImages: !preview };
+  const answer = answerText ?? storedAnswerText(question);
   const links = [[question.solutionUrl, normalizeSolutionUrl, 'Video solution'], [question.gateOverflowUrl, normalizeGateOverflowUrl, 'GATE Overflow']]
     .flatMap(([url, normalize, label]) => {
       try { const href = normalize(url); return href ? [{ href, label }] : []; }
       catch { return []; }
     });
-  return <article className={styles.question} aria-labelledby={'question-' + question.exportNumber}>
+  return <article className={styles.question} aria-labelledby={headingId}>
     <header className={styles.cardHeading}>
-      <strong id={'question-' + question.exportNumber}>{question.printedLabel}</strong>
+      <strong id={headingId}>{question.printedLabel}</strong>
       <span>{questionHeaderLabel(question)}</span>
       <span className={styles.chapter}>{topicLabel || title(question.assetChapter)}</span>
+      {actions}
     </header>
-    <MockQuestion question={content} lazyMath>
+    <MockQuestion key={preview ? question.key : undefined} question={content} lazyMath={!preview}>
       <ul className={styles.options}>{letters.filter(letter => question['opt' + letter]).map(letter =>
         <li key={letter}><strong>{letter}.</strong><MockOption question={content} text={question['opt' + letter]} /></li>)}</ul>
     </MockQuestion>
-    {(answer || question.specialNote || links.length > 0) && <details className={styles.answer}>
-      <summary>{answer ? 'Show answer' : 'Notes & solutions'}</summary>
+    {(answer || question.specialNote || links.length > 0) && <details className={styles.answer} open={preview || undefined}>
+      <summary>{answer ? (preview ? 'Answer' : 'Show answer') : 'Notes & solutions'}</summary>
       {answer && <p><strong>{answer}</strong></p>}
       {question.specialNote && <p>{question.specialNote}</p>}
       {links.length > 0 && <div className={styles.actions}>{links.map(({ href, label }) =>

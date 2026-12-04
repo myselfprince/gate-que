@@ -1,8 +1,4 @@
 export const CN_SUBJECT = '3. Computer Networks';
-export const CN_TOPIC_ORDER = {
-  'year-asc': 'Oldest first',
-  'year-desc': 'Newest first',
-};
 
 const chapter = (id, title, subtopics) => ({ id, title, subtopics });
 
@@ -60,9 +56,3 @@ export const CN_TOPICS = [
     review: 'Other networking questions',
   }),
 ];
-
-export function cnSelection(topicId, subtopicId) {
-  const topic = CN_TOPICS.find(({ id }) => id === topicId);
-  if (!topic || (subtopicId && !Object.hasOwn(topic.subtopics, subtopicId))) return null;
-  return { topic, subtopicId, title: subtopicId ? topic.subtopics[subtopicId] : topic.title };
-}

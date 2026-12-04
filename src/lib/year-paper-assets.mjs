@@ -1,3 +1,5 @@
+import { TOPIC_UPLOAD_PATTERN } from './topic-question-edit.mjs';
+
 export const PAPER_ASSET_COLLECTION = 'yearpaperassets';
 export const MAX_PAPER_ASSET_BYTES = 8 * 1024 * 1024;
 const types = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
@@ -21,6 +23,8 @@ export function assetContentType(path) {
 
 // Frozen attempts use immutable uploaded versions; old book/legacy paths remain valid.
 export function questionDiagramUrl(question, name) {
+  const uploaded = name?.match(TOPIC_UPLOAD_PATTERN);
+  if (uploaded && question.topicImages) return `/api/topic-questions/images/${uploaded[1]}`;
   const subject=question.assetSubject||question.subject,chapter=question.assetChapter||question.chapter;
   const ext=question.ext||'.png';
   if(![subject,chapter].every(safeDirectory)||!safeSegment(name)||!/^\.(png|jpe?g|webp|gif)$/.test(ext))return null;

@@ -27,7 +27,8 @@ export function MockOption({ question, text }) {
 const imageNames = question => (question.diagram || '').split(',').map(name => name.trim()).filter(Boolean);
 function Diagram({ question, name, inline = false }) {
   const [failed, setFailed] = useState(false);
-  const src = questionDiagramUrl(question,name);
+  const urls = question.previewImageUrls;
+  const src = urls && Object.hasOwn(urls, name) ? urls[name] : questionDiagramUrl(question, name);
   if (!src || failed) return <span role="alert">[Diagram unavailable — report this question]</span>;
   return <img className={inline ? styles.inlineMathImage : styles.diagram} src={src} loading={question.lazyImages ? 'lazy' : undefined}
     alt={inline ? 'Mathematical expression' : 'Question diagram ' + name} onError={() => setFailed(true)} />;
@@ -80,7 +81,7 @@ export default function MockQuestion({ question, children, lazyMath = false }) {
       return <span key={index}>{piece}</span>;
     })}</div>
     {question.code && !question.text.includes('[CODE]') && <pre>{question.code}</pre>}
-    {names.map((name, index) => !used.has(index) && <Diagram key={name} question={question} name={name} />)}
+    {names.map((name, index) => !used.has(index) && <Diagram key={`${index}-${name}`} question={question} name={name} />)}
     {children}
     {mathError && <small role="status">{mathError}</small>}
   </div>;

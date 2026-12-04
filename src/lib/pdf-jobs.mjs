@@ -115,7 +115,7 @@ export async function launchJob(id, root = jobsRoot()) {
     child.unref();
   } finally { closeSync(log); }
 }
-export async function createJob(payload, { root = jobsRoot(), launch = true, signal } = {}) {
+export async function createJob(payload, { root = jobsRoot(), launch = true, signal, readUploadedImage } = {}) {
   const partCount = payload.kind === SUBJECT_PDF_BUNDLE
     ? pdfBundleRanges(payload.questions.length, payload.partSize, payload.sections).length : 0;
   const records = await listJobs(root);
@@ -129,7 +129,7 @@ export async function createJob(payload, { root = jobsRoot(), launch = true, sig
       signal?.throwIfAborted();
       const { file } = asset;
       let buffer;
-      try { buffer = await readQuestionExportImage(payload, asset); }
+      try { buffer = await readQuestionExportImage(payload, asset, { readUploadedImage }); }
       catch (error) {
         if (error.code === 'ENOENT' && asset.chapter) throw new Error(`An image is missing: ${asset.chapter} / ${asset.source}`);
         throw error;

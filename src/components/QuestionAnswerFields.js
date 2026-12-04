@@ -2,7 +2,7 @@
 import QuestionReviewFields from './QuestionReviewFields';
 import { answerTypePatch, questionType, storedAnswerText } from '@/lib/question-answers.mjs';
 
-export default function QuestionAnswerFields({ question, disabled, onChange }) {
+export default function QuestionAnswerFields({ question, disabled, onChange, autosave = true }) {
   const type = questionType(question);
   return <fieldset disabled={disabled} style={{ marginTop: 16, padding: 14, border: '1px solid #45475a', borderRadius: 8 }}>
     <legend>Correct answer · {storedAnswerText(question) ? 'Recorded' : 'Not recorded'}</legend>
@@ -10,7 +10,7 @@ export default function QuestionAnswerFields({ question, disabled, onChange }) {
       <option value="MCQ">MCQ — one correct option</option><option value="MSQ">MSQ — multiple correct options</option><option value="NAT">NAT — numerical answer</option><option value="SUBJECTIVE">Subjective / proof</option>
     </select></label>
     {(type === 'MCQ' || type === 'MSQ') ? <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', alignItems: 'center' }}>
-      {['A', 'B', 'C', 'D'].map(letter => <label key={letter} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+      {(question.optE ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D']).map(letter => <label key={letter} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
         <input type={type === 'MCQ' ? 'radio' : 'checkbox'} name={`correct-${question.id}`} disabled={question.answerDisposition === 'none-correct' || !question[`opt${letter}`]?.trim()} checked={question.correctOptions?.includes(letter) || false} onChange={event => onChange({ questionType: type, correctOptions: type === 'MCQ' ? [letter] : event.target.checked ? [...(question.correctOptions || []), letter].sort() : question.correctOptions.filter(option => option !== letter) })} />({letter})
       </label>)}
       <button type="button" onClick={() => onChange({ correctOptions: [] })}>Clear answer</button>
@@ -21,6 +21,6 @@ export default function QuestionAnswerFields({ question, disabled, onChange }) {
       </div><button type="button" onClick={() => onChange({ natRange: null })}>Clear range</button></details>}
     </>}
     <QuestionReviewFields value={question} questionType={type} onChange={onChange} />
-    <small style={{ color: '#a6adc8' }}>Leave unanswered if the key is unknown. Changes save to the database automatically.</small>
+    <small style={{ color: '#a6adc8' }}>Leave unanswered if the key is unknown.{autosave && ' Changes save to the database automatically.'}</small>
   </fieldset>;
 }
