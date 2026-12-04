@@ -70,7 +70,7 @@ test('repeat imports are unchanged and partial imports add and rename without re
     topic('Compiler Phases', 'one')))).chapters), /conflicts with another saved entry/);
 });
 
-test('generates a subject-specific PYQ prompt from the saved topics and matching MadeEasy PDFs', () => {
+test('generates a subject-specific PYQ prompt from the saved topics and GATE Overflow folder', () => {
   const prompt = buildTopicwisePyqPrompt('7. Algorithms', [
     { title: 'Design Techniques', topics: [{ title: 'Optimal Substructure' }, { title: 'State Transitions' }] },
     { title: 'Complexity', topics: [{ title: 'Reductions' }] },
@@ -78,14 +78,13 @@ test('generates a subject-specific PYQ prompt from the saved topics and matching
   assert.match(prompt, /for Algorithms to http:\/\/localhost:4017\/topicwise/);
   assert.match(prompt, /SAVED COURSE OUTLINE \(http:\/\/localhost:4017\/course-outline\)/);
   assert.doesNotMatch(prompt, /localhost:3001/);
-  assert.match(prompt, /G:\\GateOverflow PYQ PDF all years/);
+  assert.ok(prompt.includes(String.raw`Work in D:\Projects\All Projects and Data\gate-pyq-YT-app.`));
+  assert.ok(prompt.includes(String.raw`D:\Gateoverflow pyq pdfs`));
+  assert.doesNotMatch(prompt, /MadeEasy|G\.7z|extract/i);
   assert.match(prompt, /1\. Design Techniques\n   - Optimal Substructure\n   - State Transitions\n\n2\. Complexity\n   - Reductions/);
-  assert.match(prompt, /- 4\. Dynamic Prog\.pdf\n- 4\. Dynamic Programming\.pdf/);
-  assert.match(prompt, /- 6\. Muscellaneous Topics\.pdf/);
-  assert.doesNotMatch(prompt, /Lexical Analysis\.pdf/);
 });
 
-test('uses the existing CN implementation and does not invent a MadeEasy list for General Aptitude', () => {
+test('uses the existing CN implementation and supports General Aptitude prompts', () => {
   const chapters = [{ title: 'Sample chapter', topics: [{ title: 'Sample topic' }] }];
   const origin = 'https://workspace.example.com';
   const cnPrompt = buildTopicwisePyqPrompt('3. Computer Networks', chapters, origin);
@@ -93,5 +92,7 @@ test('uses the existing CN implementation and does not invent a MadeEasy list fo
   assert.match(cnPrompt, /https:\/\/workspace\.example\.com\/topicwise/);
   assert.match(cnPrompt, /https:\/\/workspace\.example\.com\/course-outline/);
   assert.equal(madeEasyChapterSource('13. General Aptitude'), undefined);
-  assert.match(buildTopicwisePyqPrompt('13. General Aptitude', chapters, origin), /No MadeEasy chapter list was supplied/);
+  const aptitudePrompt = buildTopicwisePyqPrompt('13. General Aptitude', chapters, origin);
+  assert.match(aptitudePrompt, /for General Aptitude/);
+  assert.doesNotMatch(aptitudePrompt, /MadeEasy/i);
 });
