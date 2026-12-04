@@ -1,14 +1,18 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import PdfExportPanel from '@/components/PdfExportPanel';
 import PdfSettingsPanel from '@/components/PdfSettingsPanel';
+import QuestionSyncDialog from '@/components/QuestionSync';
 import { DEFAULT_PDF_SETTINGS } from '@/lib/pdf-settings.mjs';
 import { toYearwiseQuestion } from '@/lib/yearwise.mjs';
 import PaperPractice from './PaperPractice';
 import styles from './yearwise.module.css';
 
-export default function YearwiseWorkspace({ paper }) {
+export default function YearwiseWorkspace({ paper, canSync }) {
+  const router = useRouter();
+  const [syncSource, setSyncSource] = useState(null);
   const [tab, setTab] = useState('practice');
   const [initialQuestionId, setInitialQuestionId] = useState('');
   const [pdfSettings, setPdfSettings] = useState({ ...DEFAULT_PDF_SETTINGS, includeAnswerKey: true, answerMode: 'toggle' });
@@ -31,7 +35,8 @@ export default function YearwiseWorkspace({ paper }) {
         <button type="button" aria-pressed={tab === 'export'} onClick={() => openExports()}>PDF &amp; LaTeX</button>
       </div>
     </section>
-    {tab === 'practice' ? <PaperPractice paper={paper} questions={questions} onExport={openExports} /> :
+    {tab === 'practice' ? <PaperPractice paper={paper} questions={questions} onExport={openExports}
+      onSync={canSync ? number => setSyncSource({ kind: 'yearwise', slug: paper.slug, number }) : undefined} /> :
       <section className={styles.exportArea} aria-label="Create a G4Gate PDF">
         <h2>Create your G4Gate PDF</h2>
         <PdfExportPanel key={initialQuestionId || 'full-paper'} settingsValid={settingsValid} initialQuestionId={initialQuestionId}
@@ -39,5 +44,6 @@ export default function YearwiseWorkspace({ paper }) {
           settingsControls={<PdfSettingsPanel settings={pdfSettings} onChange={setPdfSettings} onValidityChange={setSettingsValid} />}
         />
       </section>}
+    {syncSource && <QuestionSyncDialog source={syncSource} onClose={() => setSyncSource(null)} onApplied={() => router.refresh()} />}
   </>;
 }

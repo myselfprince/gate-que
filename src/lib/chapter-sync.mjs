@@ -14,7 +14,7 @@ export const isLargeRemoval = (plan, baselineLength) => plan.removed > 0 && (pla
 
 // Fields that exist only in the browser and are never stored.
 export const storedChapterQuestion = question => {
-  const { _justFilled, paperReference, ...stored } = question;
+  const { _justFilled, paperReference, linkRequiresFingerprint, ...stored } = question;
   return stored;
 };
 

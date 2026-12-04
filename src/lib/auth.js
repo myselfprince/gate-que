@@ -56,6 +56,10 @@ export const requireAccess = (request) => {
   return hasValidSession(request) ? null : unauthorizedResponse();
 };
 
+// A password session identifies the workspace admin. Local development also has a single-user mode.
+export const canSyncQuestions = (request) => hasValidSession(request)
+  || (process.env.NODE_ENV !== 'production' && !isAuthRequired());
+
 export const isCorrectPassword = (password) => {
   if (!isAuthConfigured() || typeof password !== 'string') return false;
   return safelyEqual(password, process.env.APP_PASSWORD);

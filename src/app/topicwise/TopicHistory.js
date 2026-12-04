@@ -7,14 +7,15 @@ import styles from './topicwise.module.css';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 const actionLabels = { edit: 'Edited', move: 'Moved', copy: 'Copied', delete: 'Deleted' };
-const fieldLabels = { diagram: 'Diagrams', correctOptions: 'Correct options', natAnswer: 'Numerical answer', text: 'Question text' };
+const fieldLabels = { diagram: 'Diagrams', correctOptions: 'Correct options', natAnswer: 'Answer', text: 'Question text' };
 const fieldName = field => fieldLabels[field] || field.replace(/[A-Z]/g, letter => ' ' + letter.toLowerCase());
 const fieldValue = value => value === null || value === '' ? 'Empty' : typeof value === 'string' ? value : JSON.stringify(value);
 
 function HistoryEntry({ event, chapters }) {
   const label = path => topicPathLabel(chapters, path);
   const count = event.questions.length;
-  const summary = event.action === 'delete' ? `Deleted ${label(event.source)}`
+  const summary = event.action === 'sync' ? `Synced ${count} ${count === 1 ? 'question' : 'questions'} across views`
+    : event.action === 'delete' ? `Deleted ${label(event.source)}`
     : `${actionLabels[event.action]} ${count === 1 ? '1 question' : `${count} questions`} ${event.action === 'edit' ? 'in' : 'from'} ${label(event.source)}`;
   return <details className={styles.historyEntry}>
     <summary><span>{summary}{event.destination && ` → ${label(event.destination)}`}</span> <time dateTime={event.at}>{dateFormat.format(new Date(event.at))}</time></summary>

@@ -5,7 +5,8 @@ import sharp from 'sharp';
 export async function readQuestionExportImage({ subject, chapter }, asset, { projectRoot = process.cwd(), assetDirectory, readUploadedImage } = {}) {
   if (assetDirectory) return fs.readFile(path.join(assetDirectory, asset.file));
   if (asset.uploadId) {
-    const uploaded = await readUploadedImage?.(asset.uploadId);
+    const reader = readUploadedImage || (await import('./topic-question-images.js')).readTopicImage;
+    const uploaded = await reader(asset.uploadId);
     if (!uploaded) throw new Error(`An image is missing: ${asset.chapter || chapter} / ${asset.file}`);
     return uploaded.data;
   }

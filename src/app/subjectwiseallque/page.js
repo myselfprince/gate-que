@@ -1,4 +1,5 @@
 import SubjectQuestions from './SubjectQuestions';
+import QuestionLinkView from '@/components/QuestionLinkView';
 
 export const metadata = {
   title: 'All Questions by Subject | G4Gate',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function SubjectQuestionsPage() {
-  return <SubjectQuestions />;
+  return <QuestionLinkView view="subject"><SubjectQuestions /></QuestionLinkView>;
 }

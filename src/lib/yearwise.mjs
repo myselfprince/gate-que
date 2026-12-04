@@ -11,10 +11,16 @@ export function selectYearwisePaper(papers, filters = {}) {
   return { years, exams, sets, selected };
 }
 
-export function yearwiseHref({ year, examPaper, setNum }) {
+export function yearwiseHref({ year, examPaper, setNum }, questionNumber) {
   const params = new URLSearchParams({ year, paper: examPaper });
   if (setNum) params.set('set', setNum);
+  if (questionNumber !== undefined) params.set('question', String(questionNumber));
   return '/yearwise?' + params.toString();
+}
+
+export function yearwiseQuestionIndex(questions, number) {
+  if (typeof number !== 'string' || !/^[1-9]\d{0,2}$/.test(number)) return -1;
+  return questions.findIndex(question => question.number === Number(number));
 }
 
 export function questionLabel(question) {
@@ -30,6 +36,9 @@ export function yearwiseAnswerLabel(question) {
       return question.answer ? 'Source key · ' + question.answer : 'Key disputed';
     case 'partial':
       return 'Available key · ' + question.answer;
+    case 'edited':
+      if (question.questionType === 'SUBJECTIVE') return 'Written response';
+      return question.answer || 'Answer unverified';
     default:
       return question.answer || (question.referenceAnswer ? 'Written response' : 'Answer unverified');
   }
@@ -52,6 +61,6 @@ export function toYearwiseQuestion(paper, question) {
     text: question.text,
     isProof: question.questionType === 'SUBJECTIVE',
     manualReview: question.manualReview || ['disputed', 'unverified'].includes(question.answerStatus),
-    ...(question.sourceNote && !question.specialNote ? { specialNote: question.sourceNote } : {}),
+    ...(question.sourceNote && question.specialNote === undefined ? { specialNote: question.sourceNote } : {}),
   };
 }

@@ -69,9 +69,11 @@
 .indexHeading h3 { margin: 0; font-size: 0.93rem; }
 .indexHeading span { color: var(--muted); font-size: 0.76rem; }
 .indexLinks { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; max-height: min(65vh, 510px); overflow-y: auto; padding: 3px; }
-.indexLinks button { min-height: 34px; padding: 2px; border: 1px solid transparent; border-radius: 5px; background: #2a3338; color: var(--ink); font-size: 0.83rem; font-variant-numeric: tabular-nums; }
-.indexLinks button.attempted { background: #294837; color: #d7f8e1; }
-.indexLinks button[aria-current="step"] { border-color: var(--accent); color: #17251e; background: var(--accent); }
+.indexLinks a { display: grid; place-items: center; min-height: 34px; padding: 2px; border: 1px solid transparent; border-radius: 5px; background: #2a3338; color: var(--ink); font-size: 0.83rem; font-variant-numeric: tabular-nums; text-decoration: none; }
+.indexLinks a.attempted { background: #294837; color: #d7f8e1; }
+.indexLinks a[aria-current="step"] { border-color: var(--accent); color: #17251e; background: var(--accent); }
+.unavailable { padding: 16px 20px; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); }
+.unavailable p { margin-top: 0; }
 .question { grid-column: 1; grid-row: 1; min-width: 0; padding: 20px 24px; background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; }
 .questionMeta { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; justify-content: space-between; margin: 0 0 17px; padding-bottom: 12px; border-bottom: 1px solid var(--edge); }
 .questionMeta h3 { margin: 4px 0 0; font-size: 1.3rem; }
@@ -97,7 +99,7 @@
 .answer p { margin: 8px 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 .answer .feedback { margin-top: 0; color: var(--accent); font-weight: 650; }
 .answer .wrong, .wrong { color: #ffc1bb; }
-.practiceActions, .navigation { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.practiceActions, .navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
 .navigation { justify-content: space-between; border-top: 1px solid var(--edge); padding-top: 14px; }
 .textButton { color: var(--accent); background: transparent; border-color: transparent; }
 .exportArea { margin-top: 22px; }

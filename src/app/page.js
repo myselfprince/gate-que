@@ -14,11 +14,17 @@ import PdfExportPanel from '@/components/PdfExportPanel';
 import styles from './workspace.module.css';
 import YouTubeStudio from '@/components/YouTubeStudio';
 import QuestionAnswerFields from '@/components/QuestionAnswerFields';
+import QuestionSyncDialog, { QuestionSyncButton, useQuestionSyncAccess } from '@/components/QuestionSync';
+import QuestionLink from '@/components/QuestionLink';
+import QuestionLinkView from '@/components/QuestionLinkView';
+import { chapterQuestionHref } from '@/lib/question-links.mjs';
 import PreviewAnswerKey from '@/components/PreviewAnswerKey';
 import ChapterMath from '@/components/ChapterMath';
 import { answerKeyComplete } from '@/lib/question-answers.mjs';
 import { isLargeRemoval, planChapterSync, storedChapterQuestion, syncBaseline } from '@/lib/chapter-sync.mjs';
 import { useChapterAutosave } from '@/lib/use-chapter-autosave';
+import { questionDiagramUrl } from '@/lib/year-paper-assets.mjs';
+import { MockOption } from '@/components/mock/MockQuestion';
 
 const WORKSPACE_TABS = [['editor', 'Question editor'], ['pdf', 'PDF & LaTeX'], ['youtube', 'YouTube studio']];
 
@@ -73,7 +79,13 @@ const formatOptionsIndent = (opt) => {
   }).join('\n');
 };
 
-export default function Home() {
+export default function DashboardPage() {
+  return <QuestionLinkView view="dashboard"><Home /></QuestionLinkView>;
+}
+
+function Home() {
+  const canSync = useQuestionSyncAccess();
+  const [syncSource, setSyncSource] = useState(null);
   const [activeTab, setActiveTab] = useState('editor');
   const youtubeStudioRef = useRef(null);
   const [questions, setQuestions] = useState([]);
@@ -589,7 +601,7 @@ export default function Home() {
 
   const syncImages = (questionsArray, currentLockCount) => {
     return questionsArray.map((q, idx) => {
-      if (idx < currentLockCount || q.isPosLocked || q.isBlank) return q;
+      if (idx < currentLockCount || q.isPosLocked || q.isBlank || q.syncedAssetSource) return q;
       const expectedNum = idx + 1;
       const syncStr = (str) => str ? str.split(',').map(s => s.replace(/\d+/, expectedNum)).join(',') : "";
       
@@ -711,7 +723,7 @@ export default function Home() {
     saveHistory();
     setQuestions(questions.map(q => {
       if (q.id === id) {
-        return { ...q, isBlank: true, optLayout: "auto", isPosLocked: true, text: "", code: "", diagram: "", ext: ".png", optA: "", optB: "", optC: "", optD: "", natAnswer: "", correctOptions: [], natRange: null, questionType: undefined, paperQuestionNumber: '', source: undefined, tempPaste: "", solutionUrl: "", gateOverflowUrl: "" };
+        return { ...q, isBlank: true, optLayout: "auto", isPosLocked: true, text: "", code: "", diagram: "", ext: ".png", optA: "", optB: "", optC: "", optD: "", optE: "", natAnswer: "", correctOptions: [], natRange: null, questionType: undefined, paperQuestionNumber: '', source: undefined, syncKey: undefined, syncedAssetSource: undefined, acceptedOptionSets: undefined, acceptedNatRanges: undefined, answer: '', referenceAnswer: '', tempPaste: "", solutionUrl: "", gateOverflowUrl: "" };
       }
       return q;
     }));
@@ -752,12 +764,12 @@ export default function Home() {
     let has404 = false;
     const imageList = q.diagram ? q.diagram.split(',').map(s => s.trim()).filter(Boolean) : [];
     imageList.forEach((imgName) => {
-      if (imageErrors.has(`/${subject}/${chapter}/${imgName}${q.ext}`)) has404 = true;
+      if (imageErrors.has(buildImagePath(imgName, q))) has404 = true;
     });
     ['optA', 'optB', 'optC', 'optD'].forEach(opt => {
       if (q[opt]?.startsWith('IMG:')) {
         const imgName = q[opt].replace('IMG:', '').trim();
-        if (imgName && imageErrors.has(`/${subject}/${chapter}/${imgName}${q.ext}`)) has404 = true;
+        if (imgName && imageErrors.has(buildImagePath(imgName, q))) has404 = true;
       }
     });
     if ((textNeedsImg && noDiagramSet) || incompleteOptImg || has404) return idx + 1;
@@ -1166,7 +1178,10 @@ const handleExportAllImages = async () => {
     }
   };
 
-  const buildImagePath = (imageName, ext) => `/${[subject, chapter, `${imageName}${ext}`].map(encodeURIComponent).join('/')}`;
+  function buildImagePath(imageName, question) {
+    return (question.syncedAssetSource && questionDiagramUrl({ ...question, subject, chapter }, imageName))
+      || `/${[subject, chapter, `${imageName}${question.ext || '.png'}`].map(encodeURIComponent).join('/')}`;
+  }
 
   const reportImageStatus = (imagePath, isError) => {
     setImageErrors((previous) => {
@@ -1179,14 +1194,17 @@ const handleExportAllImages = async () => {
   };
 
   const aptitudeChapter = subject === '13. General Aptitude' && chapter === '1. General Aptitude';
-  const renderPreviewImage = (imageName, ext, key, compact = false) => {
-    const imagePath = buildImagePath(imageName, ext);
+  const renderPreviewImage = (imageName, question, key, inline = false) => {
+    const imagePath = buildImagePath(imageName, question);
     const isMissing = imageErrors.has(imagePath);
-    const image = <img loading="lazy" decoding="async" src={`${imagePath}?t=${imgCacheBuster}`} onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)} alt="Question diagram" style={{ maxWidth: '100%', maxHeight: compact ? '80px' : aptitudeChapter ? '360px' : '200px', verticalAlign: 'middle' }} />;
+    if (inline) return <img key={key} src={imagePath} alt="Mathematical expression"
+      onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)}
+      style={{ maxWidth: '100%', maxHeight: '3em', verticalAlign: 'middle' }} />;
+    const image = <img loading="lazy" decoding="async" src={`${imagePath}?t=${imgCacheBuster}`} onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)} alt="Question diagram" style={{ maxWidth: '100%', maxHeight: aptitudeChapter ? '360px' : '200px', verticalAlign: 'middle' }} />;
     return (
       <div key={key} style={{ border: `1px dashed ${isMissing ? '#f38ba8' : '#74c7ec'}`, padding: '10px', textAlign: 'center', margin: '10px 0' }}>
         {aptitudeChapter && !isMissing ? <a href={imagePath} target="_blank" rel="noopener noreferrer" aria-label="Open full-size question diagram" title="Open full-size question diagram">{image}</a> : image}
-        {!compact && (!aptitudeChapter || isMissing) && <><br /><small style={{ color: isMissing ? '#f38ba8' : '#74c7ec' }}>{isMissing ? '⚠️ 404 NOT FOUND: ' : ''}{imagePath}</small></>}
+        {(!aptitudeChapter || isMissing) && <><br /><small style={{ color: isMissing ? '#f38ba8' : '#74c7ec' }}>{isMissing ? '⚠️ 404 NOT FOUND: ' : ''}{imagePath}</small></>}
       </div>
     );
   };
@@ -1194,7 +1212,7 @@ const handleExportAllImages = async () => {
   const renderQuestionPreview = (question, imageList) => {
     const seenImages = new Set();
     const nodes = [];
-    const tokens = (question.text || '').split(/(\[CODE\]|\[IMG_\d+\]|\[DIAGRAM_PLACEHOLDER\])/g);
+    const tokens = (question.text || '').split(/(\[CODE\]|\[(?:IMG|MATH)_\d+\]|\[DIAGRAM_PLACEHOLDER\])/g);
     let containsCodeTag = false;
 
     tokens.forEach((token, index) => {
@@ -1203,31 +1221,35 @@ const handleExportAllImages = async () => {
         if (question.code) nodes.push(<pre key={`code-${index}`} style={{ background: '#181825', padding: '10px', border: '1px solid #45475a', fontFamily: 'monospace', whiteSpace: 'pre-wrap', margin: '10px 0' }}>{question.code}</pre>);
         return;
       }
-      const numberedImage = token.match(/^\[IMG_(\d+)\]$/);
+      const numberedImage = token.match(/^\[(?:IMG|MATH)_(\d+)\]$/);
       const imageIndex = numberedImage ? Number(numberedImage[1]) - 1 : (token === '[DIAGRAM_PLACEHOLDER]' ? 0 : -1);
       if (imageIndex >= 0) {
         const imageName = imageList[imageIndex];
         if (imageName) {
           seenImages.add(imageIndex);
-          nodes.push(renderPreviewImage(imageName, question.ext, `image-${index}`));
+          nodes.push(renderPreviewImage(imageName, question, `image-${index}`, token.startsWith('[MATH_')));
         }
         return;
       }
       if (token) nodes.push(<span key={`text-${index}`} style={{ whiteSpace: 'pre-wrap' }}>{token}</span>);
     });
 
+    ['optA', 'optB', 'optC', 'optD', 'optE'].forEach(field => {
+      for (const match of (question[field] || '').matchAll(/\[MATH_(\d+)\]/g)) seenImages.add(Number(match[1]) - 1);
+    });
     imageList.forEach((imageName, index) => {
-      if (!seenImages.has(index)) nodes.push(renderPreviewImage(imageName, question.ext, `extra-image-${index}`));
+      if (!seenImages.has(index)) nodes.push(renderPreviewImage(imageName, question, `extra-image-${index}`));
     });
 
     return { content: nodes, containsCodeTag };
   };
 
-  const renderOptionText = (optText, ext) => {
+  const renderOptionText = (optText, question) => {
     if (!optText) return null;
+    if (/\[MATH_\d+\]/.test(optText)) return <ChapterMath text={optText}><MockOption question={{ ...question, subject, chapter }} text={optText} /></ChapterMath>;
     if (!optText.startsWith('IMG:')) return <ChapterMath text={optText}>{optText}</ChapterMath>;
     const imageName = optText.slice(4).trim();
-    const imagePath = buildImagePath(imageName, ext);
+    const imagePath = buildImagePath(imageName, question);
     const isMissing = imageErrors.has(imagePath);
     const image = <img loading="lazy" decoding="async" src={`${imagePath}?t=${imgCacheBuster}`} onError={() => reportImageStatus(imagePath, true)} onLoad={() => reportImageStatus(imagePath, false)} alt="Option diagram" style={{ maxWidth: 'calc(100% - 44px)', maxHeight: aptitudeChapter ? '160px' : '60px', height: 'auto', objectFit: 'contain', boxSizing: 'border-box', verticalAlign: 'middle', border: `2px solid ${isMissing ? '#f38ba8' : '#45475a'}`, borderRadius: '4px', marginLeft: '10px' }} />;
     if (!aptitudeChapter || isMissing) return image;
@@ -1677,9 +1699,23 @@ const handleExportAllImages = async () => {
           }
 
           const imageList = q.diagram ? q.diagram.split(',').map(s => s.trim()).filter(Boolean) : [];
-          const hasOptions = q.optA || q.optB || q.optC || q.optD;
+          const hasOptions = q.optA || q.optB || q.optC || q.optD || q.optE;
+          const syncButton = canSync && <QuestionSyncButton label={`Q${qNum}`}
+            disabled={!databaseState?.updatedAt || !databaseState?.baseline || isDirty || isReviving || isSaving}
+            onClick={() => setSyncSource({ kind: 'chapter', subject, chapter, position: idx, id: String(q.id ?? ''), revision: databaseState.updatedAt })} />;
+          const permalink = databaseState?.baseline && idx < databaseState.loadedCount && !isDirty
+            ? <QuestionLink href={chapterQuestionHref('dashboard', { subject, chapter, position: idx }, q)}
+                label={`Q${qNum} in Dashboard`} />
+            : null;
           const preview = renderQuestionPreview(q, imageList);
-          const updateAnswer = patch => { setQuestions(current => current.map(item => item.id === q.id ? { ...item, ...patch } : item)); setIsDirty(true); };
+          const updateAnswer = patch => {
+            const typeChanged = patch.questionType && patch.questionType !== q.questionType;
+            const next = { ...q, ...patch };
+            if (typeChanged || Object.hasOwn(patch, 'correctOptions')) delete next.acceptedOptionSets;
+            if (typeChanged || Object.hasOwn(patch, 'natAnswer') || Object.hasOwn(patch, 'natRange')) delete next.acceptedNatRanges;
+            setQuestions(current => current.map(item => item.id === q.id ? next : item));
+            setIsDirty(true);
+          };
           const previewMeta = questionHeaderLabel(q);
           const previewLinks = <>
             {safeSolutionUrl(q.solutionUrl) && <a href={safeSolutionUrl(q.solutionUrl)} target="_blank" rel="noopener noreferrer" style={{ color: '#89dceb' }}>Watch video solution ↗</a>}
@@ -1695,7 +1731,7 @@ const handleExportAllImages = async () => {
               disabled={isBulkLocked}
               hasOptions={Boolean(hasOptions)}
               isTwoCol={q.optLayout === '2col' || (q.optLayout !== '1col' && shouldUseTwoCols(q))}
-              renderOption={letter => renderOptionText(q[`opt${letter}`], q.ext)}
+              renderOption={letter => renderOptionText(q[`opt${letter}`], q)}
               onChange={updateAnswer}
             />
           </>;
@@ -1720,7 +1756,9 @@ const handleExportAllImages = async () => {
                     <span className={styles.reviewMeta}>{previewMeta}</span>
                     {previewLinks}
                     <span className={styles.reviewActions}>
+                      {permalink}
                       <button type="button" className={styles.reviewEdit} onClick={() => toggleEditing(q.id, true)} title="Open the full editor for this question">✏️ Edit</button>
+                      {syncButton}
                       <button type="button" disabled={insertLocked} onClick={() => setActivePasteIndex(idx)} title={insertLocked ? 'Locked' : 'Paste new questions above this one'}>⚡ Paste above</button>
                       <button type="button" disabled={insertLocked} onClick={() => addBlankAt(idx)} title={insertLocked ? 'Locked' : 'Insert an empty placeholder above this one'}>＋ Blank above</button>
                     </span>
@@ -1767,7 +1805,9 @@ const handleExportAllImages = async () => {
                       <button className="btn-export" disabled={isBulkLocked} style={{ background: '#f5a97f', color: '#11111b', padding: '4px 10px', marginLeft: '10px', fontSize: '12px', opacity: isBulkLocked ? 0.5 : 1, cursor: isBulkLocked ? 'not-allowed' : 'pointer' }} onClick={() => handleFormatSingleLatexSpaces(q.id)} title="Format Math Spacing">✨ Format $ $</button>
                       {doneEditingButton}
                     </div>
-                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                      {permalink}
+                      {syncButton}
                       <button
                         className="btn-export"
                         disabled={isBulkLocked}
@@ -1833,6 +1873,7 @@ const handleExportAllImages = async () => {
                     <textarea disabled={isBulkLocked} value={q.optB || ""} onChange={(e) => updateQ(q.id, 'optB', e.target.value)} placeholder="Option B" style={{ minHeight: '60px', padding: '8px', borderRadius: '4px', border: '1px solid #45475a', background: '#181825', color: '#cdd6f4', resize: 'vertical' }} />
                     <textarea disabled={isBulkLocked} value={q.optC || ""} onChange={(e) => updateQ(q.id, 'optC', e.target.value)} placeholder="Option C" style={{ minHeight: '60px', padding: '8px', borderRadius: '4px', border: '1px solid #45475a', background: '#181825', color: '#cdd6f4', resize: 'vertical' }} />
                     <textarea disabled={isBulkLocked} value={q.optD || ""} onChange={(e) => updateQ(q.id, 'optD', e.target.value)} placeholder="Option D" style={{ minHeight: '60px', padding: '8px', borderRadius: '4px', border: '1px solid #45475a', background: '#181825', color: '#cdd6f4', resize: 'vertical' }} />
+                    {q.optE && <textarea disabled={isBulkLocked} value={q.optE} onChange={e => updateQ(q.id, 'optE', e.target.value)} aria-label="Option E" style={{ minHeight: '60px' }} />}
                   </div>
                   
                   <QuestionAnswerFields question={q} disabled={isBulkLocked} onChange={updateAnswer} />
@@ -1871,6 +1912,8 @@ const handleExportAllImages = async () => {
         <button className="btn-autofill" style={{ marginTop: '15px' }} onClick={parseAllPastedText}>⚡ Extract & Append to End</button>
       </div>
       </section>
+      {syncSource && <QuestionSyncDialog source={syncSource} onClose={() => setSyncSource(null)}
+        onApplied={() => loadFromMongoDB(syncSource.subject, syncSource.chapter)} />}
     </main>
   );
 }

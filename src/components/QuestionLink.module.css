@@ -1,0 +1,8 @@
+.link {
+  color: #aacaef;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  overflow-wrap: anywhere;
+}
+.link:hover { color: #e2efff; }
+.link > span { display: inline-block; }

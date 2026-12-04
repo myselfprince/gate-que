@@ -15,7 +15,8 @@ export function applyTopicEvents(events, previous = { edits: new Map(), deleted:
     if (event.action === 'delete') deleted.add(event.source);
     for (const question of event.questions) {
       const current = edits.get(question.id);
-      const fields = Object.fromEntries(Object.entries(question.fields || {}).map(([key, { after }]) => [key, after]));
+      const fields = Object.fromEntries(Object.entries(question.fields || {}).flatMap(([key, { after }]) =>
+        question.inheritedFields?.includes(key) ? [] : [[key, after]]));
       edits.set(question.id, {
         ...current, fields: { ...current?.fields, ...fields },
         ...(question.placements && { placements: question.placements.after }),

@@ -6,11 +6,16 @@ const types = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'i
 const safeSegment = value => typeof value === 'string' && value.length > 0 && value.length < 200 && /^[A-Za-z0-9 .()_-]+$/.test(value) && !['.', '..'].includes(value);
 const safeDirectory = value => typeof value === 'string' && safeSegment(value.replaceAll(',', ' '));
 
+export const questionAssetLocation = question => ({
+  subject: question.syncedAssetSource?.subject || question.assetSubject || question.subject,
+  chapter: question.syncedAssetSource?.chapter || question.assetChapter || question.chapter,
+});
+
 export function questionAssetPaths(question) {
   const names = (question.diagram || '').split(',').map(name => name.trim()).filter(Boolean);
   const optionImages = ['A', 'B', 'C', 'D', 'E'].map(letter => question[`opt${letter}`]).filter(text => /^IMG:/i.test(text || '')).map(text => text.slice(4).trim());
   if (!names.length && !optionImages.length) return [];
-  const subject = question.assetSubject || question.subject, chapter = question.assetChapter || question.chapter;
+  const { subject, chapter } = questionAssetLocation(question);
   const ext = question.ext || '.png';
   if (![subject, chapter].every(safeDirectory) || ![...names, ...optionImages].every(safeSegment)
     || !/^\.(png|jpe?g|webp|gif)$/.test(ext)) throw new Error('Invalid paper diagram path.');
@@ -24,8 +29,8 @@ export function assetContentType(path) {
 // Frozen attempts use immutable uploaded versions; old book/legacy paths remain valid.
 export function questionDiagramUrl(question, name) {
   const uploaded = name?.match(TOPIC_UPLOAD_PATTERN);
-  if (uploaded && question.topicImages) return `/api/topic-questions/images/${uploaded[1]}`;
-  const subject=question.assetSubject||question.subject,chapter=question.assetChapter||question.chapter;
+  if (uploaded && (question.topicImages || question.syncedAssetSource)) return `/api/topic-questions/images/${uploaded[1]}`;
+  const { subject, chapter } = questionAssetLocation(question);
   const ext=question.ext||'.png';
   if(![subject,chapter].every(safeDirectory)||!safeSegment(name)||!/^\.(png|jpe?g|webp|gif)$/.test(ext))return null;
   const parts=[subject,chapter,name+ext],assetPath=parts.join('/');

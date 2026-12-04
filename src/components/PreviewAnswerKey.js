@@ -1,13 +1,14 @@
 'use client';
 import styles from './PreviewAnswerKey.module.css';
-import { OPTION_LETTERS, answerTypePatch, questionType, toggleCorrectOptionPatch } from '@/lib/question-answers.mjs';
+import { OPTION_LETTERS, answerTypePatch, questionType, storedAnswerText, toggleCorrectOptionPatch } from '@/lib/question-answers.mjs';
 
 const TYPES = [['MCQ', 'One correct option'], ['MSQ', 'One or more correct options'], ['NAT', 'Numerical answer']];
 
 function statusText(question, type, hasOptions) {
-  if (type === 'SUBJECTIVE') return 'Subjective / proof — no answer key';
+  if (type === 'SUBJECTIVE') return question.natAnswer?.trim() ? 'Written answer recorded' : 'Subjective / proof — no answer key';
   if (question.answerDisposition === 'none-correct') return 'None of the options is correct';
-  if (type === 'NAT') return question.natAnswer?.trim() || question.natRange ? 'Answer recorded' : 'Type the numerical answer';
+  if (type === 'NAT') return storedAnswerText(question) ? 'Answer recorded' : 'Type the numerical answer';
+  if (question.acceptedOptionSets?.length) return `Answer: ${storedAnswerText(question)}`;
   const marked = question.correctOptions || [];
   if (marked.length) return `Answer: ${marked.map(option => `(${option})`).join(', ')}`;
   if (question.answerDisposition === 'disputed' && question.specialNote) return 'Answer note';
@@ -36,9 +37,10 @@ export default function PreviewAnswerKey({ question, disabled, hasOptions, isTwo
       <span className={recorded ? styles.status : styles.statusEmpty}>{statusText(question, type, hasOptions)}{disputed && (marked.length > 0 || !question.specialNote) ? ' · Disputed' : ''}</span>
     </div>
     {question.specialNote && <p className={styles.note}>{question.specialNote}</p>}
+    {type === 'SUBJECTIVE' && question.natAnswer?.trim() && <p className={styles.note}>{question.natAnswer}</p>}
 
     {hasOptions ? <div role={type === 'MSQ' ? 'group' : 'radiogroup'} aria-label="Correct answer" className={isTwoCol ? styles.optionsTwoCol : styles.options}>
-      {OPTION_LETTERS.map(letter => {
+      {(question.optE ? [...OPTION_LETTERS, 'E'] : OPTION_LETTERS).map(letter => {
         const isMarked = isChoice && !noneCorrect && marked.includes(letter);
         const canMark = !disabled && !noneCorrect && type !== 'SUBJECTIVE' && Boolean(question[`opt${letter}`]?.trim());
         return <div key={letter} role={type === 'MSQ' ? 'checkbox' : 'radio'} aria-checked={isMarked} aria-disabled={!canMark} tabIndex={canMark ? 0 : -1}
@@ -59,7 +61,7 @@ export default function PreviewAnswerKey({ question, disabled, hasOptions, isTwo
       <strong id={`nat-answer-${question.id}`}>NAT Answer:</strong>
       <input className={styles.natInput} aria-labelledby={`nat-answer-${question.id}`} value={question.natAnswer || ''} maxLength={2000} disabled={disabled} placeholder="e.g. 42 or 1.25 to 1.30"
         onChange={event => onChange({ questionType: 'NAT', natAnswer: event.target.value })} />
-      {question.natRange && <small>Accepted range: {question.natRange.min} to {question.natRange.max}</small>}
+      {(question.natRange || question.acceptedNatRanges?.length > 0) && <small>Accepted answer: {storedAnswerText(question)}</small>}
     </div> : null}
   </div>;
 }

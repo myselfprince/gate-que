@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { hasValidSession, isAuthConfigured, isAuthRequired } from '@/lib/auth';
+import { canSyncQuestions, hasValidSession, isAuthConfigured, isAuthRequired } from '@/lib/auth';
 
 export async function GET(request) {
   const authenticationRequired = isAuthRequired();
@@ -8,7 +8,8 @@ export async function GET(request) {
     data: {
       authenticationRequired,
       configured: !authenticationRequired || isAuthConfigured(),
-      authenticated: !authenticationRequired || hasValidSession(request)
+      authenticated: !authenticationRequired || hasValidSession(request),
+      canSyncQuestions: canSyncQuestions(request),
     }
   });
 }

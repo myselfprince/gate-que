@@ -16,6 +16,8 @@ export function selectPdfQuestions(questions, { scope = 'all', year = '', range 
   return questions.flatMap((question, index) => {
     if ((!includeBlanks && question.isBlank) || (scope === 'year' && String(question.year) !== String(year)) || (scope === 'range' && !indices.has(index)) || (scope === 'selected' && !ids.has(question.id))) return [];
     const printed = sourceMode === 'verified' && question.source?.verifiedQuestion;
-    return [{ ...question, ...(printed || {}), exportNumber: question.assetChapter && question.exportNumber ? question.exportNumber : String(index + 1) }];
+    const content = { ...question, ...(printed || {}) };
+    if (printed) delete content.syncedAssetSource;
+    return [{ ...content, exportNumber: question.assetChapter && question.exportNumber ? question.exportNumber : String(index + 1) }];
   });
 }

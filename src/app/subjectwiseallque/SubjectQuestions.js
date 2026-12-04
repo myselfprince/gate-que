@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { memo, useEffect, useRef, useState } from 'react';
 import MockQuestion, { MockOption } from '@/components/mock/MockQuestion';
+import QuestionLink from '@/components/QuestionLink';
+import QuestionSyncDialog, { QuestionSyncButton, useQuestionSyncAccess } from '@/components/QuestionSync';
 import { storedAnswerText } from '@/lib/question-answers.mjs';
 import { normalizeGateOverflowUrl, normalizeSolutionUrl } from '@/lib/solution-links.mjs';
 import { DEFAULT_SUBJECT_QUESTION_ORDER, SUBJECT_QUESTION_BATCH, SUBJECT_QUESTION_ORDERS } from '@/lib/subject-questions.mjs';
@@ -79,7 +81,9 @@ export const QuestionCard = memo(function QuestionCard({ question, topicLabel, a
     });
   return <article className={styles.question} aria-labelledby={headingId}>
     <header className={styles.cardHeading}>
-      <strong id={headingId}>{question.printedLabel}</strong>
+      <strong id={headingId}>{question.questionHref && !preview
+        ? <QuestionLink href={question.questionHref} label={`${question.printedLabel} in Subjectwise All Questions`}>{question.printedLabel}</QuestionLink>
+        : question.printedLabel}</strong>
       <span>{questionHeaderLabel(question)}</span>
       <span className={styles.chapter}>{topicLabel || title(question.assetChapter)}</span>
       {actions}
@@ -99,6 +103,8 @@ export const QuestionCard = memo(function QuestionCard({ question, topicLabel, a
 });
 
 export default function SubjectQuestions() {
+  const canSync = useQuestionSyncAccess();
+  const [syncSource, setSyncSource] = useState(null);
   const [subjects, setSubjects] = useState(null);
   const [catalogError, setCatalogError] = useState('');
   const [catalogAttempt, setCatalogAttempt] = useState(0);
@@ -197,7 +203,9 @@ export default function SubjectQuestions() {
           <h2 id="subject-question-list">{title(subject)}</h2>
           <p role="status">{view.questions.length.toLocaleString('en-IN')} of {view.total.toLocaleString('en-IN')} unique questions loaded</p>
         </div>
-        <div className={styles.questions}>{view.questions.map(question => <QuestionCard question={question} key={question.key} />)}</div>
+        <div className={styles.questions}>{view.questions.map(question => <QuestionCard question={question} key={question.key}
+          actions={canSync && question.syncSource && <QuestionSyncButton label={question.printedLabel}
+            onClick={() => setSyncSource(question.syncSource)} />} />)}</div>
         {remaining > 0 && error?.status !== 409 && <div className={styles.pagination} aria-busy={Boolean(loading)}>
           <button type="button" className={styles.primary} disabled={Boolean(loading)} onClick={() => load(subject, order, view)}>
             {loading === 'next' ? 'Loading…' : `Load next ${Math.min(SUBJECT_QUESTION_BATCH, remaining)}`}
@@ -209,5 +217,6 @@ export default function SubjectQuestions() {
         </div>}
       </section>
     )}
+    {syncSource && <QuestionSyncDialog source={syncSource} onClose={() => setSyncSource(null)} onApplied={reload} />}
   </main>;
 }

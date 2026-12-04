@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { questionLoginDestination } from '@/lib/question-links.mjs';
 
 export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const router = useRouter();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -24,8 +23,8 @@ export default function LoginPage() {
         setError(payload.error || 'Unable to sign in.');
         return;
       }
-      router.replace('/');
-      router.refresh();
+      const next = new URLSearchParams(window.location.search).get('next');
+      window.location.replace(questionLoginDestination(next));
     } catch {
       setError('Unable to contact the application. Please try again.');
     } finally {

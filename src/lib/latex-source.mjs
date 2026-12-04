@@ -3,6 +3,7 @@ import { latexSegments } from './latex-segments.mjs';
 import { LATEX_CHOICE_PREAMBLE, renderChoiceLayout } from './latex-choice-layout.mjs';
 import { questionExamLabel, questionPaperNumberLabel } from './paper-reference.mjs';
 import { TOPIC_UPLOAD_PATTERN } from './topic-question-edit.mjs';
+import { questionAssetLocation } from './year-paper-assets.mjs';
 
 const escapes = {
   '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '#': '\\#', '$': '\\$',
@@ -64,10 +65,11 @@ const optionLetters = ['A', 'B', 'C', 'D', 'E'];
 const imageChoice = option => /^IMG:/i.test(option || '') ? option.slice(4).trim() : null;
 
 function questionImageFile(question, name) {
-  if (question.topicImages && TOPIC_UPLOAD_PATTERN.test(name)) return name + '.png';
+  if ((question.topicImages || question.syncedAssetSource) && TOPIC_UPLOAD_PATTERN.test(name)) return name + '.png';
   const extension = question.ext || '.png';
-  if (!question.assetChapter) return name + extension;
-  const location = question.assetSubject ? `${question.assetSubject}/${question.assetChapter}` : question.assetChapter;
+  if (!question.assetChapter && !question.syncedAssetSource) return name + extension;
+  const { subject, chapter } = questionAssetLocation(question);
+  const location = subject ? `${subject}/${chapter}` : chapter;
   const chapterKey = createHash('sha256').update(location).digest('hex').slice(0, 16);
   return `${chapterKey}-${extension.slice(1)}-${name}${/\.(png|jpe?g)$/i.test(extension) ? extension : '.png'}`;
 }
@@ -75,14 +77,15 @@ function questionImageFile(question, name) {
 export function collectLatexImageEntries(questions) {
   const files = new Map();
   for (const q of questions) {
+    const { subject, chapter } = questionAssetLocation(q);
     const names = [...imageNames(q), ...optionLetters.map(letter => imageChoice(q['opt' + letter])).filter(name => name !== null)];
     for (const name of names) {
       if (!safeImage(name)) throw new Error('An image reference is invalid.');
       const source = name + (q.ext || '.png');
       if (!/\.(png|jpe?g|gif|webp)$/i.test(source)) throw new Error('An image extension is invalid.');
       const file = questionImageFile(q, name);
-      const uploadId = q.topicImages && name.match(TOPIC_UPLOAD_PATTERN)?.[1];
-      files.set(file, { file, source, chapter: q.assetChapter, ...(q.assetSubject && { subject: q.assetSubject }), ...(uploadId && { uploadId }) });
+      const uploadId = (q.topicImages || q.syncedAssetSource) && name.match(TOPIC_UPLOAD_PATTERN)?.[1];
+      files.set(file, { file, source, chapter, ...(subject && { subject }), ...(uploadId && { uploadId }) });
     }
   }
   return [...files.values()];

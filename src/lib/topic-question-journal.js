@@ -34,12 +34,12 @@ export async function readTopicJournal(subject) {
   return journal;
 }
 
-export async function appendTopicEvent(subject, previousSequence, event) {
+export async function appendTopicEvent(subject, previousSequence, event, session) {
   const collection = await journalCollection();
   const sequence = previousSequence + 1;
   try {
     // A single append commits the changes and their audit record together, including on standalone MongoDB.
-    await collection.insertOne({ _id: JSON.stringify([subject, sequence]), subject, sequence, at: new Date(), ...event });
+    await collection.insertOne({ _id: JSON.stringify([subject, sequence]), subject, sequence, at: new Date(), ...event }, { session });
   } catch (error) {
     if (error.code === 11000) throw new SubjectRevisionError();
     throw error;

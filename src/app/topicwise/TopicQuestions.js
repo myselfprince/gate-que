@@ -2,6 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import QuestionLink from '@/components/QuestionLink';
+import QuestionSyncDialog, { QuestionSyncButton, useQuestionSyncAccess } from '@/components/QuestionSync';
+import { topicQuestionHref } from '@/lib/question-links.mjs';
 import { SUBJECT_PDF_BUNDLE } from '@/lib/subject-questions.mjs';
 import { topicAnswerStatus, topicAnswerText } from '@/lib/topic-question-edit.mjs';
 import { DEFAULT_TOPIC_SUBJECT, GENERAL_SUBTOPIC, topicPathLabel, TOPIC_SUBJECTS, TOPIC_YEAR_ORDER, UNCATEGORIZED_TOPIC } from '@/lib/topic-subjects.mjs';
@@ -24,6 +27,8 @@ async function requestJson(url, options) {
 }
 
 export default function TopicQuestions() {
+  const canSync = useQuestionSyncAccess();
+  const [syncSource, setSyncSource] = useState(null);
   const [subject, setSubject] = useState(DEFAULT_TOPIC_SUBJECT);
   const [topic, setTopic] = useState(TOPIC_SUBJECTS[DEFAULT_TOPIC_SUBJECT].topics[0].id);
   const [subtopic, setSubtopic] = useState('');
@@ -349,7 +354,12 @@ export default function TopicQuestions() {
             <QuestionCard question={{ ...question, subject, key: question.id, topicImages: true }} answerText={topicAnswerText(question)}
               topicLabel={selected?.subtopics.find(item => item.id === question.subtopic)?.title} actions={<div className={styles.cardActions}>
                 <span className={styles.answerStatus} data-status={topicAnswerStatus(question)}>{answerLabels[topicAnswerStatus(question)]}</span>
+                {question.topicQuestionId && <QuestionLink
+                  href={topicQuestionHref({ subject, topic, subtopic: question.subtopic, id: question.topicQuestionId })}
+                  label={`${question.printedLabel} in Topicwise`} />}
                 <button type="button" className={styles.editButton} disabled={placementPending} aria-label={`Edit ${question.printedLabel}`} onClick={() => setEditing(question)}>Edit</button>
+                {canSync && <QuestionSyncButton label={question.printedLabel}
+                  onClick={() => setSyncSource({ kind: 'topic', subject, topic, subtopic: question.subtopic, id: question.id })} />}
                 <button type="button" className={styles.dragHandle} disabled={placementPending}
                   aria-label={`Copy ${question.printedLabel} to another topic`} title="Drag onto a chapter or click to choose a destination"
                   onPointerDown={event => startDrag(event, question)} onPointerMove={updateDrag} onPointerUp={dropQuestion}
@@ -370,5 +380,10 @@ export default function TopicQuestions() {
     {operation && <TopicActionDialog operation={operation} topic={topic} subtopic={subtopic} topics={catalog}
       heading={topicPathLabel(chapters, subtopic ? `${topic}/${subtopic}` : topic)}
       onClose={() => setOperation(null)} onReload={closeAndReload} onSubmit={applyPlacement} />}
+    {syncSource && <QuestionSyncDialog source={syncSource} onClose={() => setSyncSource(null)} onApplied={() => {
+      if (!isRunning) setJob(null);
+      reload();
+      setSaved({ message: 'Question copies updated.' });
+    }} />}
   </main>;
 }

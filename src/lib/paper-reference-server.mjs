@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { paperDiscussionId, printedPaperLabel } from './paper-reference.mjs';
-import { readYearwiseCatalog } from './yearwise-server.mjs';
+import { readYearwiseArchive } from './yearwise-server.mjs';
 import { questionContentHash } from './topic-answers.mjs';
 import { reconcileQuestionExamMetadata } from './question-exam-metadata.mjs';
 import { latexSegments } from './latex-segments.mjs';
@@ -167,6 +167,9 @@ export function buildPaperReferenceLookup(index, papers) {
 
   return function resolve(question, subject, chapter) {
     if (question.isBlank) return null;
+    const [slug, position] = (question.syncKey || '').split(':');
+    const synchronized = bySlug.get(key(slug, Number(position)));
+    if (synchronized) return synchronized;
     const { question: recorded } = reconcileQuestionExamMetadata(question);
     const examPaper = recorded.examPaper || 'CS';
     const year = String(recorded.year || '');
@@ -229,8 +232,7 @@ export function buildPaperReferenceLookup(index, papers) {
 let lookupPromise;
 export function loadPaperReferences() {
   lookupPromise ||= (async () => {
-    const [index, catalog] = await Promise.all([readJson('gate-paper-references.json'), readYearwiseCatalog()]);
-    const papers = await Promise.all(catalog.map(({ slug }) => readJson('yearwise', 'papers', slug + '.json')));
+    const [index, papers] = await Promise.all([readJson('gate-paper-references.json'), readYearwiseArchive()]);
     return buildPaperReferenceLookup(index, papers);
   })().catch(error => { lookupPromise = null; throw error; });
   return lookupPromise;

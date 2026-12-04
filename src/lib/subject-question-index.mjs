@@ -1,7 +1,7 @@
 import { chapterQuestionYear } from './chapter-loading.mjs';
 import { storedAnswerText } from './question-answers.mjs';
 
-export const SUBJECT_INDEX_VERSION = 3;
+export const SUBJECT_INDEX_VERSION = 4;
 const letters = ['A', 'B', 'C', 'D', 'E'];
 const naturalOrder = new Intl.Collator('en', { numeric: true });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
@@ -31,7 +31,7 @@ function describe(question) {
   return {
     stem, code, exam, set, paperNumber, optionKey, assetNames,
     imageSlots: optionImages.map(Boolean),
-    identity: numbered ? JSON.stringify([exam, set, paperNumber]) : '',
+    identity: question.syncKey || (numbered ? JSON.stringify([exam, set, paperNumber]) : ''),
     sourceKey: source?.file && source?.questionNumber ? JSON.stringify([source.file, source.questionNumber]) : '',
     quality: Number(Boolean(stem || code)) + 8 * Number(Boolean(assetNames.length))
       + 8 * Number(Boolean(storedAnswerText(question))) + 4 * Number(Boolean(source?.file))
@@ -70,6 +70,7 @@ function minorProseDifference(left, right) {
 export async function buildSubjectQuestionIndex(chapters, {
   assetHash = async () => '',
   withReferences = questions => questions,
+  includeCopies = false,
 } = {}) {
   const groups = [];
   const byId = new Map(), byPaper = new Map(), bySource = new Map();
@@ -78,15 +79,17 @@ export async function buildSubjectQuestionIndex(chapters, {
   function images(entry) {
     return Promise.all(entry.assetNames.map(name => {
       const file = name + entry.ext;
-      const key = JSON.stringify([entry.ref.chapter, file]);
-      if (!hashes.has(key)) hashes.set(key, assetHash(entry.ref.chapter, file));
+      const origin = entry.question.syncedAssetSource;
+      const key = JSON.stringify([origin?.subject, origin?.chapter || entry.ref.chapter, file]);
+      if (!hashes.has(key)) hashes.set(key, assetHash(origin?.chapter || entry.ref.chapter, file, origin?.subject));
       return hashes.get(key);
     }));
   }
   async function sameImages(a, b) {
     if (a.assetNames.length !== b.assetNames.length || !same(a.imageSlots, b.imageSlots)) return false;
     if (!a.assetNames.length) return true;
-    if (a.ref.chapter === b.ref.chapter && a.ext === b.ext && same(a.assetNames, b.assetNames)) return true;
+    if (a.ref.chapter === b.ref.chapter && a.ext === b.ext && same(a.assetNames, b.assetNames)
+      && same(a.question.syncedAssetSource, b.question.syncedAssetSource)) return true;
     const [left, right] = await Promise.all([images(a), images(b)]);
     return left.every((hash, i) => hash && hash === right[i]);
   }
@@ -112,8 +115,9 @@ export async function buildSubjectQuestionIndex(chapters, {
           if (await sameImages(entry, candidate)) { group = candidate.group; break; }
         }
       }
-      if (!group) { group = { best: entry }; groups.push(group); }
+      if (!group) { group = { best: entry, copies: [] }; groups.push(group); }
       if (entry.quality > group.best.quality) group.best = entry;
+      if (includeCopies) group.copies.push(ref);
       group.set ||= entry.set;
       group.paperNumber ||= entry.paperNumber;
       if (id) byId.set(id, group);
@@ -128,5 +132,6 @@ export async function buildSubjectQuestionIndex(chapters, {
   }
   const entries = groups.map(group => group.best);
   const questions = await withReferences(entries.map(({ question, ref }) => ({ ...question, assetChapter: ref.chapter })));
-  return questions.map((question, index) => ({ ...entries[index].ref, year: chapterQuestionYear(question).trim() }));
+  return questions.map((question, index) => ({ ...entries[index].ref, year: chapterQuestionYear(question).trim(),
+    ...(includeCopies && { copies: groups[index].copies }) }));
 }

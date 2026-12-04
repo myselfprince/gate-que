@@ -11,6 +11,7 @@ import { DEFAULT_CONFIG } from './syllabus';
 import { buildSubjectQuestionIndex, SUBJECT_INDEX_VERSION } from './subject-question-index.mjs';
 import { ALL_QUESTIONS_CHAPTER, DEFAULT_SUBJECT_QUESTION_ORDER, SUBJECT_QUESTION_BATCH, SUBJECT_QUESTION_ORDERS } from './subject-questions.mjs';
 import { withPaperReferences } from './paper-reference-server.mjs';
+import { chapterLinkRequiresFingerprint, chapterQuestionHref } from './question-links.mjs';
 
 const builds = new Map();
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -21,7 +22,7 @@ const orderedRevision = (revision, order) => hash(JSON.stringify([revision, orde
 const optionFields = ['optA', 'optB', 'optC', 'optD', 'optE'];
 const browseFields = ['id', 'text', 'code', 'diagram', 'ext', 'year', 'examPaper', 'setNum', 'paperQuestionNumber', 'marks', 'isCodeOptions', 'isProof',
   'questionType', 'correctOptions', 'acceptedOptionSets', 'acceptedNatRanges', 'natAnswer', 'natRange', 'answerDisposition',
-  'specialNote', 'solutionUrl', 'gateOverflowUrl', ...optionFields];
+  'specialNote', 'solutionUrl', 'gateOverflowUrl', 'syncKey', 'syncedAssetSource', ...optionFields];
 
 export class SubjectRevisionError extends Error {
   constructor() { super('This question list is out of date. Reload the subject to use the latest numbering.'); }
@@ -53,6 +54,14 @@ async function chaptersFor(subject, withQuestions = false) {
   return Chapter.find({ subject }, withQuestions ? 'chapter updatedAt questions' : 'chapter updatedAt').sort(byChapter).lean();
 }
 
+export function subjectQuestionGroups(subject, chapters, includeCopies = false) {
+  return buildSubjectQuestionIndex(chapters, {
+    assetHash: (chapter, file, assetSubject) => diagramHash(assetSubject || subject, chapter, file),
+    withReferences: questions => withPaperReferences(questions, subject),
+    includeCopies,
+  });
+}
+
 async function readSubjectIndex(subject, { expectedRevision, order, attempt = 0, knownSubject = false } = {}) {
   await dbConnect();
   const [cached, chapters] = await Promise.all([SubjectQuestionIndex.findById(subject).lean(), chaptersFor(subject)]);
@@ -69,10 +78,7 @@ async function readSubjectIndex(subject, { expectedRevision, order, attempt = 0,
     const build = (async () => {
       const full = chapters.length ? await chaptersFor(subject, true) : chapters;
       if (revisionOf(full) !== revision) return null;
-      const entries = await buildSubjectQuestionIndex(full, {
-        assetHash: (chapter, file) => diagramHash(subject, chapter, file),
-        withReferences: questions => withPaperReferences(questions, subject),
-      });
+      const entries = await subjectQuestionGroups(subject, full);
       const snapshot = {
         version: SUBJECT_INDEX_VERSION, revision, chapterRevisions: chapterRevisions(chapters), entries,
         total: entries.length, countedAt: new Date(),
@@ -135,6 +141,7 @@ export async function subjectQuestions(index, first, count, { browse = false } =
     .map(([id, chapter, updatedAt]) => ({
       _id: Chapter.schema.path('_id').cast(id), chapter, updatedAt: updatedAt ? new Date(updatedAt) : null,
     }));
+  const revisions = new Map(chapterFilters.map(({ chapter, updatedAt }) => [chapter, updatedAt?.toISOString() ?? null]));
   const fetched = await Chapter.aggregate([
     { $match: { subject: index._id, $or: chapterFilters } },
     { $project: {
@@ -149,7 +156,8 @@ export async function subjectQuestions(index, first, count, { browse = false } =
         as: 'position',
         in: { $let: {
           vars: { question: { $arrayElemAt: ['$questions', '$$position'] } },
-          in: browse ? Object.fromEntries(browseFields.map(field => [field, '$$question.' + field])) : '$$question',
+          in: browse ? { ...Object.fromEntries(browseFields.map(field => [field, '$$question.' + field])),
+            linkRequiresFingerprint: chapterLinkRequiresFingerprint } : '$$question',
         } },
       } },
     } },
@@ -163,9 +171,14 @@ export async function subjectQuestions(index, first, count, { browse = false } =
     const question = result.get(chapter)?.get(position);
     if (!question) throw new SubjectRevisionError();
     const number = String(first + i);
-    const content = { ...question };
+    const { linkRequiresFingerprint, ...content } = question;
     delete content.tempPaste;
-    return { ...content, assetChapter: chapter, exportNumber: number, printedLabel: `Q${number}` };
+    const location = { subject: index._id, chapter, position };
+    return { ...content, assetChapter: chapter, exportNumber: number, printedLabel: `Q${number}`,
+      ...(browse && {
+        syncSource: { kind: 'chapter', ...location, id: String(question.id ?? ''), revision: revisions.get(chapter) },
+        questionHref: chapterQuestionHref('subject', location, question, linkRequiresFingerprint),
+      }) };
   });
   if (!browse) return questions;
   return (await withPaperReferences(questions, index._id)).map(question => ({
@@ -180,6 +193,11 @@ export async function exportSubjectQuestions(index, first, count, sourceMode, si
     questions.push(...await subjectQuestions(index, first + offset, Math.min(SUBJECT_QUESTION_BATCH, count - offset)));
   }
   if (questions.length !== count) throw new SubjectRevisionError();
-  const selected = sourceMode === 'verified' ? questions.map(question => ({ ...question, ...question.source?.verifiedQuestion })) : questions;
+  const selected = sourceMode === 'verified' ? questions.map(question => {
+    if (!question.source?.verifiedQuestion) return question;
+    const printed = { ...question, ...question.source.verifiedQuestion };
+    delete printed.syncedAssetSource;
+    return printed;
+  }) : questions;
   return withPaperReferences(selected, index._id);
 }

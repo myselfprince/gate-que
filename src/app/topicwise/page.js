@@ -1,4 +1,5 @@
 import TopicQuestions from './TopicQuestions';
+import QuestionLinkView from '@/components/QuestionLinkView';
 
 export const metadata = {
   title: 'Topic-wise PYQs | G4Gate',
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function TopicwisePage() {
-  return <TopicQuestions />;
+  return <QuestionLinkView view="topic"><TopicQuestions /></QuestionLinkView>;
 }

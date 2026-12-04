@@ -16,9 +16,21 @@ export async function readYearwisePaper(slug) {
   const catalog = await readYearwiseCatalog();
   const listed = catalog.find(paper => paper.slug === slug);
   if (!listed) return null;
+  return readListedPaper(listed);
+}
+
+async function readListedPaper(listed) {
+  const { slug } = listed;
   const paper = await readJson(path.join(root, 'papers', slug + '.json'));
   if (paper.slug !== slug || !Array.isArray(paper.questions) || paper.questions.length !== listed.questionCount) {
     throw new Error('The selected paper is incomplete.');
   }
   return paper;
+}
+
+let archive;
+export function readYearwiseArchive() {
+  archive ||= readYearwiseCatalog().then(catalog => Promise.all(catalog.map(readListedPaper)))
+    .catch(error => { archive = undefined; throw error; });
+  return archive;
 }

@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import QuestionLink from '@/components/QuestionLink';
+import { QuestionSyncButton } from '@/components/QuestionSync';
 import MockQuestion, { MockOption } from '@/components/mock/MockQuestion';
 import { normalizeGateOverflowUrl } from '@/lib/solution-links.mjs';
 import { gradeAttempt } from '@/lib/gatemock.mjs';
-import { correctYearwiseOption, questionLabel, yearwiseAnswerLabel } from '@/lib/yearwise.mjs';
+import { correctYearwiseOption, questionLabel, yearwiseAnswerLabel, yearwiseHref, yearwiseQuestionIndex } from '@/lib/yearwise.mjs';
 import styles from './yearwise.module.css';
 
 const empty = { index: 0, responses: {}, checked: {} };
@@ -12,6 +15,8 @@ const hasResponse = value => Array.isArray(value) ? value.length > 0 : typeof va
 const feedback = { correct: 'Correct', wrong: 'Try again', awarded: 'Marks awarded', ungraded: 'Review the answer' };
 
 function PaperAnswer({ question, result }) {
+  const explanation = question.answerStatus === 'edited' && question.questionType === 'SUBJECTIVE'
+    ? question.answer : question.referenceAnswer;
   const links = [...new Set([question.gateOverflowUrl, ...(question.referenceLinks ?? [])].flatMap(url => {
     try { return normalizeGateOverflowUrl(url || '') || []; }
     catch { return []; }
@@ -25,11 +30,12 @@ function PaperAnswer({ question, result }) {
       </a>)}
     </div>
     {question.specialNote && <p>{question.specialNote}</p>}
-    {question.referenceAnswer && <MockQuestion question={{ key: question.key + '-worked', text: question.referenceAnswer }} />}
+    {explanation && <MockQuestion key={explanation} question={{ key: question.key + '-worked', text: explanation }} />}
   </section>;
 }
 
-export default function PaperPractice({ paper, questions, onExport }) {
+export default function PaperPractice({ paper, questions, onExport, onSync }) {
+  const params = useSearchParams();
   const [session, setSession] = useState(empty);
   const [inputError, setInputError] = useState('');
   const storageKey = 'g4gate-yearwise-v1:' + paper.slug;
@@ -43,9 +49,13 @@ export default function PaperPractice({ paper, questions, onExport }) {
     return () => clearTimeout(timer);
   }, [storageKey, questions]);
 
-  const question = questions[session.index];
+  const linkedIndex = yearwiseQuestionIndex(questions, params.get('question'));
+  const index = linkedIndex < 0 ? session.index : linkedIndex;
+  const question = questions[index];
   const optionType = ['MCQ', 'MSQ'].includes(question.questionType);
-  const value = session.responses[question.id] ?? (optionType ? [] : '');
+  const savedResponse = session.responses[question.id];
+  const value = optionType ? (Array.isArray(savedResponse) ? savedResponse.filter(letter => question['opt' + letter]) : [])
+    : typeof savedResponse === 'string' ? savedResponse : '';
   const checked = session.checked[question.id];
   const answered = questions.filter(q => hasResponse(session.responses[q.id])).length;
   const result = checked === 'submitted' && hasResponse(value)
@@ -59,6 +69,7 @@ export default function PaperPractice({ paper, questions, onExport }) {
 
   function move(index) {
     setInputError('');
+    window.history.replaceState(null, '', yearwiseHref(paper, questions[index].number));
     save({ ...session, index });
   }
 
@@ -86,10 +97,14 @@ export default function PaperPractice({ paper, questions, onExport }) {
       <nav aria-label="Question navigation">
         <div className={styles.indexHeading}><h3>Questions</h3><span>{answered} / {questions.length} attempted</span></div>
         <div className={styles.indexLinks}>
-          {questions.map((q, i) => <button key={q.id} type="button" aria-label={'Jump to ' + questionLabel(q)}
-            aria-current={i === session.index ? 'step' : undefined}
+          {questions.map((q, i) => <a key={q.id} href={yearwiseHref(paper, q.number)} aria-label={'Jump to ' + questionLabel(q)}
+            aria-current={i === index ? 'step' : undefined}
             className={hasResponse(session.responses[q.id]) ? styles.attempted : undefined}
-            title={questionLabel(q)} onClick={() => move(i)}>{q.number}</button>)}
+            title={questionLabel(q)} onClick={event => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              move(i);
+            }}>{q.number}</a>)}
         </div>
       </nav>
     </aside>
@@ -130,11 +145,13 @@ export default function PaperPractice({ paper, questions, onExport }) {
         </button>
         <button type="button" className={styles.secondary} onClick={() => check(false)} disabled={Boolean(checked)}>Show answer</button>
         <button type="button" className={styles.textButton} onClick={() => onExport(question.id)}>Export this question</button>
+        <QuestionLink href={yearwiseHref(paper, question.number)} label={`${questionLabel(question)} in Yearwise`} />
+        {onSync && <QuestionSyncButton label={questionLabel(question)} onClick={() => onSync(question.number)} />}
       </div>
       {checked && <PaperAnswer question={question} result={result} />}
       <div className={styles.navigation}>
-        <button type="button" className={styles.secondary} disabled={session.index === 0} onClick={() => move(session.index - 1)}>← Previous</button>
-        <button type="button" className={styles.secondary} disabled={session.index === questions.length - 1} onClick={() => move(session.index + 1)}>Next →</button>
+        <button type="button" className={styles.secondary} disabled={index === 0} onClick={() => move(index - 1)}>← Previous</button>
+        <button type="button" className={styles.secondary} disabled={index === questions.length - 1} onClick={() => move(index + 1)}>Next →</button>
       </div>
     </article>
   </div>;

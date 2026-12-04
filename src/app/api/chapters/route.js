@@ -4,6 +4,7 @@ import Chapter from '@/models/Chapter';
 import { chapterQuestionWindow, mergeLoadedChapter } from '@/lib/chapter-loading.mjs';
 import { applyChapterPatch, ChapterSyncConflict } from '@/lib/chapter-sync.mjs';
 import { withPaperReferences } from '@/lib/paper-reference-server.mjs';
+import { chapterLinkRequiresFingerprint } from '@/lib/question-links.mjs';
 import { jsonError, parseJson, requireMutationAccess, requireReadAccess, unexpectedError, validateChapterIdentity, validateChapterPatch, validateChapterPayload, ValidationError } from '@/lib/api-utils';
 
 export const runtime = 'nodejs';
@@ -33,11 +34,12 @@ export async function PATCH(request) {
         return { [`q${index}.id`]: question.id };
       });
       const before = await chapters.findOneAndUpdate(
-        { subject, chapter, 'questions.id': { $all: upserts.map(question => question.id) } },
+        { subject, chapter, 'questions.id': { $all: upserts.map(question => question.id) },
+          $or: [{ questionSyncAt: { $exists: false } }, ...(base ? [{ questionSyncAt: { $lte: base } }] : [])] },
         { $set: set },
         { arrayFilters, returnDocument: 'before', projection: { updatedAt: 1 } }
       );
-      if (!before) return jsonError('Some of these questions are no longer in the database; they may have been moved or deleted in another window. Click Load Database to refresh.', 409);
+      if (!before) return jsonError('Some of these questions were moved, deleted or synced in another window. Click Load Database to refresh.', 409);
       // The editor may advance its revision only if nothing else changed the chapter in between.
       const revisionMatched = Boolean(base) && before.updatedAt?.getTime() === base.getTime();
       return NextResponse.json({ success: true, data: { updatedAt: now, revisionMatched } });
@@ -134,17 +136,20 @@ export async function GET(request) {
       await dbConnect();
       const allQuestions = { $ifNull: ['$questions', []] };
       const totalQuestions = { $size: allQuestions };
+      const references = searchParams.get('paperReferences') === '1';
+      const questions = window.limit === null && window.offset === 0
+        ? allQuestions
+        : { $slice: [allQuestions, window.offset, window.limit ?? { $max: [1, totalQuestions] }] };
       const [data] = await Chapter.aggregate([
         { $match: identity },
         { $project: {
           subject: 1, chapter: 1, lockCount: 1, createdAt: 1, updatedAt: 1,
           totalQuestions,
-          questions: window.limit === null && window.offset === 0
-            ? allQuestions
-            : { $slice: [allQuestions, window.offset, window.limit ?? { $max: [1, totalQuestions] }] },
+          questions: references ? { $map: { input: questions, as: 'question',
+            in: { $mergeObjects: ['$$question', { linkRequiresFingerprint: chapterLinkRequiresFingerprint }] } } } : questions,
         } },
       ]);
-      if (data && searchParams.get('paperReferences') === '1') {
+      if (data && references) {
         data.questions = await withPaperReferences(data.questions, identity.subject, identity.chapter);
       }
       return NextResponse.json({ success: true, data: data ?? null });

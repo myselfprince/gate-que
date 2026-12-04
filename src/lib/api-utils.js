@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { requireAccess } from '@/lib/auth';
 import { normalizeQuestionMetadata } from '@/lib/question-metadata.mjs';
 import { normalizePdfSettings, questionPdfSettings } from '@/lib/pdf-settings.mjs';
+import { SYNC_KEY_PATTERN } from '@/lib/question-sync.mjs';
 
 const DEFAULT_MAX_BODY_BYTES = 10 * 1024 * 1024;
 const MAX_STRING_LENGTH = 20_000;
@@ -82,6 +83,10 @@ export const validateQuestion = (value) => {
     ...(value.optE !== undefined ? { optE: readString(value.optE || '', 'Option E') } : {}),
     ...(value.printedLabel !== undefined ? { printedLabel: readString(value.printedLabel, 'Printed question label', { maxLength: 40, trim: true }) } : {}),
     natAnswer: readString(value.natAnswer || '', 'NAT answer', { maxLength: 2_000 }),
+    ...(value.answer !== undefined && { answer: readString(value.answer, 'Written answer', { maxLength: 2_000 }) }),
+    ...(value.referenceAnswer !== undefined && { referenceAnswer: readString(value.referenceAnswer, 'Worked answer') }),
+    ...(typeof value.syncKey === 'string' && SYNC_KEY_PATTERN.test(value.syncKey) && { syncKey: value.syncKey }),
+    ...(value.syncedAssetSource && { syncedAssetSource: validateChapterIdentity(value.syncedAssetSource) }),
     isBlank: readBoolean(value.isBlank),
     isPosLocked: readBoolean(value.isPosLocked),
     isCodeOptions: readBoolean(value.isCodeOptions),
